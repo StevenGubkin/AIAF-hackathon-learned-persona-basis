@@ -1,0 +1,8 @@
+[nodiv] K=17 contexts; fit 1200 answers, hold-out 1200; W_U (100278, 4096)
+fit-half positions 55278 on 1 GPU(s) (4s)
+check generic one-hot: {'holdout_from_hidden': -1.7581852244981397, 'holdout_stored': -1.7581652698553876, 'max_abs_diff_per_answer': 0.20094922184944153}
+  A/zero lambda 0: validation log P/token -1.6548 (23 iters, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH)
+  A/zero lambda 0.0001: validation log P/token -1.6548 (23 iters, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH)
+  A/zero lambda 0.001: validation log P/token -1.6550 (23 iters, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH)
+  A/zero lambda 0.01: validation log P/token -1.6593 (26 iters, CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH)
+  A/generic lambda 0.0001: validation log P/token -1.6548 (18 iters, ABNORMAL: )

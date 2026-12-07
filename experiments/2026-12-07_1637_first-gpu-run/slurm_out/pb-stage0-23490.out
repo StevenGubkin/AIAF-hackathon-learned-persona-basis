@@ -1,0 +1,91 @@
+== pb-stage0 job 23490 on b200-0 at 2026-12-07 19:37:52 UTC, repo e191383
+NVIDIA B200, 183359 MiB
+== venv at 2026-12-07 19:37:52
+torch 2.15.0+cu132 cuda 13.2 transformers 5.27.0
+NVIDIA B200 (10, 0)
+== setup_upstream at 2026-12-07 19:42:25
+Upstream at /data/rockysison/retreat-2026/persona-basis/repo/third_party/psm-mixture-test, commit c57238e5af9fdec019220d97f4e51bcc1767c7ae
+== smoke at 2026-12-07 19:43:22
+smoke test OK (workdir: /tmp/tmp.omoXdtkqmF)
+== pool at 2026-12-07 19:50:12
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Generating train split:   0%|          | 0/84437 [00:00<?, ? examples/s]Generating train split:  17%|█▋        | 14000/84437 [00:00<00:00, 110907.61 examples/s]Generating train split:  40%|████      | 34000/84437 [00:00<00:00, 155005.26 examples/s]Generating train split:  68%|██████▊   | 57000/84437 [00:00<00:00, 150487.57 examples/s]Generating train split:  88%|████████▊ | 74000/84437 [00:00<00:00, 151879.46 examples/s]Generating train split: 100%|██████████| 84437/84437 [00:00<00:00, 145060.55 examples/s]
+Generating validation split:   0%|          | 0/4401 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 4401/4401 [00:00<00:00, 90673.96 examples/s]
+wrote 13763 pairs to pool.jsonl
+== trial bs=16 at 2026-12-07 19:51:30
+loading allenai/Olmo-3-1025-7B @ a81bae42db3975be1671e27b9c9a56da1a9f980f
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:   3%|▎         | 10/355 [00:00<00:05, 60.89it/s]Loading weights:  16%|█▌        | 56/355 [00:00<00:01, 190.08it/s]Loading weights:  30%|███       | 107/355 [00:00<00:00, 288.37it/s]Loading weights:  39%|███▉      | 139/355 [00:00<00:01, 194.77it/s]Loading weights:  50%|█████     | 178/355 [00:00<00:00, 237.06it/s]Loading weights:  58%|█████▊    | 207/355 [00:00<00:00, 207.99it/s]Loading weights:  68%|██████▊   | 242/355 [00:01<00:00, 216.35it/s]Loading weights:  75%|███████▌  | 267/355 [00:01<00:00, 208.25it/s]Loading weights:  82%|████████▏ | 290/355 [00:01<00:00, 169.92it/s]Loading weights:  91%|█████████ | 323/355 [00:01<00:00, 171.97it/s]Loading weights: 100%|██████████| 355/355 [00:01<00:00, 211.93it/s]
+/data/rockysison/retreat-2026/persona-basis/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3207: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:  25%|██▌       | 2/8 [00:00<00:00,  7.17it/s]Fetching 8 files: 100%|██████████| 8/8 [00:07<00:00,  1.02s/it]Fetching 8 files: 100%|██████████| 8/8 [00:07<00:00,  1.05it/s]
+pool: 13648 train / 32 held-out pairs; N=16 K=46 BOS=[] emb_std=0.1258
+Unable to load any of {libcudnn_engines_runtime_compiled.so.9.26.0, libcudnn_engines_runtime_compiled.so.9.26, libcudnn_engines_runtime_compiled.so.9, libcudnn_engines_runtime_compiled.so}.
+Traceback (most recent call last):
+  File "/data/rockysison/retreat-2026/persona-basis/repo/persona_basis.py", line 899, in <module>
+    main()
+  File "/data/rockysison/retreat-2026/persona-basis/repo/persona_basis.py", line 895, in main
+    {"sample": cmd_sample, "pool": cmd_pool, "train": cmd_train, "score": cmd_score, "fit": cmd_fit, "behave": cmd_behave}[args.cmd](args)
+  File "/data/rockysison/retreat-2026/persona-basis/repo/persona_basis.py", line 344, in cmd_train
+    nb = pool_metrics(model, torch.zeros(1, 0, E.shape[1], device=dev, dtype=torch.float32), val, dev, bos, args.bs)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/rockysison/retreat-2026/persona-basis/repo/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 158, in no_grad
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/data/rockysison/retreat-2026/persona-basis/repo/persona_basis.py", line 302, in pool_metrics
+    S.append(token_logp(model, hidden_for(model, soft, b, bos), b.tgt, b.valid).sum(-1).float().cpu()); Tt.append(b.valid.sum(-1).cpu())
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/rockysison/retreat-2026/persona-basis/repo/persona_basis.py", line 200, in hidden_for
+    out = model.base_model(inputs_embeds=x, attention_mask=attn).last_hidden_state.view(B, N, off + L, d)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/rockysison/retreat-2026/persona-basis/repo/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/rockysison/retreat-2026/persona-basis/repo/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/rockysison/retreat-2026/persona-basis/repo/.venv/lib/python3.12/site-packages/transformers/utils/generic.py", line 1227, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/rockysison/retreat-2026/persona-basis/repo/.venv/lib/python3.12/site-packages/transformers/utils/output_capturing.py", line 362, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/rockysison/retreat-2026/persona-basis/repo/.venv/lib/python3.12/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/data/rockysison/retreat-2026/persona-basis/repo/.venv/lib/python3.12/site-packages/transformers/models/olmo3/modeling_olmo3.py", line 427, in forward
+    hidden_states = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/data/rockysison/retreat-2026/persona-basis/repo/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/rockysison/retreat-2026/persona-basis/repo/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/rockysison/retreat-2026/persona-basis/repo/.venv/lib/python3.12/site-packages/transformers/modeling_layers.py", line 124, in forward_with_checkpointing
+    return forward(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/rockysison/retreat-2026/persona-basis/repo/.venv/lib/python3.12/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/data/rockysison/retreat-2026/persona-basis/repo/.venv/lib/python3.12/site-packages/transformers/models/olmo3/modeling_olmo3.py", line 248, in forward
+    hidden_states, _ = self.self_attn(
+                       ^^^^^^^^^^^^^^^
+  File "/data/rockysison/retreat-2026/persona-basis/repo/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/rockysison/retreat-2026/persona-basis/repo/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/rockysison/retreat-2026/persona-basis/repo/.venv/lib/python3.12/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/data/rockysison/retreat-2026/persona-basis/repo/.venv/lib/python3.12/site-packages/transformers/models/olmo3/modeling_olmo3.py", line 193, in forward
+    attn_output, attn_weights = attention_interface(
+                                ^^^^^^^^^^^^^^^^^^^^
+  File "/data/rockysison/retreat-2026/persona-basis/repo/.venv/lib/python3.12/site-packages/transformers/integrations/sdpa_attention.py", line 183, in sdpa_attention_forward
+    attn_output = torch.nn.functional.scaled_dot_product_attention(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: cuDNN Frontend error: CUDNN_BACKEND_TENSOR_DESCRIPTOR cudnnFinalize failedptrDesc->finalize() cudnn_status: CUDNN_STATUS_SUBLIBRARY_LOADING_FAILED
+trial failed, not OOM: stopping

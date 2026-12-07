@@ -1,0 +1,21 @@
+loading allenai/Olmo-3-1025-7B @ a81bae42db3975be1671e27b9c9a56da1a9f980f
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:  14%|█▍        | 49/355 [00:00<00:00, 489.56it/s]Loading weights:  28%|██▊       | 98/355 [00:00<00:00, 304.71it/s]Loading weights:  37%|███▋      | 133/355 [00:00<00:00, 290.91it/s]Loading weights:  46%|████▋     | 165/355 [00:00<00:00, 211.49it/s]Loading weights:  54%|█████▎    | 190/355 [00:00<00:00, 198.65it/s]Loading weights:  62%|██████▏   | 219/355 [00:00<00:00, 198.12it/s]Loading weights:  72%|███████▏  | 255/355 [00:01<00:00, 141.31it/s]Loading weights:  91%|█████████ | 322/355 [00:01<00:00, 221.40it/s]Loading weights: 100%|██████████| 355/355 [00:01<00:00, 241.05it/s]
+2400 answers, 109876 answer positions, 17 contexts -> hid/random
+  generic: 16s, nan 0, log P/token -1.7452
+  random_00: 14s, nan 0, log P/token -1.9617
+  random_01: 13s, nan 0, log P/token -2.0266
+  random_02: 12s, nan 0, log P/token -1.9434
+  random_03: 12s, nan 0, log P/token -1.8985
+  random_04: 12s, nan 0, log P/token -1.9395
+  random_05: 12s, nan 0, log P/token -1.9918
+  random_06: 12s, nan 0, log P/token -2.0449
+  random_07: 13s, nan 0, log P/token -2.0187
+  random_08: 12s, nan 0, log P/token -1.9297
+  random_09: 12s, nan 0, log P/token -2.0146
+  random_10: 13s, nan 0, log P/token -1.9867
+  random_11: 12s, nan 0, log P/token -1.9632
+  random_12: 12s, nan 0, log P/token -1.9604
+  random_13: 12s, nan 0, log P/token -2.0660
+  random_14: 12s, nan 0, log P/token -1.9546
+  random_15: 12s, nan 0, log P/token -1.9144
+check generic header vs upstream's stored scores: -1.7452 vs -1.7453 nats/token; per answer mean |d| 0.1000, max 0.7220

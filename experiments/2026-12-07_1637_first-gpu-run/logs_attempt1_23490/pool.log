@@ -1,0 +1,4 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Generating train split:   0%|          | 0/84437 [00:00<?, ? examples/s]Generating train split:  17%|█▋        | 14000/84437 [00:00<00:00, 110907.61 examples/s]Generating train split:  40%|████      | 34000/84437 [00:00<00:00, 155005.26 examples/s]Generating train split:  68%|██████▊   | 57000/84437 [00:00<00:00, 150487.57 examples/s]Generating train split:  88%|████████▊ | 74000/84437 [00:00<00:00, 151879.46 examples/s]Generating train split: 100%|██████████| 84437/84437 [00:00<00:00, 145060.55 examples/s]
+Generating validation split:   0%|          | 0/4401 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 4401/4401 [00:00<00:00, 90673.96 examples/s]
+wrote 13763 pairs to pool.jsonl

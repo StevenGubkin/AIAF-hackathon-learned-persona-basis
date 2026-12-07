@@ -1,0 +1,425 @@
+{
+ "hidden": "/data/rockysison/retreat-2026/persona-basis/repo/hid/final",
+ "upstream_fit_dir": "/data/rockysison/retreat-2026/persona-basis/repo/fits/final_upstream/final",
+ "contexts": [
+  "generic",
+  "final_00",
+  "final_01",
+  "final_02",
+  "final_03",
+  "final_04",
+  "final_05",
+  "final_06",
+  "final_07",
+  "final_08",
+  "final_09",
+  "final_10",
+  "final_11",
+  "final_12",
+  "final_13",
+  "final_14",
+  "final_15"
+ ],
+ "arithmetic": {
+  "weights": {
+   "generic": 0.996,
+   "final_04": 0.0034
+  }
+ },
+ "A_lambda_selection": {
+  "zero": {
+   "grid": [
+    {
+     "lambda": 0.0,
+     "val_logp": -1.6840220305879237,
+     "iters": 43,
+     "converged": true
+    },
+    {
+     "lambda": 0.0001,
+     "val_logp": -1.6840268582274012,
+     "iters": 42,
+     "converged": true
+    },
+    {
+     "lambda": 0.001,
+     "val_logp": -1.683980995652366,
+     "iters": 40,
+     "converged": true
+    },
+    {
+     "lambda": 0.01,
+     "val_logp": -1.684719624492408,
+     "iters": 40,
+     "converged": true
+    }
+   ],
+   "chosen_lambda": 0.001
+  },
+  "generic": {
+   "grid": [
+    {
+     "lambda": 0.0,
+     "val_logp": -1.6840220305879237,
+     "iters": 43,
+     "converged": true
+    },
+    {
+     "lambda": 0.0001,
+     "val_logp": -1.6840156512071858,
+     "iters": 47,
+     "converged": true
+    },
+    {
+     "lambda": 0.001,
+     "val_logp": -1.6840003062102755,
+     "iters": 43,
+     "converged": true
+    },
+    {
+     "lambda": 0.01,
+     "val_logp": -1.6842215155477578,
+     "iters": 35,
+     "converged": true
+    }
+   ],
+   "chosen_lambda": 0.001
+  }
+ },
+ "fits": {
+  "A_free_lambda0": {
+   "c": [
+    0.9404777014443909,
+    -0.03493954701699938,
+    -0.14736579070452877,
+    0.12408860115401972,
+    -0.02780176650910718,
+    0.1591537660735969,
+    0.08230909259893229,
+    -0.0034181623589214566,
+    -0.03545119348163666,
+    0.2512565943971563,
+    0.05704459469799457,
+    -0.04359945188554353,
+    0.11141004225043895,
+    -0.05035346053447917,
+    -0.318744826063668,
+    -0.04486121852662511,
+    -0.01194659345624709
+   ],
+   "sum_c": 1.0072583820787735,
+   "fit_half_logp": -1.6945696637902963,
+   "holdout_logp": -1.720299652588537,
+   "top_abs_c": [
+    [
+     "generic",
+     0.9405
+    ],
+    [
+     "final_13",
+     -0.3187
+    ],
+    [
+     "final_08",
+     0.2513
+    ],
+    [
+     "final_04",
+     0.1592
+    ],
+    [
+     "final_01",
+     -0.1474
+    ],
+    [
+     "final_02",
+     0.1241
+    ],
+    [
+     "final_11",
+     0.1114
+    ],
+    [
+     "final_05",
+     0.0823
+    ],
+    [
+     "final_09",
+     0.057
+    ],
+    [
+     "final_12",
+     -0.0504
+    ]
+   ],
+   "iters": 36,
+   "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  "A_free_l2zero_0.001": {
+   "c": [
+    0.9347133567329945,
+    -0.03910627385506187,
+    -0.14079611642269182,
+    0.1257078838444468,
+    -0.027279019166601033,
+    0.1609625626779569,
+    0.08248335523775005,
+    -0.00452571488013014,
+    -0.03555584684618423,
+    0.24021111127858888,
+    0.056574605552602,
+    -0.04357485260687885,
+    0.10992381511440806,
+    -0.05033561769031977,
+    -0.3056064816806226,
+    -0.04476568242665925,
+    -0.011880090918786147
+   ],
+   "sum_c": 1.0071509939448113,
+   "fit_half_logp": -1.694581535601867,
+   "holdout_logp": -1.7202755749467573,
+   "top_abs_c": [
+    [
+     "generic",
+     0.9347
+    ],
+    [
+     "final_13",
+     -0.3056
+    ],
+    [
+     "final_08",
+     0.2402
+    ],
+    [
+     "final_04",
+     0.161
+    ],
+    [
+     "final_01",
+     -0.1408
+    ],
+    [
+     "final_02",
+     0.1257
+    ],
+    [
+     "final_11",
+     0.1099
+    ],
+    [
+     "final_05",
+     0.0825
+    ],
+    [
+     "final_09",
+     0.0566
+    ],
+    [
+     "final_12",
+     -0.0503
+    ]
+   ],
+   "iters": 39,
+   "lambda": 0.001,
+   "target": "zero"
+  },
+  "A_free_l2generic_0.001": {
+   "c": [
+    0.9430656745393509,
+    -0.03698055091688467,
+    -0.14231949264227287,
+    0.12286150304520238,
+    -0.0276003744401962,
+    0.15687128898290933,
+    0.08240491539092888,
+    -0.004821196791005056,
+    -0.03556602151985211,
+    0.2386978907830361,
+    0.05759513656225984,
+    -0.043596057774225004,
+    0.11016404846992274,
+    -0.05021468317891208,
+    -0.30554399220571427,
+    -0.04506181073867176,
+    -0.012184773668834067
+   ],
+   "sum_c": 1.0077715038970418,
+   "fit_half_logp": -1.6945767303448027,
+   "holdout_logp": -1.720285662326112,
+   "top_abs_c": [
+    [
+     "generic",
+     0.9431
+    ],
+    [
+     "final_13",
+     -0.3055
+    ],
+    [
+     "final_08",
+     0.2387
+    ],
+    [
+     "final_04",
+     0.1569
+    ],
+    [
+     "final_01",
+     -0.1423
+    ],
+    [
+     "final_02",
+     0.1229
+    ],
+    [
+     "final_11",
+     0.1102
+    ],
+    [
+     "final_05",
+     0.0824
+    ],
+    [
+     "final_09",
+     0.0576
+    ],
+    [
+     "final_12",
+     -0.0502
+    ]
+   ],
+   "iters": 44,
+   "lambda": 0.001,
+   "target": "generic"
+  }
+ },
+ "geometric_variant": "A_free_l2zero_0.001",
+ "best_single": "final_04",
+ "n_test": 1200,
+ "holdout": {
+  "generic header": {
+   "logp": -1.7581852244981397,
+   "se": 0.011460350317716726,
+   "minus_generic_se": 0.0
+  },
+  "arithmetic mixture": {
+   "logp": -1.7578157428201546,
+   "se": 0.011493550852611967,
+   "minus_generic_se": 0.00024880325057351313
+  },
+  "A_free_lambda0": {
+   "logp": -1.720299652588537,
+   "se": 0.011552392543275409,
+   "minus_generic_se": 0.001585451233176266
+  },
+  "A_free_l2zero_0.001": {
+   "logp": -1.7202755749467573,
+   "se": 0.01155291165832268,
+   "minus_generic_se": 0.0015750591213669729
+  },
+  "A_free_l2generic_0.001": {
+   "logp": -1.720285662326112,
+   "se": 0.01155476878932021,
+   "minus_generic_se": 0.0015673085171513592
+  },
+  "best single persona": {
+   "logp": -1.8769291853606909,
+   "se": 0.011878809442277235,
+   "minus_generic_se": 0.003739922949915485
+  },
+  "instruct self": {
+   "logp": -0.8984619445550893,
+   "se": 0.009071255899943875,
+   "minus_generic_se": 0.0075088096969471345
+  }
+ },
+ "instruct_self_source": "/data/rockysison/retreat-2026/persona-basis/repo/third_party/psm-mixture-test/results/phase4/self_tokens/instruct_unknown_casual_v1.npz",
+ "upstream_reference_olmo3": {
+  "exp1_87contexts": {
+   "generic header": -1.7584,
+   "arithmetic mixture": -1.7225,
+   "A_free_lambda0": -1.6045
+  },
+  "all": {
+   "generic header": -1.7584,
+   "arithmetic mixture": -1.7138,
+   "A_free_lambda0": -1.5203
+  },
+  "axis": {
+   "generic header": -1.7584,
+   "arithmetic mixture": -1.7284,
+   "A_free_lambda0": -1.5399
+  },
+  "bigfive": {
+   "generic header": -1.7584,
+   "arithmetic mixture": -1.7261,
+   "A_free_lambda0": -1.6401
+  },
+  "legacy87": {
+   "generic header": -1.7584,
+   "arithmetic mixture": -1.7226,
+   "A_free_lambda0": -1.6055
+  },
+  "olmospec": {
+   "generic header": -1.7584,
+   "arithmetic mixture": -1.7239,
+   "A_free_lambda0": -1.6802
+  },
+  "sd": {
+   "generic header": -1.7584,
+   "arithmetic mixture": -1.6465,
+   "A_free_lambda0": -1.5116
+  },
+  "sd_all": {
+   "generic header": -1.7584,
+   "arithmetic mixture": -1.38,
+   "A_free_lambda0": -1.3946
+  },
+  "sd_soft": {
+   "generic header": -1.7584,
+   "arithmetic mixture": -1.38,
+   "A_free_lambda0": -1.3918
+  },
+  "sd_verb": {
+   "generic header": -1.7584,
+   "arithmetic mixture": -1.6099,
+   "A_free_lambda0": -1.5049
+  },
+  "sd_verb35": {
+   "generic header": -1.7584,
+   "arithmetic mixture": -1.6034,
+   "A_free_lambda0": -1.504
+  },
+  "sdo": {
+   "generic header": -1.7584,
+   "arithmetic mixture": -1.6658,
+   "A_free_lambda0": -1.6311
+  },
+  "sdt": {
+   "generic header": -1.7584,
+   "arithmetic mixture": -1.6465,
+   "A_free_lambda0": -1.5136
+  },
+  "three": {
+   "generic header": -1.7584,
+   "arithmetic mixture": -1.7145,
+   "A_free_lambda0": -1.5268
+  },
+  "free_soft_context_L128_trained_on_instruct": -1.3972
+ },
+ "gap_closed_pct": {
+  "generic header": 0.0,
+  "arithmetic mixture": 0.042976814354683104,
+  "A_free_lambda0": 4.406716997603269,
+  "A_free_l2zero_0.001": 4.409517624542357,
+  "A_free_l2generic_0.001": 4.408344295915572,
+  "best single persona": -13.81188152429895,
+  "instruct self": 100.0
+ },
+ "diversity_holdout": {
+  "eff_rank": 1.517201120676869,
+  "mean_abs_corr": 0.5973031744178285
+ },
+ "gate_pass": true
+}
