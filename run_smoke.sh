@@ -15,6 +15,8 @@ with open("pool.jsonl", "w") as f:
         f.write(json.dumps({"prompt": r.choice(qs), "response": r.choice(ans) + " " + r.choice(ans)}) + "\n")
 EOF
 $PY "$S" train  --tiny --pool pool.jsonl --out basis.pt --N 4 --steps 12 --bs 6 --log 4 --n_val 24 --eval_every 6
+$PY "$S" train  --tiny --pool pool.jsonl --out basis_auto.pt --N 4 --steps 3 --bs 6 --log 1 --n_val 24 --eval_every 0 --div_sigma2 auto
+$PY "$S" train  --tiny --pool pool.jsonl --out basis_corr.pt --N 4 --steps 3 --bs 6 --log 1 --n_val 0 --div_corr
 $PY "$S" score  --tiny --basis basis.pt --which final --every 10 --out hid_final
 $PY "$S" score  --tiny --basis basis.pt --which init  --every 10 --out hid_init
 $PY "$S" fit    --hidden hid_final --cpu --maxiter 20 --out fits_final.json

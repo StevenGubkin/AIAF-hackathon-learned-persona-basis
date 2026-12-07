@@ -47,6 +47,14 @@ If the gap persists, that strengthens the claim that post-training does more tha
    - Diversity: log-det of `I + A A^T / (B * sigma2)` where A is the (personas x examples) matrix of mean per-token
      log-likelihoods, **double-centred** (over personas and over examples). Double-centring means a persona that is
      uniformly worse earns no diversity credit; only *differential* specialisation counts.
+     Why `I +`: det(I + L) = sum over all subsets S of personas of det(L_S) (Kulesza & Taskar 2012, arXiv:1207.6083), i.e. the
+     summed squared volume spanned by every subset, so one duplicated pair does not zero the score (det(K) alone is always 0
+     after centring). Equivalently it is twice the coding rate of the persona vectors at resolution sigma (Ma et al. 2007;
+     MCR^2, arXiv:2006.08558), and the objective is MAP for a mixture under a DPP prior on its components (Zou & Adams,
+     NeurIPS 2012). sigma2 slides between pure volume (small) and total variance (large).
+     Variants: `--div_sigma2 auto` sets sigma2 to the measured token-resampling noise of A (init personas, fixed for the run;
+     checked against a direct bootstrap to 0.4%), so only differences beyond noise count. `--div_corr` uses the correlation
+     matrix, so personas cannot gain credit by becoming more extreme (covariance rewards scale).
    - Manifold penalty: mean `1 - max_v cos(soft_token, E_v)`, keeping soft tokens near real token embeddings so
      personas stay recognisable as characters rather than adversarial gibberish.
 4. **Evaluation = upstream's tests, on upstream's data** (Instruct's 2,400 tracked answers to 300 dilemmas; frozen 150/150
@@ -103,7 +111,8 @@ Run order on a GPU box: see `README.md`.
 1. First run (README order). Gate before anything else: `score` reproduces the generic header (-1.758) and `fit` shows Instruct
    self -0.898 and generic -1.758 on the hold-out half. If they are off, fix that first.
 2. Tune `lam_div`, `div_sigma2`, `lam_man`, `lr` on held-out POOL metrics (coherence, eff-rank, usage entropy), not on the
-   Instruct hold-out; run `--lam_div 0` as the ablation, and two or three seeds.
+   Instruct hold-out; run `--lam_div 0` as the ablation, and two or three seeds. Also compare `--div_sigma2 auto` and
+   `--div_corr` against the default on the same pool metrics (watch for eff-rank rising while persona NLL worsens: scale gaming).
 3. Then score/fit/behave the chosen basis and its `init` and `random` controls once.
 4. Continuations (IDEAS.md): equal-N greedy baseline, psychometric battery.
 

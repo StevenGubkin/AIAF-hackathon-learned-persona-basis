@@ -308,6 +308,33 @@ def pool_metrics(model, soft, val, dev, bos, bs):
     return {"persona_nll": per.tolist(), "mixture_nll": mix.item(), "eff_rank": eff, "mean_abs_corr": corr, "usage_entropy": ent}
 
 
+@torch.no_grad()
+def noise_sigma2(model, soft, examples, dev, bos, bs):
+    """Measurement noise of the diversity matrix A: the variance, under resampling a response's tokens, of a persona's mean
+    per-token log-lik relative to the other personas (centred over personas per token, as in A). Averaged over personas and
+    examples. Differences between personas smaller than this are indistinguishable from noise at this response length."""
+    tot, n = 0.0, 0
+    for i in range(0, len(examples), bs):
+        b = make_batch(examples[i:i + bs], dev)
+        lp = token_logp(model, hidden_for(model, soft, b, bos), b.tgt, b.valid).float()       # (B,N,T), 0 at padding
+        d = (lp - lp.mean(1, keepdim=True)) * b.valid[:, None, :]
+        T = b.valid.sum(-1)[:, None]                                                             # (B,1)
+        dbar = (d.sum(-1) / T)[..., None]                                                      # (B,N,1)
+        var = (((d - dbar) * b.valid[:, None, :]) ** 2).sum(-1) / (T - 1)                        # (B,N) token variance
+        tot += (var / T).sum().item(); n += var.numel()
+    return tot / n
+
+
+def diversity_term(A, sigma2, corr):
+    """A: (N,B) double-centred mean log-liks. log det(I + K) / N with K = A A^T / (B sigma2) (covariance), or, with corr, the
+    correlation matrix of the rows of A divided by sigma2 (only the angles between personas count, not how extreme they are)."""
+    N, B = A.shape
+    if corr:
+        A = A / A.norm(dim=1, keepdim=True).clamp_min(1e-8) * math.sqrt(B)
+    K = A @ A.T / (B * sigma2)
+    return torch.linalg.slogdet(torch.eye(N, device=A.device) + K)[1] / N
+
+
 def cmd_train(args):
     random.seed(args.seed); torch.manual_seed(args.seed)
     dev, dtype = get_dev_dtype(args)
@@ -328,6 +355,18 @@ def cmd_train(args):
     val, ex = ex[:args.n_val], ex[args.n_val:]
     print(f"pool: {len(ex)} train / {len(val)} held-out pairs; N={args.N} K={K} BOS={bos} emb_std={emb_std:.4f}", flush=True)
     N = args.N; log = []
+    if args.div_sigma2 == "auto":
+        if args.div_corr:
+            sys.exit("--div_sigma2 auto measures noise in nats^2; it does not apply to --div_corr (unitless). Give a number.")
+        model.eval()
+        args.div_sigma2 = noise_sigma2(model, z.detach() * emb_std, (val or ex)[:64], dev, bos, args.bs)
+        if args.ckpt and not args.tiny:
+            model.train()
+        print(f"div_sigma2 auto: {args.div_sigma2:.3g} nats^2 (token-resampling noise of A, init personas, "
+              f"{min(64, len(val or ex))} {'held-out' if val else 'training'} pairs); fixed for the run", flush=True)
+        log.append({"step": -1, "div_sigma2_auto": args.div_sigma2})
+    else:
+        args.div_sigma2 = float(args.div_sigma2)
 
     def evaluate(step):
         model.eval()
@@ -356,8 +395,7 @@ def cmd_train(args):
         Lm = (S / Tb[:, None]).T                         # (N,B)
         A = Lm - Lm.mean(0, keepdim=True)                # centre over personas
         A = A - A.mean(1, keepdim=True)                  # centre over examples (removes per-persona quality offsets)
-        Km = A @ A.T / (A.shape[1] * args.div_sigma2)
-        div = torch.linalg.slogdet(torch.eye(N, device=dev) + Km)[1] / N
+        div = diversity_term(A, args.div_sigma2, args.div_corr)
         man = manifold_pen(soft, En)
         loss = nll - args.lam_div * div + args.lam_man * man
         opt.zero_grad(); loss.backward(); opt.step()
@@ -856,7 +894,11 @@ def main():
     p.add_argument("--K", type=int, default=None, help="virtual tokens per persona (default: longest init header)")
     p.add_argument("--steps", type=int, default=300); p.add_argument("--bs", type=int, default=16)
     p.add_argument("--lr", type=float, default=1e-2)
-    p.add_argument("--lam_div", type=float, default=0.05); p.add_argument("--div_sigma2", type=float, default=0.01)
+    p.add_argument("--lam_div", type=float, default=0.05)
+    p.add_argument("--div_sigma2", default="0.01", help="resolution of the diversity term (nats^2 per token), or 'auto': the "
+                   "measured token-resampling noise of the log-lik matrix at init, fixed for the run")
+    p.add_argument("--div_corr", action="store_true", help="diversity on the correlation matrix (angles between personas only; "
+                   "div_sigma2 then unitless)")
     p.add_argument("--lam_man", type=float, default=0.5)
     p.add_argument("--n_val", type=int, default=256, help="held-out pool pairs for coherence / diversity metrics")
     p.add_argument("--eval_every", type=int, default=100)

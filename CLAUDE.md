@@ -24,7 +24,8 @@ answers tokenise cleanly and reproduce upstream's stored `n_tokens`.
 - `pool`: human-written oasst1 pairs, the **only** training data.
 - `train`: optimises an `(N, K, d)` soft-prefix tensor on the base model, stored as `z = soft / emb_std` (`basis.pt` also keeps
   the step-0 `z0`, the init headers and a held-out log). Loss = uniform sequence-level mixture NLL − `lam_div` · log det(I + K/σ²)
-  (double-centred persona × example log-lik matrix) + `lam_man` · (1 − max cosine to a real token embedding). Personas start from
+  (double-centred persona × example log-lik matrix; why the `I +` is principled: PLAN.md; variants `--div_sigma2 auto`,
+  `--div_corr`) + `lam_man` · (1 − max cosine to a real token embedding). Personas start from
   `PERSONA_DESCS` written as upstream headers (`description_header`); K defaults to the longest one (46 tokens for Olmo-3),
   shorter ones left-padded with newline tokens. Held-out pool metrics (per-persona NLL = coherence, eff-rank, usage) are logged.
 - `score`: for one basis (`--which final|init|random`), runs upstream's `hidden_for_context` / `answer_logp` over upstream's
