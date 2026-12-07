@@ -42,6 +42,11 @@ answers tokenise cleanly and reproduce upstream's stored `n_tokens`.
   never refits. Instruct scores are cached in `--instruct_cache` (shared across bases).
 
 - `sample`: answers sampled from base + each persona on hold-out questions, to read coherence by eye.
+- `items` / `vote` (the voting experiment, end of `PLAN.md`): `items` turns Instruct's answers into candidate training examples,
+  clean, with a harmless control edit, or with a planted toy flaw (`FLAWS`). `vote` has every swarm (`--swarm name=basis.pt:which`,
+  plus the generic header as an identical swarm and with 16 vote wordings `VOTE_WORDINGS`, plus Instruct as a single judge) vote by
+  letter probability; `vote_summary` picks thresholds, veto k and the best single voter on the fit half and reports hold-out AUROC,
+  veto rates, per-flaw AUROC, shared-mistake correlation (within class, on log-odds) and N_eff, bootstrapped over questions.
 
 `fit` and `behave` print `GATE PASS/FAIL` against the post's numbers when run on the default models and full data
 (`behave_gate_pairs`); models load at the post's pinned snapshots by default (`pinned_revision`).

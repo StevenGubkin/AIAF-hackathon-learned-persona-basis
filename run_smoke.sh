@@ -24,4 +24,7 @@ $PY "$S" fit    --hidden hid_init  --cpu --maxiter 20 --out fits_init.json
 $PY "$S" behave --tiny --task moralchoice --fit fits_final.json --max_items 6 --out behave/final
 $PY "$S" sample --tiny --basis basis.pt --n_questions 2 --max_new 20 --out samples.json
 $PY "$S" behave --tiny --task mmlu        --fit fits_final.json --max_items 6 --out behave/final --min_letter_mass 0
+$PY "$S" items  --questions_per_split 3 --answers_per_q 1 --out items.jsonl
+$PY "$S" vote   --tiny --items items.jsonl --swarm learned=basis.pt:final --swarm nodiv=basis_auto.pt:final --swarm init=basis.pt:init \
+                --swarm random=basis.pt:random --boot 50 --sample_draws 3 --min_letter_mass 0 --out vote
 echo "smoke test OK (workdir: $D)"

@@ -58,6 +58,13 @@ done
 #    Each prints "GATE PASS" when its Instruct-only and generic-header numbers match the post's (checks our implementation).
 ```
 
+```bash
+# 4. the voting experiment (end of PLAN.md): every swarm votes on clean vs planted-flaw training examples
+python persona_basis.py items --out items.jsonl
+python persona_basis.py vote --items items.jsonl --swarm learned=basis.pt:final --swarm nodiv=basis_nodiv.pt:final \
+    --swarm init=basis.pt:init --swarm random=basis.pt:random --out vote
+```
+
 What to send back: the `train` logs, `fits/*.json`, `behave/*/*_summary.json`, `samples_*.json`, and `UPSTREAM_COMMIT.txt`.
 `fits/*.json` has hold-out log P per token with question-bootstrap errors, gap closed, weights and diversity;
 `behave/<basis>/*_summary.json` has R² against Instruct with 95% intervals, with the post's numbers alongside.

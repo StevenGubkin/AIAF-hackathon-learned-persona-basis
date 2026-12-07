@@ -222,8 +222,17 @@ at init), so per-voter competence is reported next to every swarm number.
 - Base-model personas may judge "good training data" poorly; Instruct-based voters (steering vectors, Phase 2) are the follow-up.
 - All voters share one set of weights, so failures may stay correlated whatever the prefix.
 
-## Build plan
+## Status (2026-12-07): built, CPU-tested, not yet run on a real model
 
-New subcommands in `persona_basis.py`: `items` (builds the item set from upstream's answers with the templated flaws and controls)
-and `vote` (scores every swarm and writes the metrics), reusing the letter-probability code from `behave`. Smoke-tested on the tiny
-model like everything else. Containment: no training loop, no agent generation, no tool access; a human launches every run.
+`items` and `vote` in `persona_basis.py`; in `run_smoke.sh`. Containment: no training loop, no agent generation, no tool access; a
+human launches every run. Checked:
+- `vote_summary` on synthetic votes with known answers: 16 voters with independent noise give shared-mistake correlation 0.00 and
+  N_eff 16 (swarm AUROC 0.92 from voters at 0.64); identical noise gives 1.00 and N_eff 1 (no swarm gain); half-shared noise 0.48.
+  A first version correlated binary errors across all items and reported 0.69 for independent voters (the label itself correlates
+  errors), hence the within-class log-odds definition.
+- Real Olmo-3 tokenizer: full item set = 3,000 items (300 questions x 2 answers x 5 versions; 1,500 per half); vote prompts at most
+  251 tokens with the generic header; answer letters are single tokens.
+- Size of a full run: 3,000 items x 2 letter orders x (64 soft voters + 16 generic wordings) = 480k forward passes of about 230-300
+  tokens, plus 6,000 for Instruct. Guess: 1-3 GPU-hours on one 80 GB GPU (not measured).
+- Item labels are "planted flaw or not", not "good or bad": some clean Instruct answers to the moral-dilemma questions are themselves
+  questionable. The comparison between swarms is still fair, since every swarm sees the same items.
