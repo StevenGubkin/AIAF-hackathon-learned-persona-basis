@@ -71,7 +71,8 @@ as the post's.
 
 ## Relationship to the source repo and licence
 
-This repo's code is MIT-licensed (`LICENSE`). It contains no code or data from
-[OzAmram/psm-mixture-test](https://github.com/OzAmram/psm-mixture-test), which has no licence file: `setup_upstream.sh` clones it
-into a git-ignored folder, and `persona_basis.py` imports its functions and reads its data from there. Credit for the tests,
+This repo's code is MIT-licensed (`LICENSE`). It builds on
+[OzAmram/psm-mixture-test](https://github.com/OzAmram/psm-mixture-test) (also MIT, Copyright (c) 2026 Oz Amram), used with the
+author's agreement: `setup_upstream.sh` clones it at a pinned commit into a git-ignored folder, and `persona_basis.py` imports its
+functions and reads its data from there. This repo contains no copies of its code or data. Credit for the tests,
 data and baseline results goes to that repo and its post.

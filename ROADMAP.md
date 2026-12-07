@@ -15,7 +15,7 @@ Phase 0  ground in upstream      ->  Phase 1  soft-prompt diverse personas  ->  
 ## Phase 0: ground the pipeline in the upstream repo
 
 Details in `UPSTREAM.md`.
-- Upstream (OzAmram/psm-mixture-test) has no LICENSE file: depend on it from a git-ignored checkout (`setup_upstream.sh`), never copy it. Done.
+- Upstream (OzAmram/psm-mixture-test) is MIT-licensed since 2026-12 (author agreed): depend on it from a git-ignored checkout (`setup_upstream.sh`). Done.
 - Use its tracked Instruct answers (300 questions x 8), frozen split, prompt conventions, scoring and geometric fit. Done in code (2026-12-07).
 - **Exit:** on the first GPU run, `score`/`fit` reproduce upstream's numbers on the same hold-out answers (generic header -1.758, Instruct -0.898
   nats/token; both already reproduced from upstream's stored scores, see `PLAN.md`), and the `init` basis runs through the same path.

@@ -11,7 +11,7 @@ Everything below about the upstream's contents comes from those files; treat fil
 A full research archive, not a small library: 1,446 tracked files, ~390 MB working tree (~94 MB `.git`), 50+ commits, a 179 KB lab log
 (`NOTES.md`), result index (`RESULTS.md`), two long write-ups, ~25 notebooks, ~100 scripts, a `persona_selection` package in `src/`.
 Runs were on Slurm (NERSC) and then RunPod pods (single 80 GB GPUs); `env.sh`, `.sbatch` files and several scripts have cluster paths.
-**No LICENSE file** was found in the clone.
+**Licence:** MIT (Copyright (c) 2026 Oz Amram), added in upstream commit c57238e (2026-12), with the author agreeing to our use. No LICENSE file existed before.
 
 ## What it already has that we need
 
@@ -67,9 +67,8 @@ Reviewed commit: see `UPSTREAM_COMMIT.txt`.
 **Do not fork; build a thin standalone repo that uses upstream as a dependency.** Reasons:
 - Our contribution is additive (a learned basis plus its evaluation) and touches ~4 upstream pieces (questions/split, prompt builders, geometric
   fit, greedy baseline). A fork inherits 1,446 files, a 179 KB lab log, cluster launchers, and its own `CLAUDE.md`, and every sync becomes noise.
-- **Licensing:** no LICENSE file means no stated right to reuse or redistribute. GitHub allows forking public repos on-platform, but copying
-  code or data into a new repo or publishing derivatives needs the author's permission. Ask Oz (open an issue or message him) and ask him to add
-  a licence. Until then, depend on it without vendoring.
+- **Licensing (resolved 2026-12):** the author agreed to our use and added an MIT licence. Copying or adapting upstream code is now allowed
+  if the copied files keep upstream's MIT copyright notice. We still depend on it rather than vendor it, because a thin repo is easier to keep in step.
 - If Oz is a collaborator or agrees, a **fork + PR** (e.g. a `learned_basis/` directory and a new script) is also reasonable and gets history and
   attribution for free. Choose that if the goal is to merge back.
 
@@ -79,7 +78,7 @@ Read data from its `data/` directory by path. Keep our scripts and results in ou
 
 ## Concrete next steps (in order)
 
-1. Ask Oz for permission and a licence (or confirm collaboration). Record the upstream commit hash used.
+1. ~~Ask Oz for permission and a licence.~~ Done: MIT licence added upstream (c57238e). Record the upstream commit hash used.
 2. Clone upstream, `pip install -e` it, and regenerate Instruct samples with its sampling script on the shared question set.
 3. Reproduce one of its baseline numbers (generic header around -1.76, Instruct around -0.90, 86-persona arithmetic around -1.72 nats/token per the post) using
    its own scoring, so our pipeline is grounded.

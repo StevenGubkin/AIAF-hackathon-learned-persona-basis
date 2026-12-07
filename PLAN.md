@@ -120,8 +120,8 @@ Run order on a GPU box: see `README.md`.
 ## Relationship to the upstream repo
 
 See `UPSTREAM.md`. Short version: upstream (OzAmram/psm-mixture-test) already provides the 300-question set, split, persona bases, prompt builders,
-EM and geometric fits, a greedy-selection baseline and a soft-prefix ceiling. We should reuse its data and conventions (as a dependency, not vendored,
-because it has no LICENSE file) and add one new thing: a **learned, diversity-regularised basis**, compared against greedy-top-N at equal N.
+EM and geometric fits, a greedy-selection baseline and a soft-prefix ceiling. We should reuse its data and conventions (as a dependency, not vendored;
+it is MIT-licensed since 2026-12, with the author's agreement) and add one new thing: a **learned, diversity-regularised basis**, compared against greedy-top-N at equal N.
 Recommendation: standalone thin repo depending on upstream, unless the author agrees to a fork + PR.
 
 ## Known gaps in this MVP

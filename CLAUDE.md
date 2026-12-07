@@ -9,8 +9,8 @@ post-trained (**Instruct**) model, using the tests of Oz Amram's "Post-training 
 Read `ROADMAP.md` (phases and gates), then `PLAN.md` (Phase 1 design, status), `UPSTREAM.md`, then `IDEAS.md` (continuations).
 `README.md` has the GPU run order.
 
-Everything lives in one file: `persona_basis.py`. It **imports** upstream code (https://github.com/OzAmram/psm-mixture-test, no
-LICENSE file) from the git-ignored checkout `third_party/psm-mixture-test` (`./setup_upstream.sh`, or set `PSM_UPSTREAM`) and reads
+Everything lives in one file: `persona_basis.py`. It **imports** upstream code (https://github.com/OzAmram/psm-mixture-test, MIT
+licence) from the git-ignored checkout `third_party/psm-mixture-test` (`./setup_upstream.sh`, or set `PSM_UPSTREAM`) and reads
 upstream data by path: Instruct's 2,400 answers (`results/phase1/instruct_unknown_casual_v1/rows.jsonl`, tracked upstream, with
 `ll_self` and `ll_generic`), the frozen split, the MoralChoice scenarios and paraphrases, the MMLU math questions, and upstream's
 reference results. It refuses to start without the checkout.
@@ -73,9 +73,9 @@ Models default to `allenai/Olmo-3-1025-7B` / `allenai/Olmo-3-7B-Instruct`; pinne
 
 ## Invariants (do not break these)
 
-- **Never commit upstream material** (this repo is public, MIT). `third_party/` is git-ignored; do not copy upstream code, data or persona
-  files into this repo, and do not paste or closely adapt upstream code either: import it, call it, or read its data by path.
-  Upstream had no LICENSE file. Commit `UPSTREAM_COMMIT.txt`.
+- **Depend on upstream, don't vendor it.** Upstream is MIT-licensed (Copyright (c) 2026 Oz Amram, since commit c57238e) and its author
+  agreed to our use. `third_party/` is git-ignored; prefer importing upstream code or reading its data by path. If you do copy or
+  closely adapt upstream code, keep its MIT copyright notice with the copied code and say so in the README. Commit `UPSTREAM_COMMIT.txt`.
 - **No Instruct data in the training objective.** `train` must only use the human-written pool and the base model. Instruct answers
   are for `score`/`fit`/`behave` only. Using Instruct outputs (or Instruct self-descriptions) to learn the basis makes the result circular.
 - **Use upstream's frozen split** (`data/basis_split.json`, by question, 150/150). Weights and lambda are chosen on the fit half

@@ -3,7 +3,7 @@
 # tested against (UPSTREAM_COMMIT.txt). persona_basis.py imports upstream code and reads its data by path from there, so no
 # install is needed.
 #
-# Nothing from upstream is ever committed to this repo. Upstream has no LICENSE file: do not copy its files into this repo.
+# Upstream is MIT-licensed (since commit c57238e). We still depend on it from this git-ignored checkout instead of vendoring it.
 #
 # Usage:
 #   ./setup_upstream.sh                                  # clone (or fetch) and check out the pinned commit
