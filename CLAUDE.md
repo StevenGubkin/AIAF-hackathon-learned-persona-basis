@@ -59,7 +59,7 @@ inside the loop, benign toy traits only for planted-bad data.
 ```
 pip install -r requirements.txt
 ./setup_upstream.sh                 # clone upstream into git-ignored third_party/ at the pinned UPSTREAM_COMMIT.txt
-./run_smoke.sh                      # offline plumbing test, CPU, ~30 s; run after ANY change to persona_basis.py (PYTHON=... to pick the interpreter)
+./run_smoke.sh                      # offline plumbing test, CPU, ~30 s; run after ANY change to persona_basis.py (PYTHON=... to pick the interpreter, relative paths OK)
 python persona_basis.py pool --n 20000
 python persona_basis.py train --pool pool.jsonl --out basis.pt --ckpt
 python persona_basis.py score --basis basis.pt --which final --out hid/final      # also --which init, --which random

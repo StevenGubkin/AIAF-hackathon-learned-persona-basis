@@ -3,7 +3,7 @@
 # Numbers are MEANINGLESS; it only checks that train -> score -> fit -> behave run end to end on upstream's real data files.
 # Needs the upstream checkout (./setup_upstream.sh). The training pool here is a tiny SYNTHETIC stand-in, not oasst1.
 set -euo pipefail
-PY=${PYTHON:-python3}
+PY=$("${PYTHON:-python3}" -c "import sys; print(sys.executable)")   # absolute, so relative PYTHON paths survive the cd below
 S="$(cd "$(dirname "$0")" && pwd)/persona_basis.py"; D=$(mktemp -d); cd "$D"
 $PY - <<'EOF'
 import json, random
