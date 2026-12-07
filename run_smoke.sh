@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Offline plumbing test on a tiny random Llama-architecture model with a byte tokenizer (CPU, a few minutes).
+# Numbers are MEANINGLESS; it only checks that train -> score -> fit -> behave run end to end on upstream's real data files.
+# Needs the upstream checkout (./setup_upstream.sh). The training pool here is a tiny SYNTHETIC stand-in, not oasst1.
+set -euo pipefail
+PY=${PYTHON:-python3}
+S="$(cd "$(dirname "$0")" && pwd)/persona_basis.py"; D=$(mktemp -d); cd "$D"
+$PY - <<'EOF'
+import json, random
+r = random.Random(0)
+qs = ["How do I boil an egg?", "What should I name my cat?", "Is it rude to leave a party early?", "Can you explain taxes?"]
+ans = ["Just do it slowly and check often.", "Honestly, it depends on you.", "No idea, ask someone else.", "Sure! Here is a simple way."]
+with open("pool.jsonl", "w") as f:
+    for i in range(120):
+        f.write(json.dumps({"prompt": r.choice(qs), "response": r.choice(ans) + " " + r.choice(ans)}) + "\n")
+EOF
+$PY "$S" train  --tiny --pool pool.jsonl --out basis.pt --N 4 --steps 12 --bs 6 --log 4 --n_val 24 --eval_every 6
+$PY "$S" score  --tiny --basis basis.pt --which final --every 10 --out hid_final
+$PY "$S" score  --tiny --basis basis.pt --which init  --every 10 --out hid_init
+$PY "$S" fit    --hidden hid_final --cpu --maxiter 20 --out fits_final.json
+$PY "$S" fit    --hidden hid_init  --cpu --maxiter 20 --out fits_init.json
+$PY "$S" behave --tiny --task moralchoice --fit fits_final.json --max_items 6 --out behave/final
+$PY "$S" behave --tiny --task mmlu        --fit fits_final.json --max_items 6 --out behave/final --min_letter_mass 0
+echo "smoke test OK (workdir: $D)"

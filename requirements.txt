@@ -1,0 +1,5 @@
+torch
+transformers
+numpy
+scipy
+datasets   # only needed for the `pool` subcommand

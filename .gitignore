@@ -1,0 +1,23 @@
+# Upstream checkout: never commit (no LICENSE file upstream; see UPSTREAM.md)
+third_party/
+
+# Python / env
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# Run artefacts (regenerate with the pipeline; keep small summaries under results/ if wanted)
+basis*.pt
+prompts.jsonl
+pool.jsonl
+inst.jsonl
+results.json
+
+# Hidden-state caches from `score` (about 15 GB per basis)
+hid/
+
+# Run outputs (regenerate with the pipeline)
+fits/
+behave/
+instruct_cache/
