@@ -1,5 +1,7 @@
 # Experiments log
 
+Finished runs. New runs are requested in `pending_experiments/` and moved here once run.
+
 One folder per run, named `YYYY-MM-DD_HHMM_<short-name>` (local time of the machine that ran it, timezone in the run's README).
 Each folder holds:
 

@@ -101,6 +101,11 @@ Models default to `allenai/Olmo-3-1025-7B` / `allenai/Olmo-3-7B-Instruct`; pinne
 - The tiny smoke model barely reacts to prefixes, so smoke-test metrics are meaningless by design.
 - `transformers` kwarg differs by version (`dtype` vs `torch_dtype`); `load()` tries both.
 
+## Requesting runs
+
+Compute is run by a collaborator. To get something run, add a folder under `pending_experiments/` (see its README and
+`_TEMPLATE.md`) and push. Finished runs land in `experiments/YYYY-MM-DD_HHMM_<name>/` with a status, the output and any problems.
+
 ## Conventions
 
 - Keep it a single readable script until the experiment design settles; split into modules only when something is reused.
