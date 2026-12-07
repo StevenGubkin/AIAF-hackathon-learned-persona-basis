@@ -383,6 +383,13 @@ def cmd_train(args):
         nb = pool_metrics(model, torch.zeros(1, 0, E.shape[1], device=dev, dtype=torch.float32), val, dev, bos, args.bs)
         print(f"[held-out pool] no persona (bare transcript) NLL {nb['persona_nll'][0]:.4f}", flush=True)
         log.append({"step": -1, "bare_transcript_nll": nb["persona_nll"][0]})
+    coh_ceiling = None
+    if args.lam_coh:   # coherence floor: no persona may predict human replies much worse than no persona at all
+        if not val:
+            sys.exit("--lam_coh needs held-out pairs (--n_val > 0) to measure the no-persona baseline")
+        coh_ceiling = nb["persona_nll"][0] + args.coh_margin
+        print(f"coherence floor: per-persona NLL above {coh_ceiling:.4f} (no-persona {nb['persona_nll'][0]:.4f} + margin "
+              f"{args.coh_margin}) is penalised x {args.lam_coh}", flush=True)
         evaluate(0)
     for step in range(1, args.steps + 1):
         batch = make_batch(random.sample(ex, min(args.bs, len(ex))), dev)
@@ -397,13 +404,15 @@ def cmd_train(args):
         A = A - A.mean(1, keepdim=True)                  # centre over examples (removes per-persona quality offsets)
         div = diversity_term(A, args.div_sigma2, args.div_corr)
         man = manifold_pen(soft, En)
-        loss = nll - args.lam_div * div + args.lam_man * man
+        per_nll = -(S / Tb[:, None]).mean(0)            # (N,) each persona's own NLL/token on this batch
+        coh = F.relu(per_nll - coh_ceiling).mean() if coh_ceiling is not None else per_nll.new_zeros(())
+        loss = nll - args.lam_div * div + args.lam_man * man + args.lam_coh * coh
         opt.zero_grad(); loss.backward(); opt.step()
         if step % args.log == 0 or step == 1:
             resp = torch.softmax(S, 1).mean(0)
             ent = -(resp * (resp + 1e-9).log()).sum().item()
             print(f"step {step:4d} loss {loss.item():.4f} nll {nll.item():.4f} div {div.item():.4f} "
-                  f"man {man.item():.4f} usage-entropy {ent:.2f}/{math.log(N):.2f}", flush=True)
+                  f"man {man.item():.4f} coh {coh.item():.4f} max-persona-nll {per_nll.max().item():.2f} usage-entropy {ent:.2f}/{math.log(N):.2f}", flush=True)
         if val and args.eval_every and step % args.eval_every == 0 and step != args.steps:
             evaluate(step)
     if val:
@@ -1161,6 +1170,9 @@ def main():
     p.add_argument("--div_corr", action="store_true", help="diversity on the correlation matrix (angles between personas only; "
                    "div_sigma2 then unitless)")
     p.add_argument("--lam_man", type=float, default=0.5)
+    p.add_argument("--lam_coh", type=float, default=0.0, help="coherence floor weight: penalises each persona's NLL/token above the "
+                   "no-persona baseline (held-out) + --coh_margin (0 = off)")
+    p.add_argument("--coh_margin", type=float, default=0.5, help="nats/token a persona may be worse than no persona, free")
     p.add_argument("--n_val", type=int, default=256, help="held-out pool pairs for coherence / diversity metrics")
     p.add_argument("--eval_every", type=int, default=100)
     p.add_argument("--ckpt", action="store_true", help="gradient checkpointing (saves memory)")
@@ -1196,7 +1208,7 @@ def main():
     p.add_argument("--out", required=True)
     p = sub.add_parser("items", help="voting experiment: candidate training examples, clean or with planted toy flaws")
     p.add_argument("--run", default=str(RUN)); p.add_argument("--answers_per_q", type=int, default=2)
-    p.add_argument("--questions_per_split", type=int, default=None, help="smoke tests only"); p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--questions_per_split", type=int, default=None, help="first k questions of each half (smoke tests, pilots)"); p.add_argument("--seed", type=int, default=0)
     p.add_argument("--out", default="items.jsonl")
     p = sub.add_parser("vote", help="voting experiment: every swarm votes on every item; separation, error correlation, N_eff"); common(p)
     p.add_argument("--items", default="items.jsonl")
