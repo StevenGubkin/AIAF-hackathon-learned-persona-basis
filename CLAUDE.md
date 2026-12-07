@@ -40,6 +40,10 @@ answers tokenise cleanly and reproduce upstream's stored `n_tokens`.
   written independently from the post's protocol (upstream's scripts take one soft prefix and fixed names). Uses the fit's weights,
   never refits. Instruct scores are cached in `--instruct_cache` (shared across bases).
 
+- `sample`: answers sampled from base + each persona on hold-out questions, to read coherence by eye.
+
+`fit` and `behave` print `GATE PASS/FAIL` against the post's numbers when run on the default models and full data
+(`behave_gate_pairs`); models load at the post's pinned snapshots by default (`pinned_revision`).
 `--tiny` swaps in a random 2-layer Llama-architecture model with a byte tokenizer (`ByteTok`) on CPU.
 
 ## Scope (read this first)
@@ -54,7 +58,7 @@ inside the loop, benign toy traits only for planted-bad data.
 
 ```
 pip install -r requirements.txt
-./setup_upstream.sh                 # clone upstream into git-ignored third_party/, pip install -e it, record UPSTREAM_COMMIT.txt
+./setup_upstream.sh                 # clone upstream into git-ignored third_party/ at the pinned UPSTREAM_COMMIT.txt
 ./run_smoke.sh                      # offline plumbing test, CPU, ~30 s; run after ANY change to persona_basis.py (PYTHON=... to pick the interpreter)
 python persona_basis.py pool --n 20000
 python persona_basis.py train --pool pool.jsonl --out basis.pt --ckpt

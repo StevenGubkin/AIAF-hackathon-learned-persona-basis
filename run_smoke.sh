@@ -20,5 +20,6 @@ $PY "$S" score  --tiny --basis basis.pt --which init  --every 10 --out hid_init
 $PY "$S" fit    --hidden hid_final --cpu --maxiter 20 --out fits_final.json
 $PY "$S" fit    --hidden hid_init  --cpu --maxiter 20 --out fits_init.json
 $PY "$S" behave --tiny --task moralchoice --fit fits_final.json --max_items 6 --out behave/final
+$PY "$S" sample --tiny --basis basis.pt --n_questions 2 --max_new 20 --out samples.json
 $PY "$S" behave --tiny --task mmlu        --fit fits_final.json --max_items 6 --out behave/final --min_letter_mass 0
 echo "smoke test OK (workdir: $D)"

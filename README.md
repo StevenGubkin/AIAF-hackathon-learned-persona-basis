@@ -18,41 +18,56 @@ Status: smoke-tested offline and checked against upstream's conventions with the
 
 ## Running it on GPUs
 
-Defaults are the source post's models (`allenai/Olmo-3-1025-7B` base, `allenai/Olmo-3-7B-Instruct`); pass `--base_revision` /
-`--instruct_revision` from `third_party/psm-mixture-test/setup/model_revisions.txt` to pin the exact snapshots. One 80 GB GPU is
-what upstream used. Run times below are rough guesses, not measurements.
+Defaults are the source post's models (`allenai/Olmo-3-1025-7B` base, `allenai/Olmo-3-7B-Instruct`), loaded automatically at the
+exact snapshots the post used (from `third_party/psm-mixture-test/setup/model_revisions.txt`). The source post ran on single 80 GB
+GPUs. Run times and memory below are estimates, not measurements: nothing here has run on a GPU yet.
 
 ```bash
-pip install -r requirements.txt
-./setup_upstream.sh                      # upstream into third_party/ (code + Instruct answers + test data), records UPSTREAM_COMMIT.txt
-./run_smoke.sh                           # ~30 s on CPU; must print "smoke test OK"
+pip install -r requirements.txt          # tested on CPU with Python 3.12, torch 2.15, transformers 5.27
+./setup_upstream.sh                      # source repo at the pinned commit, into git-ignored third_party/
+./run_smoke.sh                           # ~1 min on CPU; must end with "smoke test OK"
 
-# 1. training data (human-written, oasst1) and the basis (base model only)
-python persona_basis.py pool --n 20000
-python persona_basis.py train --pool pool.jsonl --out basis.pt --ckpt          # N=16, 300 steps, batch 16 x 16 personas; tens of minutes
-#    watch the "[held-out pool]" lines: persona NLL (coherence), eff-rank and usage-entropy (diversity / collapse)
+# 0. trial run (minutes): does training fit in GPU memory, and do the numbers move?
+python persona_basis.py pool --n 20000                                          # human-written oasst1 assistant replies
+python persona_basis.py train --pool pool.jsonl --out trial.pt --ckpt --steps 3 --n_val 32 --eval_every 0
+#    Out of memory? Lower --bs (default 16 = 256 sequences of up to ~370 tokens per step; below --N the diversity term is
+#    rank-limited, so keep it as high as fits).
 
-# 2. likelihood test: the learned basis and its two controls, each fitted together with the generic header (as upstream's bases)
-for W in final init random; do
-  python persona_basis.py score --basis basis.pt --which $W --out hid/$W                          # ~15 GB disk each
-  python persona_basis.py fit   --hidden hid/$W --out fits/$W.json                              # upstream's own fit script
-done
-#    GATE: every fit must print generic header ~ -1.758 and instruct self ~ -0.898 (upstream's numbers on these answers).
-#    The fit also prints upstream's reference bases (87 hand-written personas, Assistant Axis, ...) on the same answers.
+# 1. the basis (base model + human text only), the main run and the no-diversity ablation
+python persona_basis.py train --pool pool.jsonl --out basis.pt --ckpt                    # N=16, 300 steps
+python persona_basis.py train --pool pool.jsonl --out basis_nodiv.pt --ckpt --lam_div 0  # ablation: does the diversity term matter?
+#    watch "[held-out pool]": persona NLL (coherence), eff-rank and usage-entropy (diversity / collapse)
+python persona_basis.py sample --basis basis.pt --out samples_final.json                 # read the personas: coherent characters?
+python persona_basis.py sample --basis basis.pt --which init --out samples_init.json
 
-# 3. behaviour tests with the fitted weights (not refitted); Instruct is scored once per task and cached in instruct_cache/
-for W in final init; do
+# 2. likelihood test, each basis fitted together with the generic header (as the source post's bases)
+score_fit () { python persona_basis.py score --basis $1 --which $2 --out hid/$3 && \
+               python persona_basis.py fit --hidden hid/$3 --out fits/$3.json; }      # ~15 GB disk per basis
+score_fit basis.pt final final
+score_fit basis.pt init init
+score_fit basis.pt random random
+score_fit basis_nodiv.pt final nodiv
+#    Every fit prints "GATE PASS" (generic header -1.758, Instruct -0.898 on these answers). If it prints FAIL, stop:
+#    nothing else is comparable to the post until that is fixed.
+
+# 3. behaviour tests with the fitted weights (not refitted); Instruct is scored once per task (cached in instruct_cache/)
+for W in final init nodiv; do
   python persona_basis.py behave --task moralchoice --fit fits/$W.json --out behave/$W
   python persona_basis.py behave --task mmlu        --fit fits/$W.json --out behave/$W
 done
+#    Each prints "GATE PASS" when its Instruct-only and generic-header numbers match the post's (checks our implementation).
 ```
 
-Outputs: `fits/*.json` (hold-out log P per token, bootstrap errors, gap closed, weights, diversity), `behave/<basis>/*_summary.json`
-(R² against Instruct with 95% intervals, upstream's numbers alongside) and per-item scores.
+What to send back: the `train` logs, `fits/*.json`, `behave/*/*_summary.json`, `samples_*.json`, and `UPSTREAM_COMMIT.txt`.
+`fits/*.json` has hold-out log P per token with question-bootstrap errors, gap closed, weights and diversity;
+`behave/<basis>/*_summary.json` has R² against Instruct with 95% intervals, with the post's numbers alongside.
+
+If there is compute to spare, in this order: two more training seeds (`--seed 1`, `--seed 2`) through steps 2-3, for variance;
+then `score --families legacy86` (~80 GB) + `fit`, which should land near the post's 87-persona numbers
+(arithmetic -1.723, geometric -1.606) and checks our scorer on written personas too.
 
 `fit` runs the source repo's own geometric-fit script on our stored hidden states, so mixture numbers come from the same code
-as the post's. Optional cross-check of our scorer: `score --families legacy86 --out hid/legacy86` (~80 GB) then `fit` should land
-near the post's 87-persona numbers (arithmetic -1.723, geometric -1.606).
+as the post's.
 
 ## Relationship to the source repo and licence
 

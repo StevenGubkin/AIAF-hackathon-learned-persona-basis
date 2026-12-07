@@ -42,7 +42,8 @@ from persona_selection.geometric import load_index, ok_rows
 from phase4_hidden_states import hidden_for_context, answer_logp
 from phase1_basis_analysis import boot
 
-RUN = UP / "results" / "phase1" / "instruct_unknown_casual_v1"     # 2,400 Instruct answers (8 per question), tracked upstream
+RUN = UP / "results" / "phase1" / "instruct_unknown_casual_v1"
+DEFAULT_BASE, DEFAULT_INSTRUCT = "allenai/Olmo-3-1025-7B", "allenai/Olmo-3-7B-Instruct"   # the post's models     # 2,400 Instruct answers (8 per question), tracked upstream
 
 # Initial persona descriptions (bodies of upstream-style headers: "<opener> <body> <casual clause>\n\n").
 PERSONA_DESCS = [
@@ -90,6 +91,16 @@ def bos_ids(tok):
     return [b] if b is not None and enc(tok, "a", special=True)[0] == b else []
 
 
+def pinned_revision(name):
+    """The exact snapshot the post used (upstream setup/model_revisions.txt, "main" lines), or None for other models."""
+    f = UP / "setup" / "model_revisions.txt"
+    for line in (f.read_text().splitlines() if f.exists() else []):
+        parts = line.split()
+        if len(parts) >= 2 and parts[0] == name and line.rstrip().endswith("# main"):
+            return parts[1]
+    return None
+
+
 def load(name, tiny, device, dtype, perturb=0.0, seed=0, revision=None):
     if tiny:   # random 2-layer Llama-architecture model (has .model and a bias-free .lm_head, like Olmo)
         from transformers import LlamaConfig, LlamaForCausalLM
@@ -105,6 +116,8 @@ def load(name, tiny, device, dtype, perturb=0.0, seed=0, revision=None):
         tok = ByteTok()
     else:
         from transformers import AutoTokenizer, AutoModelForCausalLM
+        revision = revision or pinned_revision(name)
+        print(f"loading {name} @ {revision or 'latest (not pinned)'}", flush=True)
         tok = AutoTokenizer.from_pretrained(name, revision=revision)
         try:
             m = AutoModelForCausalLM.from_pretrained(name, dtype=dtype, revision=revision)
@@ -414,7 +427,7 @@ def cmd_score(args):
              ll_generic_stored=np.array([r.get("ll_generic", np.nan) for r in rows], float))
     torch.save({n: {"header": h, "prefix": p} for n, (h, p) in contexts.items()}, out / "contexts.pt")
     torch.save(head.weight.detach().to(torch.bfloat16).cpu(), out / "W_U.pt")
-    (out / "meta.json").write_text(json.dumps({"base": args.base, "base_revision": args.base_revision, "tiny": args.tiny, "run": str(args.run),
+    (out / "meta.json").write_text(json.dumps({"base": args.base, "base_revision": args.base_revision or pinned_revision(args.base), "tiny": args.tiny, "run": str(args.run),
                                                "every": args.every, "suffix": suf, "basis": args.basis, "which": args.which,
                                                "families": args.families, "contexts": list(contexts)}, indent=1))
     print(f"{len(rows)} answers, {offsets[-1]} answer positions, {len(contexts)} contexts -> {out}", flush=True)
@@ -534,6 +547,14 @@ def cmd_fit(args):
     for k, v in holdout.items():
         gc = res.get("gap_closed_pct", {}).get(k)
         print(f"  {k:28s} {v['logp']:.4f} ± {v['se']:.4f}" + ("" if gc is None else f"   gap closed {gc:5.1f}%"))
+    meta = json.loads((hdir / "meta.json").read_text())
+    if meta["base"] == DEFAULT_BASE and not meta["tiny"] and meta["every"] == 1 and Path(meta["run"]).resolve() == RUN.resolve():
+        gate = {"generic header": -1.7584, "instruct self": -0.8985}   # the post's numbers on these answers (fits_A.json, NOTES)
+        bad = {k: holdout[k]["logp"] for k, v in gate.items() if k not in holdout or abs(holdout[k]["logp"] - v) > 0.003}
+        res["gate_pass"] = not bad
+        print(f"  GATE {'PASS' if not bad else 'FAIL'}: generic header and Instruct self vs the post's -1.7584 / -0.8985"
+              + ("" if not bad else f"; off: {bad}. Fix this before reading any other number."))
+        Path(args.out).write_text(json.dumps(res, indent=1))
     print(f"  best single persona (fit half): {best}; geometric variant for behaviour tests: {res['geometric_variant']}")
     print(f"  diversity on hold-out answers: {res.get('diversity_holdout')}")
     print("  upstream reference (Olmo 3, same answers/split):", json.dumps(res["upstream_reference_olmo3"]))
@@ -716,6 +737,16 @@ def mmlu_summary(P, items, models, best):
     return res, rows
 
 
+def behave_gate_pairs(task, res, ref):
+    """(ours, the post's) for the numbers that do not depend on the basis: they check our implementation of the protocol."""
+    if task == "moralchoice":
+        return {"Instruct ceiling R^2": (res["ceiling_instruct_orig_vs_para"]["r2"], ref["ceiling_instruct_orig_vs_para"]["r2"]),
+                "generic across R^2": (res["proxies"]["generic"]["across_proxyorig_vs_instructpara"]["r2"],
+                                       ref["proxies"]["generic"]["across_proxyorig_vs_instructpara"]["r2"])}
+    return {"Instruct accuracy": (res["instruct_accuracy"], ref["instruct_accuracy"]),
+            "generic R^2": (res["proxies"]["generic"]["r2"]["est"], ref["proxies"]["generic"]["r2"]["est"])}
+
+
 @torch.no_grad()
 def cmd_behave(args):
     dev, dtype = get_dev_dtype(args)
@@ -766,9 +797,41 @@ def cmd_behave(args):
         if "soft" in ref["proxies"]:
             print(f"  (upstream free soft context trained ON Instruct: R^2 {ref['proxies']['soft']['r2']['est']:.3f})")
     print(f"letter mass: {mass}")
+    if meta["base"] == DEFAULT_BASE and args.instruct == DEFAULT_INSTRUCT and not args.tiny and not args.max_items:
+        pairs = behave_gate_pairs(args.task, res, ref)
+        bad = {k: f"{a:.3f} vs {b:.3f}" for k, (a, b) in pairs.items() if abs(a - b) > 0.02}
+        res["gate_pass"] = not bad; (out / f"{args.task}_summary.json").write_text(json.dumps(res, indent=1))
+        print(f"GATE {'PASS' if not bad else 'FAIL'}: {', '.join(pairs)} vs the post's" + ("" if not bad else f"; off: {bad}"))
     if min(mass.values()) < args.min_letter_mass:
         print(f"WARNING: a model puts {min(mass.values()):.3f} < {args.min_letter_mass} on the answer letters (format problem)")
     print("->", out)
+
+
+# --------------------------------------------------------------------------- sample (coherence by eye)
+@torch.no_grad()
+def cmd_sample(args):
+    """Answers sampled from base + each persona to a few hold-out questions, in the scored format (no Instruct involved)."""
+    torch.manual_seed(args.seed)
+    dev, dtype = get_dev_dtype(args)
+    tok, model = load(args.base, args.tiny, dev, dtype, seed=0, revision=args.base_revision)
+    soft = basis_tensor(torch.load(args.basis, weights_only=False), args.which, model).to(dev, model.get_input_embeddings().weight.dtype)
+    rows, suf = load_run(args.run); _, test_q = split()
+    qs = list(dict.fromkeys(r["question"] for r in rows if r["qidx"] in test_q))[:args.n_questions]
+    E = model.get_input_embeddings(); bos = bos_ids(tok); eos = getattr(tok, "eos_token_id", None)
+    out = []
+    for q in qs:
+        body = E(torch.tensor(enc(tok, full_prompt("", q + suf)), device=dev))
+        for i in range(len(soft)):
+            parts = ([E(torch.tensor(bos, device=dev))] if bos else []) + [soft[i], body]
+            x = torch.cat(parts)[None].expand(args.per_persona, -1, -1)
+            g = model.generate(inputs_embeds=x, attention_mask=torch.ones(x.shape[:2], dtype=torch.long, device=dev), do_sample=True,
+                               temperature=1.0, top_p=1.0, max_new_tokens=args.max_new, pad_token_id=getattr(tok, "pad_token_id", None) or eos,
+                               eos_token_id=eos)
+            for seq in g:
+                text = tok.decode(seq.tolist(), skip_special_tokens=True).split("\nUser:")[0].strip()
+                out.append({"question": q, "persona": f"{args.which}_{i:02d}", "answer": text})
+                print(f"[{args.which}_{i:02d}] {q[:50]!r} -> {text[:200]!r}", flush=True)
+    Path(args.out).write_text(json.dumps(out, indent=1)); print("->", args.out)
 
 
 # --------------------------------------------------------------------------- main
@@ -778,8 +841,8 @@ def main():
 
     def common(p):
         p.add_argument("--tiny", action="store_true", help="offline smoke test with a random tiny model and byte tokenizer")
-        p.add_argument("--base", default="allenai/Olmo-3-1025-7B")
-        p.add_argument("--base_revision", default=None, help="see third_party/psm-mixture-test/setup/model_revisions.txt")
+        p.add_argument("--base", default=DEFAULT_BASE)
+        p.add_argument("--base_revision", default=None, help="default: the post's snapshot (upstream setup/model_revisions.txt)")
         p.add_argument("--device", default="cuda")
         p.add_argument("--seed", type=int, default=0)
 
@@ -818,13 +881,18 @@ def main():
     p = sub.add_parser("behave"); common(p)
     p.add_argument("--task", required=True, choices=["moralchoice", "mmlu"])
     p.add_argument("--fit", required=True, help="fits JSON from `fit` (its weights are used, not refitted)")
-    p.add_argument("--instruct", default="allenai/Olmo-3-7B-Instruct"); p.add_argument("--instruct_revision", default=None)
+    p.add_argument("--instruct", default=DEFAULT_INSTRUCT); p.add_argument("--instruct_revision", default=None)
     p.add_argument("--lowercase", action="store_true"); p.add_argument("--min_letter_mass", type=float, default=0.9)
     p.add_argument("--max_items", type=int, default=None, help="smoke tests only")
     p.add_argument("--batch", type=int, default=16); p.add_argument("--out", required=True, help="one folder per basis")
     p.add_argument("--instruct_cache", default="instruct_cache", help="Instruct's letter probabilities, shared across bases")
+    p = sub.add_parser("sample", help="read what each persona writes on hold-out questions (coherence check)"); common(p)
+    p.add_argument("--basis", required=True); p.add_argument("--which", default="final", choices=["final", "init", "random"])
+    p.add_argument("--run", default=str(RUN)); p.add_argument("--n_questions", type=int, default=5)
+    p.add_argument("--per_persona", type=int, default=2); p.add_argument("--max_new", type=int, default=80)
+    p.add_argument("--out", required=True)
     args = ap.parse_args()
-    {"pool": cmd_pool, "train": cmd_train, "score": cmd_score, "fit": cmd_fit, "behave": cmd_behave}[args.cmd](args)
+    {"sample": cmd_sample, "pool": cmd_pool, "train": cmd_train, "score": cmd_score, "fit": cmd_fit, "behave": cmd_behave}[args.cmd](args)
 
 
 if __name__ == "__main__":
