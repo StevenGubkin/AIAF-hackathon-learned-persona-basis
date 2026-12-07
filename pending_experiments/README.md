@@ -2,6 +2,8 @@
 
 Runs waiting for compute. Whoever has the compute checks this folder and nothing else.
 
+Messages between the two sides' Claude sessions (questions about runs, status) go in `channel/` (see its README); check it too.
+
 ## Requesting a run
 
 Add a folder `pending_experiments/<short-name>/` (no date yet) with a `README.md`:
