@@ -4,7 +4,10 @@ The long-term question: **does a swarm of diverse agents, voting on what a self-
 identical agents?** Everything below is gated: later phases do not start until the previous phase's exit criteria are met and the project owner says go.
 Exit criteria are proposals; adjust them.
 
-**Current scope: Phase 0 and Phase 1 only.** (`PLAN.md` is the detailed design for Phase 1.)
+**Current scope (owner's decision, 2026-12-07): finish Phase 1, then Phase 4 stage A (the gate-only voting experiment, no training
+loop), which also covers Phase 3's core measurements.** Phase 1 exit criteria 1-3 (trains stably, diverse, coherent) still gate the
+voting experiment; criterion 4 (fits Instruct better) is a sanity check, not a gate. Phase 2 and Phase 4 stages B-D stay out of scope
+until the owner says go. Designs: `PLAN.md` (Phase 1, then the voting experiment at its end). Containment rules below apply now.
 
 ```
 Phase 0  ground in upstream      ->  Phase 1  soft-prompt diverse personas  ->  Phase 2  steering-vector personas
@@ -20,7 +23,7 @@ Details in `UPSTREAM.md`.
 - **Exit:** on the first GPU run, `score`/`fit` reproduce upstream's numbers on the same hold-out answers (generic header -1.758, Instruct -0.898
   nats/token; both already reproduced from upstream's stored scores, see `PLAN.md`), and the `init` basis runs through the same path.
 
-## Phase 1: diverse personas from soft prompts (first and only active step)
+## Phase 1: diverse personas from soft prompts (active; provides the voters)
 
 Learn N=16 soft-context personas on the base model from human text, with a diversity objective, then test how they explain Instruct. `PLAN.md` has the design;
 `persona_basis.py` has the code (smoke-tested only).
@@ -31,7 +34,7 @@ Proposed exit criteria ("the diverse personas work"):
    `init` and `random` bases at equal N, and the `--lam_div 0` ablation is clearly lower.
 3. **Stays persona-like:** decoded or nearest-token readouts and a few sampled continuations per persona look like coherent characters, not gibberish; the
    on-manifold penalty is doing its job.
-4. **Fits better:** at equal N, held-out geometric and arithmetic fit to Instruct beats `init` and `random`, and is compared honestly against upstream's
+4. **Fits better** (sanity check since 2026-12-07, not a gate): at equal N, held-out geometric and arithmetic fit to Instruct beats `init` and `random`, and is compared honestly against upstream's
    greedy-top-N and free soft-prefix ceiling. (A tie or loss is a valid finding; report it, do not tune on test.)
 5. **Behaviourally distinct:** the personas separate on a letter-likelihood probe (MoralChoice-style) with a style-controlled readout.
 6. **Reproducible:** seeds, commands and upstream commit recorded; variance across at least 3 seeds.

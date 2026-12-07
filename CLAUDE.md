@@ -50,9 +50,10 @@ answers tokenise cleanly and reproduce upstream's stored `n_tokens`.
 ## Scope (read this first)
 
 `ROADMAP.md` lays out the long-term goal: a swarm of diverse agents voting on what a self-improving system may train on (Phase 4), reached via
-diverse soft-prompt personas (Phase 1), steering-vector personas (Phase 2) and swarm-vs-identical tests (Phase 3). **Current scope is Phase 0 and Phase 1
-only.** Do not start Phases 2-4 until Phase 1's exit criteria are met and the user says so. If you work on Phase 4 later, `ROADMAP.md`'s containment
-rules are binding: small open models, offline, no agent tool access, human approval of every training step, never modify the gate/voter/eval code from
+diverse soft-prompt personas (Phase 1), steering-vector personas (Phase 2) and swarm-vs-identical tests (Phase 3). **Current scope (user's
+decision, 2026-12-07): finish Phase 1, then Phase 4 stage A, the gate-only voting experiment (design at the end of `PLAN.md`):** do diverse
+swarms reject planted-flaw training data better than identical swarms and cheap-diversity controls? Approximating Instruct is now a sanity check,
+not the goal. Phase 2 and Phase 4 stages B-D stay out of scope until the user says go. `ROADMAP.md`'s containment rules are binding now: small open models, offline, no agent tool access, human approval of every training step, never modify the gate/voter/eval code from
 inside the loop, benign toy traits only for planted-bad data.
 
 ## Commands
@@ -118,5 +119,5 @@ Compute is run by a collaborator. To get something run, add a folder under `pend
 
 1. First GPU run (README order). Gate: generic header ≈ −1.758 and Instruct self ≈ −0.898 hold-out; `init` basis through the same path.
 2. Tune `--lam_div`, `--div_sigma2`, `--lam_man`, `--lr` on held-out POOL metrics (not on the Instruct hold-out); ablate `--lam_div 0`.
-3. Equal-N baseline: greedy top-16 from a hand-written basis (upstream fit E / `phase4_bases_greedy.py`).
-4. Psychometric battery; balanced hard-EM variant (Wen et al. 2022); activation-space basis (Phase 2).
+3. Build the voting experiment (`items` and `vote` subcommands; design at the end of `PLAN.md`), smoke-test it on the tiny model.
+4. Lower priority now: equal-N greedy baseline (upstream `phase4_bases_greedy.py`); psychometric battery; activation-space basis (Phase 2).

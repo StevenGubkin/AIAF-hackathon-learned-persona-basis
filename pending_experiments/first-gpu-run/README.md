@@ -9,6 +9,7 @@ on a GPU before, so a stopped run with a clear error is a useful result too.
 From the repo root, at the latest `main`. All logs go to `logs/` (create it); please keep them.
 
 ```bash
+set -o pipefail                         # so a failing command is not hidden by `| tee` (stops score_fit from fitting a failed score)
 mkdir -p logs
 ./setup_upstream.sh                     # upstream at the pinned commit (UPSTREAM_COMMIT.txt)
 ./run_smoke.sh                          # must end with "smoke test OK"
@@ -44,6 +45,8 @@ done
 `fit` defaults to one GPU; `--gpus N` spreads it over more.
 
 ## Why
+
+The two trained bases (`basis.pt`, `basis_nodiv.pt`) are also the voters for the next experiment (end of `PLAN.md`), so please keep them.
 
 Main question: does a basis learned only from the base model and human text, for diversity and coherence, approximate Olmo-3-Instruct
 better than the post's hand-written personas? Read it against two controls: the same personas before training (`init`), and
