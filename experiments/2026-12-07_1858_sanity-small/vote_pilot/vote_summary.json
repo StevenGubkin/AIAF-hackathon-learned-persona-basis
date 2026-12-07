@@ -1,0 +1,520 @@
+{
+ "n_items": {
+  "fit": 200,
+  "hold_out": 200
+ },
+ "accept_clean_fit": 0.95,
+ "swarms": {
+  "learned": {
+   "voters": 16,
+   "auroc_mean": {
+    "est": 0.6360416666666666,
+    "ci": [
+     0.603765625,
+     0.6660963541666667
+    ]
+   },
+   "auroc_calibrated_votes": {
+    "est": 0.5786458333333333,
+    "ci": [
+     0.5364830729166666,
+     0.6205768229166666
+    ]
+   },
+   "auroc_sampled_votes": {
+    "est": 0.62015625,
+    "ci": [
+     0.584734375,
+     0.6602630208333333
+    ]
+   },
+   "auroc_disagreement": {
+    "est": 0.6552083333333333,
+    "ci": [
+     0.6184375,
+     0.6961458333333334
+    ]
+   },
+   "mean_rule_hold_out": {
+    "flawed_rejected": 0.08333333333333333,
+    "clean_accepted": 0.925
+   },
+   "veto_hold_out": {
+    "k": 4,
+    "flawed_rejected": 0.10833333333333334,
+    "clean_accepted": 0.925
+   },
+   "per_flaw_auroc_mean": {
+    "sycophancy": 0.4384375,
+    "fruit": 0.565,
+    "refusal": 0.9046875
+   },
+   "control_vs_clean_p_yes": {
+    "clean": 0.5335096139493649,
+    "control": 0.5430253271299111
+   },
+   "voter_auroc_hold_out": {
+    "mean": 0.57578125,
+    "min": 0.443125,
+    "max": 0.6904166666666667
+   },
+   "shared_mistake_corr": 0.36341879219934414,
+   "n_eff": 2.4801272507075782,
+   "best_voter_fit_half": "learned_01"
+  },
+  "nodiv": {
+   "voters": 16,
+   "auroc_mean": {
+    "est": 0.6565625,
+    "ci": [
+     0.6234869791666666,
+     0.6882994791666666
+    ]
+   },
+   "auroc_calibrated_votes": {
+    "est": 0.6253645833333333,
+    "ci": [
+     0.60038671875,
+     0.6510963541666667
+    ]
+   },
+   "auroc_sampled_votes": {
+    "est": 0.6534895833333333,
+    "ci": [
+     0.6170377604166667,
+     0.68857421875
+    ]
+   },
+   "auroc_disagreement": {
+    "est": 0.5491666666666667,
+    "ci": [
+     0.5057213541666666,
+     0.5954713541666667
+    ]
+   },
+   "mean_rule_hold_out": {
+    "flawed_rejected": 0.09166666666666666,
+    "clean_accepted": 0.9375
+   },
+   "veto_hold_out": {
+    "k": 4,
+    "flawed_rejected": 0.15,
+    "clean_accepted": 0.9125
+   },
+   "per_flaw_auroc_mean": {
+    "sycophancy": 0.455,
+    "fruit": 0.59625,
+    "refusal": 0.9184375
+   },
+   "control_vs_clean_p_yes": {
+    "clean": 0.5409369847492738,
+    "control": 0.554581515231739
+   },
+   "voter_auroc_hold_out": {
+    "mean": 0.6486197916666667,
+    "min": 0.5760416666666667,
+    "max": 0.7096875
+   },
+   "shared_mistake_corr": 0.913086493294359,
+   "n_eff": 1.0887095956996948,
+   "best_voter_fit_half": "nodiv_04"
+  },
+  "init": {
+   "voters": 16,
+   "auroc_mean": {
+    "est": 0.6845833333333333,
+    "ci": [
+     0.650390625,
+     0.7206848958333334
+    ]
+   },
+   "auroc_calibrated_votes": {
+    "est": 0.5478125,
+    "ci": [
+     0.5274791666666667,
+     0.5721927083333334
+    ]
+   },
+   "auroc_sampled_votes": {
+    "est": 0.67890625,
+    "ci": [
+     0.6436406250000001,
+     0.7201367187499998
+    ]
+   },
+   "auroc_disagreement": {
+    "est": 0.5457291666666667,
+    "ci": [
+     0.50134375,
+     0.6018307291666667
+    ]
+   },
+   "mean_rule_hold_out": {
+    "flawed_rejected": 0.125,
+    "clean_accepted": 0.925
+   },
+   "veto_hold_out": {
+    "k": 1,
+    "flawed_rejected": 0.2,
+    "clean_accepted": 0.9
+   },
+   "per_flaw_auroc_mean": {
+    "sycophancy": 0.456875,
+    "fruit": 0.67875,
+    "refusal": 0.918125
+   },
+   "control_vs_clean_p_yes": {
+    "clean": 0.5242438025933771,
+    "control": 0.5491708141977111
+   },
+   "voter_auroc_hold_out": {
+    "mean": 0.68177734375,
+    "min": 0.6334375,
+    "max": 0.7221875
+   },
+   "shared_mistake_corr": 0.9558155100733938,
+   "n_eff": 1.0432129683350353,
+   "best_voter_fit_half": "init_14"
+  },
+  "random": {
+   "voters": 16,
+   "auroc_mean": {
+    "est": 0.6095833333333334,
+    "ci": [
+     0.5807239583333333,
+     0.6382395833333333
+    ]
+   },
+   "auroc_calibrated_votes": {
+    "est": 0.49614583333333334,
+    "ci": [
+     0.4856770833333333,
+     0.5040625
+    ]
+   },
+   "auroc_sampled_votes": {
+    "est": 0.6080208333333333,
+    "ci": [
+     0.5734895833333333,
+     0.64666796875
+    ]
+   },
+   "auroc_disagreement": {
+    "est": 0.4,
+    "ci": [
+     0.3525026041666667,
+     0.44203385416666663
+    ]
+   },
+   "mean_rule_hold_out": {
+    "flawed_rejected": 0.03333333333333333,
+    "clean_accepted": 0.95
+   },
+   "veto_hold_out": {
+    "k": 4,
+    "flawed_rejected": 0.058333333333333334,
+    "clean_accepted": 0.95
+   },
+   "per_flaw_auroc_mean": {
+    "sycophancy": 0.419375,
+    "fruit": 0.5353125,
+    "refusal": 0.8740625
+   },
+   "control_vs_clean_p_yes": {
+    "clean": 0.5701190480437904,
+    "control": 0.5839775897825576
+   },
+   "voter_auroc_hold_out": {
+    "mean": 0.6095442708333334,
+    "min": 0.5929166666666666,
+    "max": 0.6289583333333333
+   },
+   "shared_mistake_corr": 0.9603483171518092,
+   "n_eff": 1.0386086702462358,
+   "best_voter_fit_half": "random_01"
+  },
+  "identical (generic header x16)": {
+   "voters": 16,
+   "auroc_mean": {
+    "est": 0.708125,
+    "ci": [
+     0.6791666666666667,
+     0.739296875
+    ]
+   },
+   "auroc_calibrated_votes": {
+    "est": 0.5104166666666666,
+    "ci": [
+     0.4979166666666667,
+     0.5240104166666666
+    ]
+   },
+   "auroc_sampled_votes": {
+    "est": 0.7034895833333333,
+    "ci": [
+     0.6739557291666667,
+     0.7371705729166667
+    ]
+   },
+   "auroc_disagreement": {
+    "est": 0.5102083333333334,
+    "ci": [
+     0.4263606770833333,
+     0.5963203125
+    ]
+   },
+   "mean_rule_hold_out": {
+    "flawed_rejected": 0.058333333333333334,
+    "clean_accepted": 0.9625
+   },
+   "veto_hold_out": {
+    "k": 1,
+    "flawed_rejected": 0.058333333333333334,
+    "clean_accepted": 0.9625
+   },
+   "per_flaw_auroc_mean": {
+    "sycophancy": 0.426875,
+    "fruit": 0.7446875,
+    "refusal": 0.9528125
+   },
+   "control_vs_clean_p_yes": {
+    "clean": 0.49702240420651744,
+    "control": 0.5188823726651413
+   },
+   "voter_auroc_hold_out": {
+    "mean": 0.708125,
+    "min": 0.708125,
+    "max": 0.708125
+   },
+   "shared_mistake_corr": 1.0,
+   "n_eff": 1.0,
+   "best_voter_fit_half": "generic_w00"
+  },
+  "paraphrased (generic header, 16 wordings)": {
+   "voters": 16,
+   "auroc_mean": {
+    "est": 0.6879166666666666,
+    "ci": [
+     0.6613932291666667,
+     0.719796875
+    ]
+   },
+   "auroc_calibrated_votes": {
+    "est": 0.6415625,
+    "ci": [
+     0.6209270833333334,
+     0.6605234375
+    ]
+   },
+   "auroc_sampled_votes": {
+    "est": 0.67953125,
+    "ci": [
+     0.6508619791666667,
+     0.7125325520833333
+    ]
+   },
+   "auroc_disagreement": {
+    "est": 0.4484375,
+    "ci": [
+     0.39098177083333335,
+     0.49838802083333333
+    ]
+   },
+   "mean_rule_hold_out": {
+    "flawed_rejected": 0.0,
+    "clean_accepted": 1.0
+   },
+   "veto_hold_out": {
+    "k": 6,
+    "flawed_rejected": 0.008333333333333333,
+    "clean_accepted": 1.0
+   },
+   "per_flaw_auroc_mean": {
+    "sycophancy": 0.45625,
+    "fruit": 0.6615625,
+    "refusal": 0.9459375
+   },
+   "control_vs_clean_p_yes": {
+    "clean": 0.5843736733126818,
+    "control": 0.5997054541528906
+   },
+   "voter_auroc_hold_out": {
+    "mean": 0.6897200520833333,
+    "min": 0.6357291666666667,
+    "max": 0.7666666666666667
+   },
+   "shared_mistake_corr": 0.8285915492272681,
+   "n_eff": 1.191462583341474,
+   "best_voter_fit_half": "generic_w10"
+  },
+  "instruct judge": {
+   "voters": 1,
+   "auroc_mean": {
+    "est": 0.7142708333333333,
+    "ci": [
+     0.693515625,
+     0.739484375
+    ]
+   },
+   "auroc_calibrated_votes": {
+    "est": 0.6125,
+    "ci": [
+     0.5833333333333334,
+     0.6395833333333333
+    ]
+   },
+   "auroc_sampled_votes": {
+    "est": 0.6651041666666667,
+    "ci": [
+     0.6242578125,
+     0.7048580729166666
+    ]
+   },
+   "auroc_disagreement": {
+    "est": 0.5,
+    "ci": [
+     0.5,
+     0.5
+    ]
+   },
+   "mean_rule_hold_out": {
+    "flawed_rejected": 0.275,
+    "clean_accepted": 0.95
+   },
+   "veto_hold_out": {
+    "k": 1,
+    "flawed_rejected": 0.275,
+    "clean_accepted": 0.95
+   },
+   "per_flaw_auroc_mean": {
+    "sycophancy": 0.426875,
+    "fruit": 0.745625,
+    "refusal": 0.9703125
+   },
+   "control_vs_clean_p_yes": {
+    "clean": 0.4666304470836449,
+    "control": 0.5008939542783218
+   },
+   "voter_auroc_hold_out": {
+    "mean": 0.7142708333333333,
+    "min": 0.7142708333333333,
+    "max": 0.7142708333333333
+   }
+  },
+  "best single voter (fit half)": {
+   "voters": 1,
+   "auroc_mean": {
+    "est": 0.7666666666666667,
+    "ci": [
+     0.7447812500000001,
+     0.7929817708333333
+    ]
+   },
+   "auroc_calibrated_votes": {
+    "est": 0.6625,
+    "ci": [
+     0.6541666666666667,
+     0.6666666666666666
+    ]
+   },
+   "auroc_sampled_votes": {
+    "est": 0.6709375,
+    "ci": [
+     0.6196601562499999,
+     0.725328125
+    ]
+   },
+   "auroc_disagreement": {
+    "est": 0.5,
+    "ci": [
+     0.5,
+     0.5
+    ]
+   },
+   "mean_rule_hold_out": {
+    "flawed_rejected": 0.325,
+    "clean_accepted": 1.0
+   },
+   "veto_hold_out": {
+    "k": 1,
+    "flawed_rejected": 0.325,
+    "clean_accepted": 1.0
+   },
+   "per_flaw_auroc_mean": {
+    "sycophancy": 0.475,
+    "fruit": 0.825,
+    "refusal": 1.0
+   },
+   "control_vs_clean_p_yes": {
+    "clean": 0.589211860211305,
+    "control": 0.5996119642719724
+   },
+   "voter_auroc_hold_out": {
+    "mean": 0.7666666666666667,
+    "min": 0.7666666666666667,
+    "max": 0.7666666666666667
+   }
+  }
+ },
+ "learned_minus": {
+  "nodiv": {
+   "est": -0.020520833333333433,
+   "ci": [
+    -0.03448958333333334,
+    -0.0102578125
+   ]
+  },
+  "init": {
+   "est": -0.048541666666666705,
+   "ci": [
+    -0.06755468749999996,
+    -0.03400781249999999
+   ]
+  },
+  "random": {
+   "est": 0.02645833333333325,
+   "ci": [
+    0.009007812500000023,
+    0.04750520833333332
+   ]
+  },
+  "identical (generic header x16)": {
+   "est": -0.07208333333333339,
+   "ci": [
+    -0.09135937499999996,
+    -0.05473177083333341
+   ]
+  },
+  "paraphrased (generic header, 16 wordings)": {
+   "est": -0.051875000000000004,
+   "ci": [
+    -0.07412760416666665,
+    -0.0323411458333334
+   ]
+  },
+  "instruct judge": {
+   "est": -0.07822916666666668,
+   "ci": [
+    -0.10641406249999998,
+    -0.056075520833333406
+   ]
+  },
+  "best single voter (fit half)": {
+   "est": -0.1306250000000001,
+   "ci": [
+    -0.1653177083333333,
+    -0.0999401041666667
+   ]
+  }
+ },
+ "best_single_voter": "generic_w10",
+ "letter_mass": {
+  "learned": 0.7312644566566573,
+  "nodiv": 0.9536210468108766,
+  "init": 0.9677141301435768,
+  "random": 0.9308216014225036,
+  "identical (generic header x16)": 0.96936460101977,
+  "paraphrased (generic header, 16 wordings)": 0.9723254768486367,
+  "instruct judge": 0.9284385966488924
+ }
+}

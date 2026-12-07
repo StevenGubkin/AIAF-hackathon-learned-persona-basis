@@ -1,0 +1,28 @@
+== pb-s-corr job 23808 on b200-3 at 2026-12-07 22:09:29 UTC, repo 13ef52e
+NVIDIA B200, 183359 MiB
+== s_corr: persona_basis.py train --pool pool.jsonl --ckpt --steps 100 --eval_every 25 --out s_corr.pt --div_corr at 2026-12-07 22:09:30
+loading allenai/Olmo-3-1025-7B @ a81bae42db3975be1671e27b9c9a56da1a9f980f
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 43/355 [00:00<00:01, 211.55it/s]Loading weights:  19%|█▉        | 67/355 [00:00<00:01, 202.47it/s]Loading weights:  26%|██▌       | 91/355 [00:00<00:02, 104.67it/s]Loading weights:  33%|███▎      | 118/355 [00:01<00:03, 78.96it/s]Loading weights:  36%|███▋      | 129/355 [00:01<00:03, 56.60it/s]Loading weights:  39%|███▊      | 137/355 [00:01<00:03, 58.25it/s]Loading weights:  51%|█████     | 181/355 [00:01<00:01, 97.40it/s]Loading weights:  54%|█████▍    | 193/355 [00:02<00:01, 97.07it/s]Loading weights:  58%|█████▊    | 205/355 [00:02<00:02, 65.46it/s]Loading weights:  63%|██████▎   | 225/355 [00:02<00:02, 62.63it/s]Loading weights:  66%|██████▋   | 236/355 [00:03<00:01, 64.06it/s]Loading weights:  73%|███████▎  | 258/355 [00:03<00:01, 74.45it/s]Loading weights:  75%|███████▌  | 267/355 [00:03<00:01, 63.59it/s]Loading weights:  80%|████████  | 285/355 [00:03<00:00, 71.51it/s]Loading weights:  83%|████████▎ | 293/355 [00:03<00:00, 67.53it/s]Loading weights:  85%|████████▍ | 301/355 [00:03<00:00, 63.12it/s]Loading weights:  88%|████████▊ | 312/355 [00:04<00:00, 63.72it/s]Loading weights:  90%|█████████ | 320/355 [00:04<00:00, 60.84it/s]Loading weights: 100%|██████████| 355/355 [00:04<00:00, 81.31it/s]
+/data/rockysison/retreat-2026/persona-basis/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3207: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 577.00it/s]
+pool: 13424 train / 256 held-out pairs; N=16 K=46 BOS=[] emb_std=0.1258
+[held-out pool] no persona (bare transcript) NLL 1.7632
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+step    1 loss 2.1687 nll 2.2923 div 2.4725 man 0.0000 coh 0.0000 max-persona-nll 2.35 usage-entropy 2.28/2.77
+step   10 loss 2.0643 nll 2.2061 div 2.9310 man 0.0094 coh 0.0000 max-persona-nll 2.35 usage-entropy 2.54/2.77
+step   20 loss 1.7183 nll 1.8669 div 3.1616 man 0.0189 coh 0.0000 max-persona-nll 1.98 usage-entropy 2.62/2.77
+[held-out pool @ 25] mixture NLL 1.6620 | persona NLL mean 1.7152 max 1.7453 | eff-rank 9.72/16 | mean|corr| 0.20 | usage-entropy 2.59/2.77 | manifold 0.0230
+step   30 loss 1.5007 nll 1.6382 div 3.0038 man 0.0253 coh 0.0000 max-persona-nll 1.76 usage-entropy 2.21/2.77
+step   40 loss 1.5975 nll 1.7480 div 3.3107 man 0.0301 coh 0.0000 max-persona-nll 1.92 usage-entropy 2.27/2.77
+step   50 loss 1.8351 nll 1.9822 div 3.2850 man 0.0344 coh 0.0000 max-persona-nll 2.26 usage-entropy 2.07/2.77
+[held-out pool @ 50] mixture NLL 1.6502 | persona NLL mean 1.7383 max 1.8300 | eff-rank 8.37/16 | mean|corr| 0.22 | usage-entropy 2.33/2.77 | manifold 0.0347
+step   60 loss 1.9433 nll 2.0934 div 3.3848 man 0.0381 coh 0.0000 max-persona-nll 2.31 usage-entropy 2.10/2.77
+step   70 loss 1.5505 nll 1.6965 div 3.3315 man 0.0412 coh 0.0000 max-persona-nll 1.89 usage-entropy 2.35/2.77
+[held-out pool @ 75] mixture NLL 1.6471 | persona NLL mean 1.7376 max 1.8186 | eff-rank 8.43/16 | mean|corr| 0.22 | usage-entropy 2.28/2.77 | manifold 0.0426
+step   80 loss 1.7664 nll 1.9023 div 3.1537 man 0.0435 coh 0.0000 max-persona-nll 2.16 usage-entropy 2.49/2.77
+step   90 loss 1.8587 nll 1.9917 div 3.1154 man 0.0456 coh 0.0000 max-persona-nll 2.23 usage-entropy 2.40/2.77
+step  100 loss 2.0276 nll 2.1758 div 3.4454 man 0.0481 coh 0.0000 max-persona-nll 2.33 usage-entropy 2.54/2.77
+[held-out pool @ 100] mixture NLL 1.6474 | persona NLL mean 1.7316 max 1.8459 | eff-rank 8.15/16 | mean|corr| 0.23 | usage-entropy 2.39/2.77 | manifold 0.0483
+saved s_corr.pt
+== done at 2026-12-07 22:19:28
