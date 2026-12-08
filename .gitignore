@@ -21,3 +21,7 @@ hid/
 fits/
 behave/
 instruct_cache/
+
+# Real people's text (aita_corpus.py output): NEVER commit, the repo is public
+data/
+*.zst
