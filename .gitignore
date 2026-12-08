@@ -31,3 +31,9 @@ archive.zip
 *.sqlite
 .DS_Store
 *.parquet
+
+# AITA tree outputs: tree*.pt map pseudonymous people to leaves (PRIVATE); keep runs out of git
+runs_local/
+runs/
+tree*.pt
+*.splits.json
