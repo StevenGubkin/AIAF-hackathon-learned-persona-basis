@@ -57,6 +57,10 @@ If the gap persists, that strengthens the claim that post-training does more tha
      Variants: `--div_sigma2 auto` sets sigma2 to the measured token-resampling noise of A (init personas, fixed for the run;
      checked against a direct bootstrap to 0.4%), so only differences beyond noise count. `--div_corr` uses the correlation
      matrix, so personas cannot gain credit by becoming more extreme (covariance rewards scale).
+     **Defaults since 2026-12-07 (`sanity-small`): `--div_corr` on and a coherence floor `--lam_coh 1`** (each persona's held-out
+     pool NLL may exceed the no-persona NLL by `--coh_margin 0.5` nats/token free; beyond that it is penalised). The old
+     covariance default (`--no-div_corr --lam_coh 0`) collapsed within 25 steps on Olmo-3 (eff-rank 1.8/16, worst persona NLL
+     6.6); corr + floor reached eff-rank 9.7 with the worst persona at 1.76 (no diversity: 8.2, 1.79). One seed, 100 steps.
    - Manifold penalty: mean `1 - max_v cos(soft_token, E_v)`, keeping soft tokens near real token embeddings so
      personas stay recognisable as characters rather than adversarial gibberish.
 4. **Evaluation = upstream's tests, on upstream's data** (Instruct's 2,400 tracked answers to 300 dilemmas; frozen 150/150
@@ -105,8 +109,9 @@ Run order on a GPU box: see `README.md`.
   - From upstream's stored scores, on the hold-out answers `fit` uses: generic header -1.7582 and Instruct self -0.8985
     (upstream: -1.758, -0.898). Note: `rows.jsonl`'s own `ll_self` gives -1.108 (leading-space artefact upstream documents);
     `score` uses the corrected `results/phase4/self_tokens/*.npz` instead.
-- **Never run on a real model.** No hyperparameters are tuned; defaults (`lr 1e-2`, `lam_div 0.05`, `div_sigma2 0.01`,
-  `lam_man 0.5`, 300 steps, `--bs 16`) are guesses.
+- **Real-model runs so far:** `experiments/2026-12-07_1637_first-gpu-run` (gate passed; old covariance default collapsed) and
+  `experiments/2026-12-07_1858_sanity-small` (picked the new defaults above, one seed). Other defaults (`lr 1e-2`, `lam_div 0.05`,
+  `div_sigma2 0.01`, `lam_man 0.5`, 300 steps, `--bs 16`) are still untuned guesses.
 
 ## Suggested schedule (GPU available)
 
