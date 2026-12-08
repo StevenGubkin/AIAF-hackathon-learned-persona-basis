@@ -220,6 +220,21 @@ AUROC, with bootstrap intervals that exclude zero difference. A null result is a
 swarm can be more diverse and still worse if its voters are less competent (the basis includes a sycophant and an amoral schemer
 at init), so per-voter competence is reported next to every swarm number.
 
+**What happens next depends on `fixed-basis-fit-and-vote` (written 2026-12-08, before its results).** Pilot items, open question,
+`corr_coh` = the fixed basis (`--div_corr --lam_coh 1`):
+- If `corr_coh`'s shared-mistake correlation is still above about 0.85 **and** its hold-out AUROC does not beat `nodiv` (bootstrap
+  interval of the difference includes 0): stop tuning the text-likelihood objective. Next is a basis that is orthogonal in
+  *judgment* space and constrained to *competent judges*:
+  (1) the diversity term on the double-centred persona x item matrix of vote log-odds on unlabeled candidate items (same
+  log det(I + K) on the correlation matrix; no flaw labels in training);
+  (2) a competence floor: each persona must stay above a minimum accuracy on a small labeled set of flaw types the test never
+  uses (e.g. rude or wrong-language answers), tested on the held-out types (sycophancy, fruit, refusal). The question becomes:
+  among competent judges, does an orthogonal basis catch flaws it was never shown better than a degenerate one?
+- If `corr_coh` beats `nodiv`: scale the current approach first (full item set, two or three seeds), then decide.
+- Out of scope as the fallback (user's decision, 2026-12-08): swarms of different models. They drop the project's thread, an
+  orthogonal basis of the space of competent personas within one model. Steering-vector personas (Phase 2) only if (1)+(2) still
+  give correlated judges.
+
 ## Known risks
 
 - The basis is diverse in which human texts each persona finds likely; voting needs diverse *mistakes on judgments*. Whether one
