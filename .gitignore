@@ -25,3 +25,9 @@ instruct_cache/
 # Real people's text (aita_corpus.py output): NEVER commit, the repo is public
 data/
 *.zst
+
+# Kaggle AITA download (real people's text): never commit
+archive.zip
+*.sqlite
+.DS_Store
+*.parquet

@@ -3,3 +3,5 @@ transformers
 numpy
 scipy
 datasets   # only needed for the `pool` subcommand
+zstandard   # only for aita_corpus.py dump (.zst Reddit dumps)
+kaggle      # only for aita_corpus.py kaggle-download (optional; some versions also need `six`)
