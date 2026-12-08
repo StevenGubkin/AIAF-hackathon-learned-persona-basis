@@ -25,6 +25,8 @@ voices, check accepts or rejects a split), the same for everyone, so a
 person's eval comments answer posts no training comment answered.
 
     python aita_corpus.py dump --comments AmItheAsshole_comments.zst --submissions AmItheAsshole_submissions.zst --out data/aita
+    python aita_corpus.py dump --comments 'data/aita_dump/AmItheAsshole_comments_*.parquet' \
+        --submissions data/aita_dump/AmItheAsshole_submissions.parquet --out data/aita     # Kaggle parquet copy of the dump
     python aita_corpus.py kaggle-download --dest data/kaggle_aita
     python aita_corpus.py kaggle-posts --sqlite data/kaggle_aita/AmItheAsshole.sqlite --out data/aita
 Both write posts with the same salted post split when given the same --out (one salt file per folder).
@@ -35,13 +37,47 @@ from pathlib import Path
 LABELS = ["NTA", "YTA", "ESH", "NAH", "INFO"]
 VERDICT = re.compile(r"^\W*(YTA|NTA|ESH|NAH|INFO|YWBTA|YWNBTA)\b", re.I | re.A)   # ASCII only: "İNFO" must not match
 CANON = {"YWBTA": "YTA", "YWNBTA": "NTA"}
-BOTS = {"AutoModerator", "Judgement_Bot_AITA", "AITAMod", "[deleted]", ""}
+BOTS = {"AutoModerator", "Judgement_Bot_AITA", "AITAMod", "[deleted]", "u/[deleted]", ""}
+MAX_VERDICTS_PER_YEAR = 365 * 60   # >60 verdicts a day on average: a bot. Real heavy users reach ~26/day; the known bots (AutoModerator,
+                                   # welcome bot) never open with a verdict, so they are already excluded as non-top-level
 GONE = {"[deleted]", "[removed]", ""}
 USER_MENTION = re.compile(r"(?<![\w/])/?u/[A-Za-z0-9_-]{3,20}")
 
 
+POST_ID = re.compile(r"/comments/([a-z0-9]+)(?:/[^/]*/([a-z0-9]+))?")
+
+
+def parquet_records(paths):
+    """Yield dump-format dicts from the Kaggle parquet re-upload of the dump (bwandowando/reddit-ramitheasshole-subreddit-2013-to-2024).
+    Its comments have author (already a pseudonymous id), created ('YYYY-MM-DD HH:MM', UTC), link, body, but NO parent id: a comment
+    that opens with a verdict is treated as top-level (nearly all are), every other comment as a reply, so only verdict comments
+    are used from this source. Submissions: author, title, created, link, text."""
+    import pyarrow.parquet as pq
+    for path in paths:
+        f = pq.ParquetFile(path); cols = set(f.schema_arrow.names)
+        want = [c for c in ("author", "created", "link", "body", "title", "text") if c in cols]
+        for batch in f.iter_batches(batch_size=100_000, columns=want):
+            for r in batch.to_pylist():
+                m = POST_ID.search(r.get("link") or "")
+                if not m:
+                    continue
+                t = int(datetime.datetime.strptime(r["created"], "%Y-%m-%d %H:%M").replace(tzinfo=datetime.timezone.utc).timestamp())
+                if "body" in r:
+                    body = r["body"] or ""
+                    yield {"author": r["author"], "body": body, "created_utc": t, "link_id": "t3_" + m.group(1), "id": m.group(2),
+                           "parent_id": "t3_" + m.group(1) if VERDICT.match(body) else "t1_unknown"}
+                else:
+                    yield {"id": m.group(1), "author": r["author"], "title": r.get("title"), "selftext": r.get("text"), "created_utc": t}
+
+
 def records(path):
-    """Yield dicts from a .zst or .jsonl dump, streaming."""
+    """Yield dicts from a .zst or .jsonl dump, or from parquet files (a glob, e.g. 'data/aita_dump/*comments_*.parquet'), streaming."""
+    if "*" in str(path) or str(path).endswith(".parquet"):
+        import glob
+        paths = sorted(glob.glob(str(path)))
+        assert paths, f"no files match {path}"
+        yield from parquet_records(paths)
+        return
     if str(path).endswith(".zst"):
         import zstandard
         with open(path, "rb") as fh:
@@ -158,7 +194,10 @@ def cmd_dump(args):
             n_top += 1; nw[c[0]] += len(c[2].split()); m = VERDICT.match(c[2]); nv[c[0]] += bool(m)
             if m:
                 tally.setdefault(c[1], [0] * len(LABELS))[LABELS.index(CANON.get(m.group(1).upper(), m.group(1).upper()))] += 1
-    keep = {a for a in nv if nv[a] >= args.min_verdicts and nw[a] >= args.min_words}
+    years = max((hi - lo) / (365.25 * 86400), 1 / 12)
+    bots = {a for a in nv if nv[a] > MAX_VERDICTS_PER_YEAR * years}
+    keep = {a for a in nv if nv[a] >= args.min_verdicts and nw[a] >= args.min_words} - bots
+    print(f"dropped {len(bots)} likely bots (> {MAX_VERDICTS_PER_YEAR}/year verdicts)", flush=True)
     print(f"pass 1: {n_top} top-level comments by {len(nw)} people; {len(keep)} pass >= {args.min_verdicts} verdicts and "
           f">= {args.min_words} words", flush=True)
 
