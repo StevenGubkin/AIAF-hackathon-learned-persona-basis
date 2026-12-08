@@ -1,0 +1,38 @@
+loading allenai/Olmo-3-1025-7B @ a81bae42db3975be1671e27b9c9a56da1a9f980f
+
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]
+Loading weights:  23%|██▎       | 80/355 [00:00<00:00, 499.06it/s]
+Loading weights:  37%|███▋      | 130/355 [00:00<00:00, 281.18it/s]
+Loading weights:  47%|████▋     | 167/355 [00:00<00:00, 283.50it/s]
+Loading weights:  56%|█████▌    | 198/355 [00:00<00:00, 204.99it/s]
+Loading weights:  67%|██████▋   | 237/355 [00:00<00:00, 241.44it/s]
+Loading weights:  75%|███████▍  | 266/355 [00:01<00:00, 227.34it/s]
+Loading weights:  82%|████████▏ | 292/355 [00:01<00:00, 189.44it/s]
+Loading weights: 100%|██████████| 355/355 [00:01<00:00, 260.92it/s]
+400 items, 64 soft voters in 4 swarms + generic header x 16 wordings: 64000 forward passes
+  soft voters: prompt 0/800 (70s)
+  soft voters: prompt 200/800 (126s)
+  soft voters: prompt 400/800 (181s)
+  soft voters: prompt 600/800 (236s)
+
+Hold-out: 200 items. AUROC for rejecting flawed items (0.5 = chance), 95% CI over questions.
+swarm                                        mean P(yes)              calibrated votes         voter AUROC mean/max err corr N_eff  veto k: rejected / accepted
+corr_coh                                     0.639 [0.609, 0.666]     0.576 [0.552, 0.602]     0.639/0.717              0.92    1.1  2: 0.21 / 0.91
+corr                                         0.638 [0.606, 0.669]     0.547 [0.522, 0.573]     0.631/0.687              0.90    1.1  3: 0.13 / 0.91
+nodiv                                        0.650 [0.619, 0.680]     0.598 [0.575, 0.624]     0.647/0.718              0.91    1.1  2: 0.23 / 0.93
+init                                         0.685 [0.650, 0.721]     0.548 [0.527, 0.572]     0.682/0.722              0.96    1.0  1: 0.20 / 0.90
+identical (generic header x16)               0.708 [0.679, 0.739]     0.510 [0.498, 0.524]     0.708/0.708              1.00    1.0  1: 0.06 / 0.96
+paraphrased (generic header, 16 wordings)    0.688 [0.661, 0.720]     0.642 [0.621, 0.661]     0.690/0.767              0.83    1.2  6: 0.01 / 1.00
+instruct judge                               0.714 [0.694, 0.739]     0.613 [0.583, 0.640]     0.714/0.714               nan    nan  1: 0.28 / 0.95
+best single voter (fit half)                 0.767 [0.745, 0.793]     0.662 [0.654, 0.667]     0.767/0.767               nan    nan  1: 0.33 / 1.00
+
+corr_coh minus each swarm, AUROC (mean P(yes)); diversity helps only if these exclude 0 for the no-diversity, paraphrased and best-single rows (PLAN.md decision rule):
+  corr                                         0.001 [-0.006, 0.009]
+  nodiv                                        -0.011 [-0.019, -0.004]
+  init                                         -0.046 [-0.062, -0.031]
+  identical (generic header x16)               -0.069 [-0.087, -0.054]
+  paraphrased (generic header, 16 wordings)    -0.049 [-0.069, -0.033]
+  instruct judge                               -0.075 [-0.102, -0.051]
+  best single voter (fit half)                 -0.128 [-0.160, -0.099]
+letter mass: {'corr_coh': 0.9476216452787047, 'corr': 0.952524546397326, 'nodiv': 0.9518858797498978, 'init': 0.9677141301435768, 'identical (generic header x16)': 0.96936460101977, 'paraphrased (generic header, 16 wordings)': 0.9723254768486367, 'instruct judge': 0.9284385966488924}
+-> vote_pilot_fixed

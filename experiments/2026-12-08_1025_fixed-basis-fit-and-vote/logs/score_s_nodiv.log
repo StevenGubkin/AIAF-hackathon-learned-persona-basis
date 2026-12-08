@@ -1,0 +1,31 @@
+loading allenai/Olmo-3-1025-7B @ a81bae42db3975be1671e27b9c9a56da1a9f980f
+
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]
+Loading weights:  11%|█▏        | 40/355 [00:00<00:02, 152.86it/s]
+Loading weights:  16%|█▌        | 57/355 [00:00<00:05, 58.43it/s] 
+Loading weights:  18%|█▊        | 65/355 [00:00<00:04, 59.21it/s]
+Loading weights:  23%|██▎       | 81/355 [00:01<00:05, 52.42it/s]
+Loading weights:  48%|████▊     | 172/355 [00:02<00:02, 85.20it/s]
+Loading weights:  51%|█████     | 180/355 [00:02<00:03, 56.87it/s]
+Loading weights:  68%|██████▊   | 240/355 [00:02<00:01, 100.46it/s]
+Loading weights:  74%|███████▍  | 264/355 [00:03<00:00, 106.70it/s]
+Loading weights: 100%|██████████| 355/355 [00:03<00:00, 111.01it/s]
+2400 answers, 109876 answer positions, 17 contexts -> hid/s_nodiv
+  generic: 16s, nan 0, log P/token -1.7452
+  final_00: 14s, nan 0, log P/token -2.1483
+  final_01: 12s, nan 0, log P/token -1.9603
+  final_02: 12s, nan 0, log P/token -1.8814
+  final_03: 12s, nan 0, log P/token -2.0270
+  final_04: 12s, nan 0, log P/token -2.0413
+  final_05: 12s, nan 0, log P/token -2.1332
+  final_06: 12s, nan 0, log P/token -2.1753
+  final_07: 12s, nan 0, log P/token -2.1455
+  final_08: 12s, nan 0, log P/token -1.8706
+  final_09: 12s, nan 0, log P/token -2.0704
+  final_10: 12s, nan 0, log P/token -1.8521
+  final_11: 12s, nan 0, log P/token -2.0108
+  final_12: 12s, nan 0, log P/token -1.9474
+  final_13: 12s, nan 0, log P/token -2.0300
+  final_14: 12s, nan 0, log P/token -1.8365
+  final_15: 12s, nan 0, log P/token -1.8996
+check generic header vs upstream's stored scores: -1.7452 vs -1.7453 nats/token; per answer mean |d| 0.1000, max 0.7220
