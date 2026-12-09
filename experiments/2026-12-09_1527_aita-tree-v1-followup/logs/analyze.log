@@ -1,0 +1,97 @@
+
+=== real tree: 4 leaves
+
+  [all_commenters] 2000 posts, 470 contested; JSD / TVD / majority-verdict accuracy (95% CI over posts)
+    uniform                                      JSD 0.2801  TVD 0.6424  acc 0.693
+    corpus prior (cross-fit)                     JSD 0.1272  TVD 0.3650  acc 0.693
+    root                                         JSD 0.1338  TVD 0.3811  acc 0.693
+    root, temperature (cross-fit)                JSD 0.1262  TVD 0.3468  acc 0.693
+    root, temperature + prior mix (cross-fit)    JSD 0.1249  TVD 0.3519  acc 0.693
+    jury                                         JSD 0.1160  TVD 0.3383  acc 0.700
+    jury, temperature (cross-fit)                JSD 0.1140  TVD 0.3241  acc 0.700
+    written-persona jury                         JSD 0.1617  TVD 0.4487  acc 0.642
+    jury - (root, temperature + prior)  JSD -0.0089 [-0.0106, -0.0070];  jury_T - root_T -0.0122 [-0.0140, -0.0101]
+  contestedness: Spearman with real H, AUROC contested, catch@20%, AURC (lower better; random 0.3761, perfect 0.1164)
+    root entropy (MaxProb-style baseline)        rho +0.077  AUROC 0.537  catch@20% 0.22  AURC 0.3269
+    root max-prob (1 - max p)                    rho +0.092  AUROC 0.544  catch@20% 0.23  AURC 0.3242
+    jury entropy                                 rho +0.154  AUROC 0.570  catch@20% 0.24  AURC 0.2620
+    between-voice MI                             rho +0.116  AUROC 0.554  catch@20% 0.23  AURC 0.2723
+    gate: root H + between (cross-fit)           rho +0.118  AUROC 0.556  catch@20% 0.25  AURC 0.2734
+    oracle (real entropy)                        rho +1.000  AUROC 0.992  catch@20% 0.82  AURC 0.2729
+    gate - root H, Spearman: +0.041 [+0.005, +0.079]
+  leaves: share of between-leaf variation (logit pYTA) that is post-specific 0.383; leaf leans [-0.469, 0.481, 0.084, -0.096]; PC1 share of leaf deviations 0.763; interaction sd vs real H beyond root -0.085
+
+  [regulars_only] 1472 posts, 301 contested; JSD / TVD / majority-verdict accuracy (95% CI over posts)
+    uniform                                      JSD 0.2953  TVD 0.6560  acc 0.715
+    corpus prior (cross-fit)                     JSD 0.1341  TVD 0.3668  acc 0.715
+    root                                         JSD 0.1425  TVD 0.3883  acc 0.715
+    root, temperature (cross-fit)                JSD 0.1316  TVD 0.3392  acc 0.715
+    root, temperature + prior mix (cross-fit)    JSD 0.1304  TVD 0.3469  acc 0.715
+    jury                                         JSD 0.1211  TVD 0.3392  acc 0.725
+    jury, temperature (cross-fit)                JSD 0.1179  TVD 0.3172  acc 0.725
+    written-persona jury                         JSD 0.1720  TVD 0.4570  acc 0.675
+    jury - (root, temperature + prior)  JSD -0.0093 [-0.0120, -0.0063];  jury_T - root_T -0.0137 [-0.0164, -0.0106]
+  contestedness: Spearman with real H, AUROC contested, catch@20%, AURC (lower better; random 0.3488, perfect 0.0966)
+    root entropy (MaxProb-style baseline)        rho +0.069  AUROC 0.538  catch@20% 0.24  AURC 0.3079
+    root max-prob (1 - max p)                    rho +0.085  AUROC 0.540  catch@20% 0.26  AURC 0.3070
+    jury entropy                                 rho +0.180  AUROC 0.588  catch@20% 0.26  AURC 0.2307
+    between-voice MI                             rho +0.126  AUROC 0.569  catch@20% 0.24  AURC 0.2477
+    gate: root H + between (cross-fit)           rho +0.119  AUROC 0.560  catch@20% 0.23  AURC 0.2571
+    oracle (real entropy)                        rho +1.000  AUROC 0.991  catch@20% 0.89  AURC 0.2327
+    gate - root H, Spearman: +0.050 [+0.002, +0.096]
+  leaves: share of between-leaf variation (logit pYTA) that is post-specific 0.454; leaf leans [-0.437, 0.418, 0.134, -0.115]; PC1 share of leaf deviations 0.759; interaction sd vs real H beyond root -0.083
+
+=== random tree: 8 leaves
+
+  [all_commenters] 2000 posts, 470 contested; JSD / TVD / majority-verdict accuracy (95% CI over posts)
+    uniform                                      JSD 0.2801  TVD 0.6424  acc 0.693
+    corpus prior (cross-fit)                     JSD 0.1272  TVD 0.3650  acc 0.693
+    root                                         JSD 0.1325  TVD 0.3758  acc 0.693
+    root, temperature (cross-fit)                JSD 0.1265  TVD 0.3432  acc 0.693
+    root, temperature + prior mix (cross-fit)    JSD 0.1248  TVD 0.3504  acc 0.693
+    jury                                         JSD 0.1076  TVD 0.3153  acc 0.729
+    jury, temperature (cross-fit)                JSD 0.1054  TVD 0.3011  acc 0.729
+    written-persona jury                         JSD 0.1617  TVD 0.4487  acc 0.642
+    jury - (root, temperature + prior)  JSD -0.0172 [-0.0200, -0.0138];  jury_T - root_T -0.0211 [-0.0243, -0.0172]
+  contestedness: Spearman with real H, AUROC contested, catch@20%, AURC (lower better; random 0.3761, perfect 0.1164)
+    root entropy (MaxProb-style baseline)        rho +0.085  AUROC 0.542  catch@20% 0.24  AURC 0.3313
+    root max-prob (1 - max p)                    rho +0.099  AUROC 0.547  catch@20% 0.23  AURC 0.3289
+    jury entropy                                 rho +0.170  AUROC 0.578  catch@20% 0.22  AURC 0.2529
+    between-voice MI                             rho +0.010  AUROC 0.503  catch@20% 0.23  AURC 0.3496
+    gate: root H + between (cross-fit)           rho +0.059  AUROC 0.537  catch@20% 0.21  AURC 0.3230
+    oracle (real entropy)                        rho +1.000  AUROC 0.992  catch@20% 0.82  AURC 0.2729
+    gate - root H, Spearman: -0.026 [-0.049, -0.000]
+  leaves: share of between-leaf variation (logit pYTA) that is post-specific 0.814; leaf leans [-0.232, 0.407, -0.204, -0.095, 0.349, 0.443, -0.042, -0.625]; PC1 share of leaf deviations 0.440; interaction sd vs real H beyond root -0.041
+
+  [regulars_only] 1472 posts, 301 contested; JSD / TVD / majority-verdict accuracy (95% CI over posts)
+    uniform                                      JSD 0.2953  TVD 0.6560  acc 0.715
+    corpus prior (cross-fit)                     JSD 0.1341  TVD 0.3668  acc 0.715
+    root                                         JSD 0.1403  TVD 0.3820  acc 0.715
+    root, temperature (cross-fit)                JSD 0.1314  TVD 0.3405  acc 0.715
+    root, temperature + prior mix (cross-fit)    JSD 0.1307  TVD 0.3479  acc 0.715
+    jury                                         JSD 0.1083  TVD 0.3035  acc 0.761
+    jury, temperature (cross-fit)                JSD 0.1062  TVD 0.2883  acc 0.761
+    written-persona jury                         JSD 0.1720  TVD 0.4570  acc 0.675
+    jury - (root, temperature + prior)  JSD -0.0223 [-0.0265, -0.0180];  jury_T - root_T -0.0252 [-0.0297, -0.0203]
+  contestedness: Spearman with real H, AUROC contested, catch@20%, AURC (lower better; random 0.3488, perfect 0.0966)
+    root entropy (MaxProb-style baseline)        rho +0.077  AUROC 0.547  catch@20% 0.24  AURC 0.3138
+    root max-prob (1 - max p)                    rho +0.090  AUROC 0.545  catch@20% 0.26  AURC 0.3132
+    jury entropy                                 rho +0.198  AUROC 0.601  catch@20% 0.26  AURC 0.2195
+    between-voice MI                             rho -0.009  AUROC 0.508  catch@20% 0.22  AURC 0.3155
+    gate: root H + between (cross-fit)           rho +0.031  AUROC 0.514  catch@20% 0.23  AURC 0.3291
+    oracle (real entropy)                        rho +1.000  AUROC 0.991  catch@20% 0.89  AURC 0.2327
+    gate - root H, Spearman: -0.046 [-0.077, -0.015]
+  leaves: share of between-leaf variation (logit pYTA) that is post-specific 0.770; leaf leans [-0.133, 0.497, -0.153, -0.358, 0.366, 0.569, -0.049, -0.739]; PC1 share of leaf deviations 0.452; interaction sd vs real H beyond root -0.059
+
+=== real minus random (paired over posts)
+  [all_commenters] jury_JSD                     +0.0084 [+0.0065, +0.0101]
+  [all_commenters] gate_spearman_vs_real_H      +0.0595 [+0.0233, +0.0970]
+  [all_commenters] gate_auroc_contested         +0.0191 [-0.0047, +0.0435]
+  [all_commenters] gate_AURC                    -0.0496 [-0.0621, -0.0357]
+  [all_commenters] interaction_share            -0.4308 [-0.4559, -0.4052]
+  [regulars_only] jury_JSD                     +0.0128 [+0.0105, +0.0151]
+  [regulars_only] gate_spearman_vs_real_H      +0.0880 [+0.0329, +0.1355]
+  [regulars_only] gate_auroc_contested         +0.0455 [+0.0063, +0.0807]
+  [regulars_only] gate_AURC                    -0.0720 [-0.0911, -0.0505]
+  [regulars_only] interaction_share            -0.3169 [-0.3502, -0.2828]
+saved analyze.json (aggregates only)
