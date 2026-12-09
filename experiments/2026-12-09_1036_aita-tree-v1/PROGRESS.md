@@ -3,6 +3,20 @@
 This is a running log, newest entry first. When the run is done the request moves into this folder with a full
 README. Times are UTC-3.
 
+## 2026-12-09 14:05
+
+- **2. Real tree (27088): 2 h 29 min in.**
+  - Accepted 3 splits: node 0 +0.054, node 1 +0.050, node 2 (851 people) +0.062 [+0.047, +0.077].
+  - Rejected 3 (leaves closed):
+    - node 3 (919 people): +0.001 [-0.008, +0.010];
+    - node 5 (523 people): -0.003 [-0.018, +0.013];
+    - node 6 (328 people): +0.024 [-0.002, +0.050].
+  - Now splitting node 4 (230 people), the last open node.
+  - So the tree will have 4 or 5 leaves, not 8. It should finish within the hour.
+- **4b. Random-groups jury (27385, `--score_bs 4`):** running since 13:08, 53 min in. It got past the point where the
+  first attempt ran out of memory; it prints nothing while it scores the held-out people.
+- **3. Real jury (27384):** starts after the tree. **5. compare (27386):** after both juries.
+
 ## 2026-12-09 13:05
 
 **Done**
