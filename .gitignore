@@ -41,3 +41,6 @@ tree*.pt
 
 # third-party papers: copyrighted, never commit the PDFs
 papers/*.pdf
+
+# style references from other projects (never committed)
+presentation/mock/
