@@ -576,7 +576,7 @@ def main():
         p.add_argument("--w", type=float, default=1.0, help="weight of the verdict term vs the per-token reasons term")
         p.add_argument("--max_post_chars", type=int, default=2000); p.add_argument("--max_r", type=int, default=128, help="max reasons tokens")
         p.add_argument("--min_each", type=int, default=3, help="min verdict comments per person in each split")
-        p.add_argument("--max_route", type=int, default=8); p.add_argument("--score_bs", type=int, default=16)
+        p.add_argument("--max_route", type=int, default=8); p.add_argument("--score_bs", type=int, default=4)
 
     p = sub.add_parser("tree"); common(p)
     p.add_argument("--n_people", type=int, default=2000); p.add_argument("--max_train", type=int, default=32)
