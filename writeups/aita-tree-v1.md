@@ -38,7 +38,7 @@ voices tell us which questions real people disagree about, beyond what a single 
 
 | | Real tree | Random, 4 leaves (matched) | Random, 8 leaves |
 |---|---|---|---|
-| Accepted splits | 3 of 6 (leaves of 919, 230, 523, 328 people) | forced (4 leaves of 500) | forced (8 leaves of 250) |
+| Accepted splits | 3 of 7 (leaves of 919, 230, 523, 328 people) | forced (4 leaves of 500) | forced (8 leaves of 250) |
 | Own child vs other child, held-out comments (nats/comment) | +0.054, +0.050, +0.062 (all intervals above 0) | about 0 (e.g. +0.004 [-0.013, +0.023]) | about 0 (e.g. -0.004 [-0.022, +0.015]) |
 | Held-out people (never seen): own leaf vs random leaf | +0.061 [+0.052, +0.071] | +0.018 [+0.009, +0.028] | +0.046 |
 | ... real minus random | | **+0.043 [+0.031, +0.056]** | +0.016 [+0.004, +0.028] |
@@ -96,6 +96,8 @@ Paired real minus random (same posts):
 On regulars only (the population the voices were learned from) the effects are larger: beyond-root +0.149 [+0.098, +0.196]
 against the 8-leaf control; against the matched control the gate gains +0.139 [+0.082, +0.199] in Spearman and +0.075
 [+0.027, +0.119] in AUROC.
+
+As a contestedness score *on its own*, the jury's total entropy is no better than a random jury's (Spearman +0.154 vs +0.169 against the matched control): mixing any several voices widens the distribution on hard posts. What differs is the between-voice part, which carries signal for real voices and none for random ones.
 
 **This is the main result: real voices disagree where people disagree, beyond what one voice knows, and random voices don't.**
 But it is small: correlations of 0.1-0.2 against a ceiling of ~0.93, and at a 20% deferral budget the jury catches 25% of
