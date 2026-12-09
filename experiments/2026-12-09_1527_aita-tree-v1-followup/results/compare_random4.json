@@ -1,0 +1,22 @@
+{
+ "between_voice_MI_contested_real_minus_random": [
+  -0.014409638793069349,
+  -0.017478554829958144,
+  -0.011373190442283753
+ ],
+ "spearman_between_vs_real_H_real_minus_random": [
+  0.15817669704417425,
+  0.0932854432088608,
+  0.22107983253245814
+ ],
+ "auroc_contested_by_between_real_minus_random": [
+  0.06948963982756223,
+  0.030796955448837156,
+  0.11114999673029204
+ ],
+ "heldout_own_leaf_vs_shuffled_real_minus_random": [
+  0.04309791326522827,
+  0.030568430200219154,
+  0.055973924696445465
+ ]
+}

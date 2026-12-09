@@ -1,0 +1,42 @@
+loading allenai/Olmo-3-1025-7B @ a81bae42db3975be1671e27b9c9a56da1a9f980f
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:  11%|█         | 38/355 [00:00<00:00, 321.54it/s]Loading weights:  20%|██        | 72/355 [00:00<00:01, 254.18it/s]Loading weights:  28%|██▊       | 99/355 [00:00<00:01, 242.73it/s]Loading weights:  35%|███▌      | 125/355 [00:00<00:00, 230.84it/s]Loading weights:  45%|████▍     | 159/355 [00:00<00:00, 219.82it/s]Loading weights:  51%|█████▏    | 182/355 [00:00<00:00, 182.90it/s]Loading weights:  57%|█████▋    | 201/355 [00:01<00:01, 139.07it/s]Loading weights:  78%|███████▊  | 277/355 [00:01<00:00, 224.62it/s]Loading weights:  85%|████████▍ | 301/355 [00:01<00:00, 206.53it/s]Loading weights:  91%|█████████ | 323/355 [00:01<00:00, 207.65it/s]Loading weights: 100%|██████████| 355/355 [00:01<00:00, 222.89it/s]
+tree: 7 nodes, 4 leaves, 3 accepted splits
+held-out people: 1000
+    1 leaves: own leaf vs shuffled routing +0.0000 [+0.0000, +0.0000]; vs root +0.0000
+    2 leaves: own leaf vs shuffled routing +0.0132 [+0.0092, +0.0177]; vs root +0.0304
+    3 leaves: own leaf vs shuffled routing +0.0181 [+0.0142, +0.0222]; vs root +0.0318
+    4 leaves: own leaf vs shuffled routing +0.0182 [+0.0086, +0.0279]; vs root +0.0113
+2000 eval posts (>= 20 verdicts); 1472 with >= 10 regulars' verdicts
+
+  target: all_commenters (2000 posts, 470 contested)
+    no prompt                                    JSD 0.1953
+    written init prompt                          JSD 0.1794
+    root (one voice trained on everyone)         JSD 0.1328
+    jury (held-out verdict share)                JSD 0.1137
+    jury (tree people share)                     JSD 0.1144
+    jury (equal weights)                         JSD 0.1144
+    written-persona jury (equal weights)         JSD 0.1617
+  predicting the shape (H = entropy of the verdict distribution; between = jury entropy - mean voice entropy):
+    root (one voice)                             rho(H) +0.084  AUROC 0.538  defer 20%->0.21  between-MI 0.0000  rho(between, real H beyond root) -0.005
+    jury (held-out verdict share)                rho(H) +0.169  AUROC 0.578  defer 20%->0.25  between-MI 0.0564  rho(between, real H beyond root) -0.019
+    jury (tree people share)                     rho(H) +0.168  AUROC 0.576  defer 20%->0.25  between-MI 0.0553  rho(between, real H beyond root) -0.021
+    jury (equal weights)                         rho(H) +0.168  AUROC 0.576  defer 20%->0.25  between-MI 0.0553  rho(between, real H beyond root) -0.021
+    written-persona jury (equal weights)         rho(H) +0.035  AUROC 0.533  defer 20%->0.23  between-MI 0.0254  rho(between, real H beyond root) -0.007
+
+  target: regulars_only (1472 posts, 301 contested)
+    no prompt                                    JSD 0.2220
+    written init prompt                          JSD 0.1961
+    root (one voice trained on everyone)         JSD 0.1411
+    jury (held-out verdict share)                JSD 0.1174
+    jury (tree people share)                     JSD 0.1184
+    jury (equal weights)                         JSD 0.1184
+    written-persona jury (equal weights)         JSD 0.1720
+  predicting the shape (H = entropy of the verdict distribution; between = jury entropy - mean voice entropy):
+    root (one voice)                             rho(H) +0.083  AUROC 0.537  defer 20%->0.22  between-MI 0.0000  rho(between, real H beyond root) -0.006
+    jury (held-out verdict share)                rho(H) +0.182  AUROC 0.597  defer 20%->0.28  between-MI 0.0630  rho(between, real H beyond root) -0.031
+    jury (tree people share)                     rho(H) +0.181  AUROC 0.597  defer 20%->0.27  between-MI 0.0615  rho(between, real H beyond root) -0.036
+    jury (equal weights)                         rho(H) +0.181  AUROC 0.597  defer 20%->0.27  between-MI 0.0615  rho(between, real H beyond root) -0.036
+    written-persona jury (equal weights)         rho(H) +0.002  AUROC 0.514  defer 20%->0.22  between-MI 0.0262  rho(between, real H beyond root) -0.013
+
+  voices: error corr 0.863, N_eff 1.11 (written personas 1.00); leaf YTA real vs voice corr -0.3894397740263656
+saved jury_random4.json (aggregates only) and jury_random4.perpost.npz (per post / per held-out person: keep private)

@@ -1,0 +1,87 @@
+loading allenai/Olmo-3-1025-7B @ a81bae42db3975be1671e27b9c9a56da1a9f980f
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:   8%|▊         | 27/355 [00:00<00:01, 262.12it/s]Loading weights:  15%|█▌        | 54/355 [00:00<00:01, 206.49it/s]Loading weights:  23%|██▎       | 80/355 [00:00<00:01, 222.28it/s]Loading weights:  29%|██▉       | 104/355 [00:00<00:01, 183.95it/s]Loading weights:  38%|███▊      | 134/355 [00:00<00:01, 215.16it/s]Loading weights:  44%|████▍     | 157/355 [00:00<00:00, 200.78it/s]Loading weights:  52%|█████▏    | 186/355 [00:00<00:00, 185.87it/s]Loading weights:  58%|█████▊    | 206/355 [00:01<00:00, 176.15it/s]Loading weights:  63%|██████▎   | 225/355 [00:01<00:00, 177.23it/s]Loading weights:  72%|███████▏  | 257/355 [00:01<00:00, 211.51it/s]Loading weights:  79%|███████▊  | 279/355 [00:01<00:00, 198.77it/s]Loading weights:  85%|████████▍ | 300/355 [00:01<00:00, 183.15it/s]Loading weights:  90%|████████▉ | 319/355 [00:01<00:00, 184.20it/s]Loading weights:  95%|█████████▌| 338/355 [00:01<00:00, 167.21it/s]Loading weights: 100%|██████████| 355/355 [00:01<00:00, 198.08it/s]
+2000 people; comments per person: train <= 32, route <= 8, check <= 8; 74156 posts; BOS=[]
+root: training on 62170 comments (K=42)
+    [root] step 50/400 loss(ema) 3.6679 (20s)
+    [root] step 100/400 loss(ema) 3.6508 (38s)
+    [root] step 150/400 loss(ema) 3.7042 (54s)
+    [root] step 200/400 loss(ema) 3.6275 (70s)
+    [root] step 250/400 loss(ema) 3.6026 (86s)
+    [root] step 300/400 loss(ema) 3.6659 (102s)
+    [root] step 350/400 loss(ema) 3.6913 (117s)
+    [root] step 400/400 loss(ema) 3.6922 (133s)
+
+split node 0 (2000 people, depth 0)
+    [node 0 child 0 round 1] step 50/150 loss(ema) 3.6063 (15s)
+    [node 0 child 0 round 1] step 100/150 loss(ema) 3.6213 (30s)
+    [node 0 child 0 round 1] step 150/150 loss(ema) 3.5084 (45s)
+    [node 0 child 1 round 1] step 50/150 loss(ema) 3.6573 (15s)
+    [node 0 child 1 round 1] step 100/150 loss(ema) 3.6010 (30s)
+    [node 0 child 1 round 1] step 150/150 loss(ema) 3.6004 (45s)
+  round 1: random groups, no reassignment
+    [node 0 child 0 round 2] step 50/75 loss(ema) 3.5749 (15s)
+    [node 0 child 0 round 2] step 75/75 loss(ema) 3.6946 (22s)
+    [node 0 child 1 round 2] step 50/75 loss(ema) 3.6379 (15s)
+    [node 0 child 1 round 2] step 75/75 loss(ema) 3.6330 (22s)
+  round 2: random groups, no reassignment
+    [node 0 child 0 round 3] step 50/75 loss(ema) 3.5540 (15s)
+    [node 0 child 0 round 3] step 75/75 loss(ema) 3.6808 (22s)
+    [node 0 child 1 round 3] step 50/75 loss(ema) 3.6065 (15s)
+    [node 0 child 1 round 3] step 75/75 loss(ema) 3.6199 (22s)
+  round 3: random groups, no reassignment
+    [node 0 child 0 final] step 50/75 loss(ema) 3.5351 (15s)
+    [node 0 child 0 final] step 75/75 loss(ema) 3.6662 (22s)
+    [node 0 child 1 final] step 50/75 loss(ema) 3.5705 (15s)
+    [node 0 child 1 final] step 75/75 loss(ema) 3.5944 (22s)
+  check: own vs other child -0.0047 [-0.0110, +0.0010] (verdict -0.0046 nats/comment, reasons -0.0001 nats/token); own vs parent +0.0174 -> ACCEPT
+
+split node 1 (1000 people, depth 1)
+    [node 1 child 0 round 1] step 50/150 loss(ema) 3.5987 (15s)
+    [node 1 child 0 round 1] step 100/150 loss(ema) 3.5381 (30s)
+    [node 1 child 0 round 1] step 150/150 loss(ema) 3.4757 (45s)
+    [node 1 child 1 round 1] step 50/150 loss(ema) 3.4685 (15s)
+    [node 1 child 1 round 1] step 100/150 loss(ema) 3.6508 (31s)
+    [node 1 child 1 round 1] step 150/150 loss(ema) 3.6399 (46s)
+  round 1: random groups, no reassignment
+    [node 1 child 0 round 2] step 50/75 loss(ema) 3.5706 (15s)
+    [node 1 child 0 round 2] step 75/75 loss(ema) 3.4930 (23s)
+    [node 1 child 1 round 2] step 50/75 loss(ema) 3.4523 (15s)
+    [node 1 child 1 round 2] step 75/75 loss(ema) 3.4738 (22s)
+  round 2: random groups, no reassignment
+    [node 1 child 0 round 3] step 50/75 loss(ema) 3.5388 (15s)
+    [node 1 child 0 round 3] step 75/75 loss(ema) 3.4769 (23s)
+    [node 1 child 1 round 3] step 50/75 loss(ema) 3.4194 (15s)
+    [node 1 child 1 round 3] step 75/75 loss(ema) 3.4588 (22s)
+  round 3: random groups, no reassignment
+    [node 1 child 0 final] step 50/75 loss(ema) 3.4922 (15s)
+    [node 1 child 0 final] step 75/75 loss(ema) 3.4305 (23s)
+    [node 1 child 1 final] step 50/75 loss(ema) 3.3657 (15s)
+    [node 1 child 1 final] step 75/75 loss(ema) 3.4349 (22s)
+  check: own vs other child -0.0057 [-0.0129, +0.0018] (verdict -0.0045 nats/comment, reasons -0.0012 nats/token); own vs parent +0.0209 -> ACCEPT
+
+split node 2 (1000 people, depth 1)
+    [node 2 child 0 round 1] step 50/150 loss(ema) 3.6639 (15s)
+    [node 2 child 0 round 1] step 100/150 loss(ema) 3.5438 (31s)
+    [node 2 child 0 round 1] step 150/150 loss(ema) 3.6164 (46s)
+    [node 2 child 1 round 1] step 50/150 loss(ema) 3.5679 (15s)
+    [node 2 child 1 round 1] step 100/150 loss(ema) 3.5170 (31s)
+    [node 2 child 1 round 1] step 150/150 loss(ema) 3.5303 (46s)
+  round 1: random groups, no reassignment
+    [node 2 child 0 round 2] step 50/75 loss(ema) 3.5944 (15s)
+    [node 2 child 0 round 2] step 75/75 loss(ema) 3.5327 (22s)
+    [node 2 child 1 round 2] step 50/75 loss(ema) 3.5268 (15s)
+    [node 2 child 1 round 2] step 75/75 loss(ema) 3.4818 (23s)
+  round 2: random groups, no reassignment
+    [node 2 child 0 round 3] step 50/75 loss(ema) 3.5452 (15s)
+    [node 2 child 0 round 3] step 75/75 loss(ema) 3.4668 (22s)
+    [node 2 child 1 round 3] step 50/75 loss(ema) 3.4651 (15s)
+    [node 2 child 1 round 3] step 75/75 loss(ema) 3.4333 (23s)
+  round 3: random groups, no reassignment
+    [node 2 child 0 final] step 50/75 loss(ema) 3.4616 (15s)
+    [node 2 child 0 final] step 75/75 loss(ema) 3.3841 (22s)
+    [node 2 child 1 final] step 50/75 loss(ema) 3.4236 (15s)
+    [node 2 child 1 final] step 75/75 loss(ema) 3.3790 (23s)
+  check: own vs other child +0.0044 [-0.0133, +0.0229] (verdict +0.0044 nats/comment, reasons -0.0000 nats/token); own vs parent -0.0345 -> ACCEPT
+
+4 leaves: sizes [500, 500, 500, 500]
+saved <private>/v1_random4/tree.pt (PRIVATE: maps pseudonymous people to leaves)
