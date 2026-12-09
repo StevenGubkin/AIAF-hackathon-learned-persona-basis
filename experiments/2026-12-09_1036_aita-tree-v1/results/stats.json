@@ -1,0 +1,58 @@
+{
+ "date_range": [
+  "2023-01-01",
+  "2025-01-01"
+ ],
+ "top_level_comments": 10283958,
+ "people_with_a_top_level_comment": 975601,
+ "people_passing_threshold": {
+  ">=10 verdicts & >=1000 words": 77966,
+  ">=10 verdicts & >=3000 words": 29374,
+  ">=10 verdicts & >=10000 words": 7625,
+  ">=20 verdicts & >=1000 words": 63507,
+  ">=20 verdicts & >=3000 words": 29059,
+  ">=20 verdicts & >=10000 words": 7624,
+  ">=50 verdicts & >=1000 words": 32457,
+  ">=50 verdicts & >=3000 words": 24401,
+  ">=50 verdicts & >=10000 words": 7596,
+  ">=100 verdicts & >=1000 words": 16135,
+  ">=100 verdicts & >=3000 words": 15120,
+  ">=100 verdicts & >=10000 words": 7246,
+  ">=200 verdicts & >=1000 words": 7264,
+  ">=200 verdicts & >=3000 words": 7139,
+  ">=200 verdicts & >=10000 words": 5432
+ },
+ "kept": {
+  "min_verdicts": 50,
+  "min_words": 3000,
+  "people": 24401,
+  "train_people": 19510,
+  "heldout_people": 4891,
+  "verdicts_quartiles": [
+   79,
+   124,
+   227
+  ],
+  "words_quartiles": [
+   4432,
+   6664,
+   11887
+  ],
+  "posts_answered": 325790,
+  "posts_found": 325786,
+  "kept_people_per_post_quartiles": [
+   2,
+   5,
+   10,
+   31,
+   247
+  ],
+  "posts_with_>=5_kept_people": 166644,
+  "posts_with_>=20_kept_people": 47362,
+  "all_commenter_verdicts_per_used_post_quartiles": [
+   3,
+   7,
+   16
+  ]
+ }
+}

@@ -1,0 +1,74 @@
+loading allenai/Olmo-3-1025-7B @ a81bae42db3975be1671e27b9c9a56da1a9f980f
+
+tree: 15 nodes, 8 leaves, 7 accepted splits
+[W1209 15:52:09.399041226 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 3678404608 bytes (free: 316473344, total: 191503007744).
+[W1209 15:56:32.729325396 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 3932160000 bytes (free: 2768044032, total: 191503007744).
+[W1209 15:56:32.869545675 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 3932160000 bytes (free: 2826764288, total: 191503007744).
+[W1209 15:56:32.928797870 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2925527040 bytes (free: 1820131328, total: 191503007744).
+[W1209 15:56:32.003200611 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2925527040 bytes (free: 1822228480, total: 191503007744).
+Traceback (most recent call last):
+  File "<repo>/aita_tree.py", line 610, in <module>
+    main()
+  File "<repo>/aita_tree.py", line 606, in main
+    {"tree": cmd_tree, "jury": cmd_jury, "fake": cmd_fake, "compare": cmd_compare}[args.cmd](args)
+  File "<repo>/aita_tree.py", line 414, in cmd_jury
+    Sr, _, _ = score_people(model, allz, rex, dev, bos, args.score_bs, args.w)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/aita_tree.py", line 141, in score_people
+    v, r = comment_terms(model, softs, [e for _, e in chunk], dev, bos)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/aita_tree.py", line 126, in comment_terms
+    lp = token_logp(model, hidden_for(model, soft, batch, bos), batch.tgt, batch.valid, ckpt=ckpt)   # (B,N,T)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/persona_basis.py", line 200, in hidden_for
+    out = model.base_model(inputs_embeds=x, attention_mask=attn).last_hidden_state.view(B, N, off + L, d)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/transformers/utils/generic.py", line 1227, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/transformers/utils/output_capturing.py", line 362, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/transformers/models/olmo3/modeling_olmo3.py", line 427, in forward
+    hidden_states = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/transformers/modeling_layers.py", line 124, in forward_with_checkpointing
+    return forward(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/transformers/models/olmo3/modeling_olmo3.py", line 248, in forward
+    hidden_states, _ = self.self_attn(
+                       ^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/transformers/models/olmo3/modeling_olmo3.py", line 184, in forward
+    query_states, key_states = apply_rotary_pos_emb(query_states, key_states, cos, sin)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/transformers/models/olmo3/modeling_olmo3.py", line 122, in apply_rotary_pos_emb
+    k_embed = (k * cos) + (rotate_half(k) * sin)
+              ~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.72 GiB. GPU 0 has a total capacity of 178.35 GiB of which 1.70 GiB is free. Including non-PyTorch memory, this process has 176.64 GiB memory in use. Of the allocated memory 110.77 GiB is allocated by PyTorch, and 65.10 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)

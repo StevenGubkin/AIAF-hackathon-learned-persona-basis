@@ -1,0 +1,5 @@
+  between_voice_MI_contested_real_minus_random            -0.0236 [-0.0271, -0.0202]
+  spearman_between_vs_real_H_real_minus_random            +0.1064 [+0.0491, +0.1674]
+  auroc_contested_by_between_real_minus_random            +0.0511 [+0.0135, +0.0903]
+  heldout_own_leaf_vs_shuffled_real_minus_random          +0.0155 [+0.0041, +0.0277]
+saved compare.json

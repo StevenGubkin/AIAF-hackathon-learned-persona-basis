@@ -1,0 +1,167 @@
+  pass 1: 2M records, 16s
+  pass 1: 4M records, 30s
+  pass 1: 6M records, 44s
+  pass 1: 8M records, 58s
+  pass 1: 10M records, 72s
+  pass 1: 12M records, 86s
+  pass 1: 14M records, 100s
+  pass 1: 16M records, 114s
+  pass 1: 18M records, 128s
+  pass 1: 20M records, 142s
+  pass 1: 22M records, 156s
+  pass 1: 24M records, 171s
+  pass 1: 26M records, 185s
+  pass 1: 28M records, 200s
+  pass 1: 30M records, 214s
+  pass 1: 32M records, 229s
+  pass 1: 34M records, 243s
+  pass 1: 36M records, 258s
+  pass 1: 38M records, 272s
+  pass 1: 40M records, 286s
+  pass 1: 42M records, 301s
+  pass 1: 44M records, 315s
+  pass 1: 46M records, 329s
+  pass 1: 48M records, 343s
+  pass 1: 50M records, 357s
+  pass 1: 52M records, 372s
+  pass 1: 54M records, 386s
+  pass 1: 56M records, 400s
+  pass 1: 58M records, 414s
+  pass 1: 60M records, 429s
+  pass 1: 62M records, 443s
+  pass 1: 64M records, 458s
+  pass 1: 66M records, 472s
+  pass 1: 68M records, 486s
+  pass 1: 70M records, 501s
+  pass 1: 72M records, 515s
+  pass 1: 74M records, 532s
+  pass 1: 76M records, 548s
+  pass 1: 78M records, 565s
+  pass 1: 80M records, 581s
+  pass 1: 82M records, 598s
+  pass 1: 84M records, 615s
+  pass 1: 86M records, 632s
+  pass 1: 88M records, 648s
+  pass 1: 90M records, 665s
+  pass 1: 92M records, 682s
+  pass 1: 94M records, 698s
+  pass 1: 96M records, 715s
+  pass 1: 98M records, 732s
+  pass 1: 100M records, 750s
+  pass 1: 102M records, 767s
+  pass 1: 104M records, 785s
+  pass 1: 106M records, 802s
+dropped 0 likely bots (> 21900/year verdicts)
+pass 1: 10283958 top-level comments by 975601 people; 24401 pass >= 50 verdicts and >= 3000 words
+  pass 2: 2M records, 14s
+  pass 2: 4M records, 28s
+  pass 2: 6M records, 43s
+  pass 2: 8M records, 56s
+  pass 2: 10M records, 71s
+  pass 2: 12M records, 85s
+  pass 2: 14M records, 98s
+  pass 2: 16M records, 112s
+  pass 2: 18M records, 126s
+  pass 2: 20M records, 140s
+  pass 2: 22M records, 154s
+  pass 2: 24M records, 168s
+  pass 2: 26M records, 183s
+  pass 2: 28M records, 196s
+  pass 2: 30M records, 211s
+  pass 2: 32M records, 225s
+  pass 2: 34M records, 239s
+  pass 2: 36M records, 254s
+  pass 2: 38M records, 268s
+  pass 2: 40M records, 282s
+  pass 2: 42M records, 296s
+  pass 2: 44M records, 310s
+  pass 2: 46M records, 324s
+  pass 2: 48M records, 338s
+  pass 2: 50M records, 352s
+  pass 2: 52M records, 366s
+  pass 2: 54M records, 380s
+  pass 2: 56M records, 394s
+  pass 2: 58M records, 408s
+  pass 2: 60M records, 422s
+  pass 2: 62M records, 436s
+  pass 2: 64M records, 450s
+  pass 2: 66M records, 464s
+  pass 2: 68M records, 478s
+  pass 2: 70M records, 492s
+  pass 2: 72M records, 506s
+  pass 2: 74M records, 522s
+  pass 2: 76M records, 540s
+  pass 2: 78M records, 557s
+  pass 2: 80M records, 574s
+  pass 2: 82M records, 591s
+  pass 2: 84M records, 608s
+  pass 2: 86M records, 625s
+  pass 2: 88M records, 643s
+  pass 2: 90M records, 660s
+  pass 2: 92M records, 676s
+  pass 2: 94M records, 693s
+  pass 2: 96M records, 710s
+  pass 2: 98M records, 727s
+  pass 2: 100M records, 744s
+  pass 2: 102M records, 761s
+  pass 2: 104M records, 777s
+  pass 2: 106M records, 794s
+  pass 3: 2M records, 17s
+{
+ "date_range": [
+  "2023-01-01",
+  "2025-01-01"
+ ],
+ "top_level_comments": 10283958,
+ "people_with_a_top_level_comment": 975601,
+ "people_passing_threshold": {
+  ">=10 verdicts & >=1000 words": 77966,
+  ">=10 verdicts & >=3000 words": 29374,
+  ">=10 verdicts & >=10000 words": 7625,
+  ">=20 verdicts & >=1000 words": 63507,
+  ">=20 verdicts & >=3000 words": 29059,
+  ">=20 verdicts & >=10000 words": 7624,
+  ">=50 verdicts & >=1000 words": 32457,
+  ">=50 verdicts & >=3000 words": 24401,
+  ">=50 verdicts & >=10000 words": 7596,
+  ">=100 verdicts & >=1000 words": 16135,
+  ">=100 verdicts & >=3000 words": 15120,
+  ">=100 verdicts & >=10000 words": 7246,
+  ">=200 verdicts & >=1000 words": 7264,
+  ">=200 verdicts & >=3000 words": 7139,
+  ">=200 verdicts & >=10000 words": 5432
+ },
+ "kept": {
+  "min_verdicts": 50,
+  "min_words": 3000,
+  "people": 24401,
+  "train_people": 19510,
+  "heldout_people": 4891,
+  "verdicts_quartiles": [
+   79,
+   124,
+   227
+  ],
+  "words_quartiles": [
+   4432,
+   6664,
+   11887
+  ],
+  "posts_answered": 325790,
+  "posts_found": 325786,
+  "kept_people_per_post_quartiles": [
+   2,
+   5,
+   10,
+   31,
+   247
+  ],
+  "posts_with_>=5_kept_people": 166644,
+  "posts_with_>=20_kept_people": 47362,
+  "all_commenter_verdicts_per_used_post_quartiles": [
+   3,
+   7,
+   16
+  ]
+ }
+}

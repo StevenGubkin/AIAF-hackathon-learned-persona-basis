@@ -1,0 +1,184 @@
+loading allenai/Olmo-3-1025-7B @ a81bae42db3975be1671e27b9c9a56da1a9f980f
+
+2000 people; comments per person: train <= 32, route <= 8, check <= 8; 74156 posts; BOS=[]
+root: training on 62170 comments (K=42)
+    [root] step 50/400 loss(ema) 3.6666 (20s)
+    [root] step 100/400 loss(ema) 3.6511 (39s)
+    [root] step 150/400 loss(ema) 3.7052 (55s)
+    [root] step 200/400 loss(ema) 3.6288 (72s)
+    [root] step 250/400 loss(ema) 3.6038 (88s)
+    [root] step 300/400 loss(ema) 3.6679 (104s)
+    [root] step 350/400 loss(ema) 3.6910 (120s)
+    [root] step 400/400 loss(ema) 3.6920 (135s)
+
+split node 0 (2000 people, depth 0)
+    [node 0 child 0 round 1] step 50/150 loss(ema) 3.3998 (15s)
+    [node 0 child 0 round 1] step 100/150 loss(ema) 3.5327 (31s)
+    [node 0 child 0 round 1] step 150/150 loss(ema) 3.4715 (46s)
+    [node 0 child 1 round 1] step 50/150 loss(ema) 3.8281 (16s)
+    [node 0 child 1 round 1] step 100/150 loss(ema) 3.7313 (31s)
+    [node 0 child 1 round 1] step 150/150 loss(ema) 3.6567 (47s)
+  round 1: 44.5% moved; sizes 1028/972
+    [node 0 child 0 round 2] step 50/75 loss(ema) 3.5934 (15s)
+    [node 0 child 0 round 2] step 75/75 loss(ema) 3.5285 (23s)
+    [node 0 child 1 round 2] step 50/75 loss(ema) 3.5894 (15s)
+    [node 0 child 1 round 2] step 75/75 loss(ema) 3.6367 (23s)
+  round 2: 25.5% moved; sizes 1062/938
+    [node 0 child 0 round 3] step 50/75 loss(ema) 3.5389 (15s)
+    [node 0 child 0 round 3] step 75/75 loss(ema) 3.3794 (23s)
+    [node 0 child 1 round 3] step 50/75 loss(ema) 3.5993 (15s)
+    [node 0 child 1 round 3] step 75/75 loss(ema) 3.6982 (23s)
+  round 3: 18.2% moved; sizes 1149/851
+    [node 0 child 0 final] step 50/75 loss(ema) 3.4331 (15s)
+    [node 0 child 0 final] step 75/75 loss(ema) 3.5650 (23s)
+    [node 0 child 1 final] step 50/75 loss(ema) 3.7581 (15s)
+    [node 0 child 1 final] step 75/75 loss(ema) 3.7951 (23s)
+  check: own vs other child +0.0541 [+0.0442, +0.0649] (verdict +0.0523 nats/comment, reasons +0.0018 nats/token); own vs parent +0.0361 -> ACCEPT
+
+split node 1 (1149 people, depth 1)
+    [node 1 child 0 round 1] step 50/150 loss(ema) 3.3879 (15s)
+    [node 1 child 0 round 1] step 100/150 loss(ema) 3.4853 (30s)
+    [node 1 child 0 round 1] step 150/150 loss(ema) 3.3523 (45s)
+    [node 1 child 1 round 1] step 50/150 loss(ema) 3.5142 (15s)
+    [node 1 child 1 round 1] step 100/150 loss(ema) 3.5807 (31s)
+    [node 1 child 1 round 1] step 150/150 loss(ema) 3.5581 (46s)
+  round 1: 43.8% moved; sizes 822/327
+    [node 1 child 0 round 2] step 50/75 loss(ema) 3.2820 (15s)
+    [node 1 child 0 round 2] step 75/75 loss(ema) 3.2899 (23s)
+    [node 1 child 1 round 2] step 50/75 loss(ema) 3.5136 (15s)
+    [node 1 child 1 round 2] step 75/75 loss(ema) 3.5322 (22s)
+  round 2: 8.9% moved; sizes 806/343
+    [node 1 child 0 round 3] step 50/75 loss(ema) 3.4064 (15s)
+    [node 1 child 0 round 3] step 75/75 loss(ema) 3.4379 (23s)
+    [node 1 child 1 round 3] step 50/75 loss(ema) 3.5505 (15s)
+    [node 1 child 1 round 3] step 75/75 loss(ema) 3.6126 (23s)
+  round 3: 11.1% moved; sizes 919/230
+    [node 1 child 0 final] step 50/75 loss(ema) 3.4759 (15s)
+    [node 1 child 0 final] step 75/75 loss(ema) 3.4829 (23s)
+    [node 1 child 1 final] step 50/75 loss(ema) 3.4660 (15s)
+    [node 1 child 1 final] step 75/75 loss(ema) 3.4451 (23s)
+  check: own vs other child +0.0504 [+0.0382, +0.0636] (verdict +0.0476 nats/comment, reasons +0.0028 nats/token); own vs parent +0.0789 -> ACCEPT
+
+split node 3 (919 people, depth 2)
+    [node 3 child 0 round 1] step 50/150 loss(ema) 3.2680 (15s)
+    [node 3 child 0 round 1] step 100/150 loss(ema) 3.3737 (30s)
+    [node 3 child 0 round 1] step 150/150 loss(ema) 3.2782 (45s)
+    [node 3 child 1 round 1] step 50/150 loss(ema) 3.5314 (15s)
+    [node 3 child 1 round 1] step 100/150 loss(ema) 3.5206 (30s)
+    [node 3 child 1 round 1] step 150/150 loss(ema) 3.4848 (45s)
+  round 1: 44.3% moved; sizes 531/388
+    [node 3 child 0 round 2] step 50/75 loss(ema) 3.3717 (15s)
+    [node 3 child 0 round 2] step 75/75 loss(ema) 3.3490 (23s)
+    [node 3 child 1 round 2] step 50/75 loss(ema) 3.2787 (15s)
+    [node 3 child 1 round 2] step 75/75 loss(ema) 3.3443 (23s)
+  round 2: 29.1% moved; sizes 684/235
+    [node 3 child 0 round 3] step 50/75 loss(ema) 3.3098 (15s)
+    [node 3 child 0 round 3] step 75/75 loss(ema) 3.4232 (23s)
+    [node 3 child 1 round 3] step 50/75 loss(ema) 3.3550 (15s)
+    [node 3 child 1 round 3] step 75/75 loss(ema) 3.3136 (23s)
+  round 3: 56.0% moved; sizes 281/638
+    [node 3 child 0 final] step 50/75 loss(ema) 3.3822 (15s)
+    [node 3 child 0 final] step 75/75 loss(ema) 3.3455 (23s)
+    [node 3 child 1 final] step 50/75 loss(ema) 3.3991 (15s)
+    [node 3 child 1 final] step 75/75 loss(ema) 3.3170 (23s)
+  check: own vs other child +0.0009 [-0.0082, +0.0098] (verdict -0.0003 nats/comment, reasons +0.0012 nats/token); own vs parent +0.0304 -> reject (leaf closed)
+
+split node 2 (851 people, depth 1)
+    [node 2 child 0 round 1] step 50/150 loss(ema) 3.6145 (15s)
+    [node 2 child 0 round 1] step 100/150 loss(ema) 3.5488 (30s)
+    [node 2 child 0 round 1] step 150/150 loss(ema) 3.6162 (45s)
+    [node 2 child 1 round 1] step 50/150 loss(ema) 3.8219 (15s)
+    [node 2 child 1 round 1] step 100/150 loss(ema) 3.8485 (30s)
+    [node 2 child 1 round 1] step 150/150 loss(ema) 3.8441 (45s)
+  round 1: 39.4% moved; sizes 553/298
+    [node 2 child 0 round 2] step 50/75 loss(ema) 3.4912 (15s)
+    [node 2 child 0 round 2] step 75/75 loss(ema) 3.5331 (23s)
+    [node 2 child 1 round 2] step 50/75 loss(ema) 3.9095 (15s)
+    [node 2 child 1 round 2] step 75/75 loss(ema) 3.7271 (23s)
+  round 2: 23.7% moved; sizes 403/448
+    [node 2 child 0 round 3] step 50/75 loss(ema) 3.7575 (15s)
+    [node 2 child 0 round 3] step 75/75 loss(ema) 3.7124 (22s)
+    [node 2 child 1 round 3] step 50/75 loss(ema) 3.7518 (15s)
+    [node 2 child 1 round 3] step 75/75 loss(ema) 3.7967 (23s)
+  round 3: 22.1% moved; sizes 523/328
+    [node 2 child 0 final] step 50/75 loss(ema) 3.5726 (15s)
+    [node 2 child 0 final] step 75/75 loss(ema) 3.5699 (23s)
+    [node 2 child 1 final] step 50/75 loss(ema) 3.8694 (15s)
+    [node 2 child 1 final] step 75/75 loss(ema) 3.8121 (22s)
+  check: own vs other child +0.0617 [+0.0472, +0.0771] (verdict +0.0587 nats/comment, reasons +0.0030 nats/token); own vs parent +0.0634 -> ACCEPT
+
+split node 5 (523 people, depth 2)
+    [node 5 child 0 round 1] step 50/150 loss(ema) 3.5921 (15s)
+    [node 5 child 0 round 1] step 100/150 loss(ema) 3.5565 (30s)
+    [node 5 child 0 round 1] step 150/150 loss(ema) 3.6477 (45s)
+    [node 5 child 1 round 1] step 50/150 loss(ema) 3.6933 (15s)
+    [node 5 child 1 round 1] step 100/150 loss(ema) 3.6498 (30s)
+    [node 5 child 1 round 1] step 150/150 loss(ema) 3.5667 (45s)
+  round 1: 44.6% moved; sizes 173/350
+    [node 5 child 0 round 2] step 50/75 loss(ema) 3.5353 (15s)
+    [node 5 child 0 round 2] step 75/75 loss(ema) 3.5300 (23s)
+    [node 5 child 1 round 2] step 50/75 loss(ema) 3.6200 (15s)
+    [node 5 child 1 round 2] step 75/75 loss(ema) 3.5336 (23s)
+  round 2: 21.6% moved; sizes 146/377
+    [node 5 child 0 round 3] step 50/75 loss(ema) 3.5686 (15s)
+    [node 5 child 0 round 3] step 75/75 loss(ema) 3.6512 (23s)
+    [node 5 child 1 round 3] step 50/75 loss(ema) 3.5906 (15s)
+    [node 5 child 1 round 3] step 75/75 loss(ema) 3.5207 (22s)
+  round 3: 38.8% moved; sizes 297/226
+    [node 5 child 0 final] step 50/75 loss(ema) 3.5174 (15s)
+    [node 5 child 0 final] step 75/75 loss(ema) 3.5934 (23s)
+    [node 5 child 1 final] step 50/75 loss(ema) 3.5868 (15s)
+    [node 5 child 1 final] step 75/75 loss(ema) 3.4972 (22s)
+  check: own vs other child -0.0025 [-0.0182, +0.0134] (verdict -0.0034 nats/comment, reasons +0.0010 nats/token); own vs parent +0.0161 -> reject (leaf closed)
+
+split node 6 (328 people, depth 2)
+    [node 6 child 0 round 1] step 50/150 loss(ema) 3.8392 (15s)
+    [node 6 child 0 round 1] step 100/150 loss(ema) 3.8266 (30s)
+    [node 6 child 0 round 1] step 150/150 loss(ema) 3.8802 (45s)
+    [node 6 child 1 round 1] step 50/150 loss(ema) 3.6554 (15s)
+    [node 6 child 1 round 1] step 100/150 loss(ema) 3.5828 (30s)
+    [node 6 child 1 round 1] step 150/150 loss(ema) 3.7796 (45s)
+  round 1: 45.1% moved; sizes 206/122
+    [node 6 child 0 round 2] step 50/75 loss(ema) 3.7953 (15s)
+    [node 6 child 0 round 2] step 75/75 loss(ema) 3.8266 (23s)
+    [node 6 child 1 round 2] step 50/75 loss(ema) 3.6254 (15s)
+    [node 6 child 1 round 2] step 75/75 loss(ema) 3.6643 (23s)
+  round 2: 19.5% moved; sizes 242/86
+    [node 6 child 0 round 3] step 50/75 loss(ema) 3.7087 (15s)
+    [node 6 child 0 round 3] step 75/75 loss(ema) 3.7069 (23s)
+    [node 6 child 1 round 3] step 50/75 loss(ema) 3.7571 (15s)
+    [node 6 child 1 round 3] step 75/75 loss(ema) 3.8044 (23s)
+  round 3: 21.3% moved; sizes 226/102
+    [node 6 child 0 final] step 50/75 loss(ema) 3.7716 (15s)
+    [node 6 child 0 final] step 75/75 loss(ema) 3.7489 (23s)
+    [node 6 child 1 final] step 50/75 loss(ema) 3.8004 (15s)
+    [node 6 child 1 final] step 75/75 loss(ema) 3.7443 (23s)
+  check: own vs other child +0.0237 [-0.0017, +0.0500] (verdict +0.0204 nats/comment, reasons +0.0033 nats/token); own vs parent +0.0238 -> reject (leaf closed)
+
+split node 4 (230 people, depth 2)
+    [node 4 child 0 round 1] step 50/150 loss(ema) 3.3606 (15s)
+    [node 4 child 0 round 1] step 100/150 loss(ema) 3.5022 (30s)
+    [node 4 child 0 round 1] step 150/150 loss(ema) 3.2958 (45s)
+    [node 4 child 1 round 1] step 50/150 loss(ema) 3.5307 (15s)
+    [node 4 child 1 round 1] step 100/150 loss(ema) 3.5495 (30s)
+    [node 4 child 1 round 1] step 150/150 loss(ema) 3.5022 (45s)
+  round 1: 52.6% moved; sizes 46/184
+    [node 4 child 0 round 2] step 50/75 loss(ema) 3.4618 (15s)
+    [node 4 child 0 round 2] step 75/75 loss(ema) 3.4988 (23s)
+    [node 4 child 1 round 2] step 50/75 loss(ema) 3.5064 (15s)
+    [node 4 child 1 round 2] step 75/75 loss(ema) 3.4532 (23s)
+  round 2: 40.4% moved; sizes 95/135
+    [node 4 child 0 round 3] step 50/75 loss(ema) 3.4341 (15s)
+    [node 4 child 0 round 3] step 75/75 loss(ema) 3.4594 (22s)
+    [node 4 child 1 round 3] step 50/75 loss(ema) 3.3739 (15s)
+    [node 4 child 1 round 3] step 75/75 loss(ema) 3.3786 (22s)
+  round 3: 33.5% moved; sizes 102/128
+    [node 4 child 0 final] step 50/75 loss(ema) 3.5308 (15s)
+    [node 4 child 0 final] step 75/75 loss(ema) 3.4676 (22s)
+    [node 4 child 1 final] step 50/75 loss(ema) 3.3743 (15s)
+    [node 4 child 1 final] step 75/75 loss(ema) 3.4364 (22s)
+  check: own vs other child +0.0094 [-0.0113, +0.0322] (verdict +0.0056 nats/comment, reasons +0.0038 nats/token); own vs parent +0.0207 -> reject (leaf closed)
+no open leaf is large enough; stopping
+
+4 leaves: sizes [919, 230, 523, 328]
+saved <private>/v1/tree.pt (PRIVATE: maps pseudonymous people to leaves)

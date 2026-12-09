@@ -1,0 +1,161 @@
+{
+ "splits": [
+  {
+   "node": 0,
+   "people": 2000,
+   "sizes": [
+    1000,
+    1000
+   ],
+   "check_gain_own_vs_other_child": [
+    -0.003135044574737549,
+    -0.009030396768450737,
+    0.002430739711225029
+   ],
+   "verdict_nats_per_comment": -0.002930875401943922,
+   "reasons_nats_per_token": -0.00020416999177541584,
+   "check_gain_own_child_vs_parent": [
+    0.019286472022533415,
+    0.014901332814991475,
+    0.0234298035621643
+   ],
+   "accepted": true
+  },
+  {
+   "node": 1,
+   "people": 1000,
+   "sizes": [
+    500,
+    500
+   ],
+   "check_gain_own_vs_other_child": [
+    -0.0036017186641693114,
+    -0.01933491679728031,
+    0.011649286869168274
+   ],
+   "verdict_nats_per_comment": -0.0018283576937392354,
+   "reasons_nats_per_token": -0.0017733643762767315,
+   "check_gain_own_child_vs_parent": [
+    0.015345681309700012,
+    -0.0010688290178775786,
+    0.03057790155410766
+   ],
+   "accepted": true
+  },
+  {
+   "node": 2,
+   "people": 1000,
+   "sizes": [
+    500,
+    500
+   ],
+   "check_gain_own_vs_other_child": [
+    0.00934937858581543,
+    -0.00943997113108635,
+    0.028621940273046476
+   ],
+   "verdict_nats_per_comment": 0.00959954597055912,
+   "reasons_nats_per_token": -0.00025017501320689917,
+   "check_gain_own_child_vs_parent": [
+    -0.010421282768249511,
+    -0.02778159084022045,
+    0.007378352436423295
+   ],
+   "accepted": true
+  },
+  {
+   "node": 3,
+   "people": 500,
+   "sizes": [
+    250,
+    250
+   ],
+   "check_gain_own_vs_other_child": [
+    -0.005385786652565002,
+    -0.021833166664838793,
+    0.010610926315188405
+   ],
+   "verdict_nats_per_comment": -0.004554887767881155,
+   "reasons_nats_per_token": -0.0008309059194289148,
+   "check_gain_own_child_vs_parent": [
+    0.07534897017478943,
+    0.0483335704267025,
+    0.10264642354845999
+   ],
+   "accepted": true
+  },
+  {
+   "node": 4,
+   "people": 500,
+   "sizes": [
+    250,
+    250
+   ],
+   "check_gain_own_vs_other_child": [
+    0.016681862831115724,
+    -0.014084455585479737,
+    0.04745483754873274
+   ],
+   "verdict_nats_per_comment": 0.01211462076753378,
+   "reasons_nats_per_token": 0.004567237105220556,
+   "check_gain_own_child_vs_parent": [
+    -0.01834272360801697,
+    -0.043500560933351515,
+    0.006016891342401499
+   ],
+   "accepted": true
+  },
+  {
+   "node": 5,
+   "people": 500,
+   "sizes": [
+    250,
+    250
+   ],
+   "check_gain_own_vs_other_child": [
+    -0.004202214241027832,
+    -0.02243659898042679,
+    0.015091842091083489
+   ],
+   "verdict_nats_per_comment": -0.004544082563370466,
+   "reasons_nats_per_token": 0.00034186578704975545,
+   "check_gain_own_child_vs_parent": [
+    0.04904227924346924,
+    0.026901125848293305,
+    0.0713679545044899
+   ],
+   "accepted": true
+  },
+  {
+   "node": 6,
+   "people": 500,
+   "sizes": [
+    250,
+    250
+   ],
+   "check_gain_own_vs_other_child": [
+    0.01859229516983032,
+    -0.01035384247303009,
+    0.04908997908830642
+   ],
+   "verdict_nats_per_comment": 0.017067253589630127,
+   "reasons_nats_per_token": 0.0015250415308400989,
+   "check_gain_own_child_vs_parent": [
+    -0.04074221134185791,
+    -0.05945504305362702,
+    -0.022417191767692652
+   ],
+   "accepted": true
+  }
+ ],
+ "leaf_sizes": [
+  250,
+  250,
+  250,
+  250,
+  250,
+  250,
+  250,
+  250
+ ]
+}

@@ -1,0 +1,19 @@
+loading allenai/Olmo-3-1025-7B @ a81bae42db3975be1671e27b9c9a56da1a9f980f
+
+200 people; comments per person: train <= 32, route <= 8, check <= 8; 16780 posts; BOS=[]
+root: training on 6158 comments (K=42)
+    [root] step 50/50 loss(ema) 3.7526 (28s)
+
+split node 0 (200 people, depth 0)
+    [node 0 child 0 round 1] step 30/30 loss(ema) 3.6925 (10s)
+    [node 0 child 1 round 1] step 30/30 loss(ema) 3.6008 (10s)
+  round 1: 42.5% moved; sizes 93/107
+    [node 0 child 0 round 2] step 15/15 loss(ema) 3.9684 (5s)
+    [node 0 child 1 round 2] step 15/15 loss(ema) 3.3514 (5s)
+  round 2: 7.0% moved; sizes 87/113
+    [node 0 child 0 final] step 15/15 loss(ema) 3.9959 (5s)
+    [node 0 child 1 final] step 15/15 loss(ema) 3.4045 (5s)
+  check: own vs other child +0.0904 [+0.0486, +0.1338] (verdict +0.0856 nats/comment, reasons +0.0048 nats/token); own vs parent +0.0323 -> ACCEPT
+
+2 leaves: sizes [87, 113]
+saved <private>/pilot/tree.pt (PRIVATE: maps pseudonymous people to leaves)
