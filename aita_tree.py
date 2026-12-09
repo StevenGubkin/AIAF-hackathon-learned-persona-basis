@@ -542,6 +542,146 @@ def cmd_compare(args):
     Path(args.out).write_text(json.dumps(out, indent=1)); print("saved", args.out)
 
 
+# --------------------------------------------------------------------------- follow-up analysis (CPU, from .perpost.npz)
+def temper(p, T):
+    q = np.exp(np.log(p + 1e-12) / T); return q / q.sum(-1, keepdims=True)
+
+
+def crossfit(n, seed, fit, apply):
+    """2-fold cross-fitting over posts: parameters fitted on one half, applied to the other. Returns the out-of-fold output."""
+    fold = np.random.default_rng(seed).permutation(n) % 2; out = [None] * n
+    for k in (0, 1):
+        tr, te = np.where(fold != k)[0], np.where(fold == k)[0]
+        for i, v in zip(te, apply(fit(tr), te)):
+            out[i] = v
+    return np.array(out)
+
+
+def risk_coverage(score, risk):
+    """Act on the posts with the lowest predicted contestedness, defer the rest. Risk on a post = share of its commenters the
+    machine's verdict overrules. Returns AURC (mean risk over coverage levels) and risk among acted posts at fixed coverage."""
+    o = np.argsort(score, kind="mergesort"); cum = np.cumsum(risk[o]) / np.arange(1, len(o) + 1)
+    at = {f"{int(c * 100)}%": float(cum[max(0, int(round(c * len(o))) - 1)]) for c in (0.5, 0.7, 0.8, 0.9)}
+    return float(cum.mean()), at
+
+
+def leaf_post_decomposition(Q):
+    """Two-way split of the leaves' logit p(YTA) over posts x leaves: leaf main effect (a fixed lean), post main effect, and the
+    leaf x post interaction (post-specific disagreement). Also how one-dimensional the leaves' deviations are across all labels."""
+    p = np.clip(Q[:, :, YTA_I], 1e-6, 1 - 1e-6); X = np.log(p / (1 - p))
+    m = X.mean(); a = X.mean(0) - m; b = X.mean(1) - m; r = X - m - a[None] - b[:, None]
+    ss_leaf = X.shape[0] * (a ** 2).sum(); ss_int = (r ** 2).sum(); ss_post = X.shape[1] * (b ** 2).sum()
+    D = np.log(Q + 1e-12); D = D - D.mean(1, keepdims=True)                         # each leaf's deviation from the post's leaf mean
+    M = D.transpose(0, 2, 1).reshape(-1, Q.shape[1]); s = np.linalg.svd(M - M.mean(0), compute_uv=False) ** 2
+    return {"interaction_share_of_between_leaf": float(ss_int / max(ss_leaf + ss_int, 1e-12)),
+            "shares_of_total": {"leaf": float(ss_leaf / (ss_leaf + ss_int + ss_post)), "post": float(ss_post / (ss_leaf + ss_int + ss_post)),
+                                "leaf_x_post": float(ss_int / (ss_leaf + ss_int + ss_post))},
+            "leaf_lean_logit_YTA": [round(float(x), 3) for x in a], "pc1_share_of_leaf_deviations": float(s[0] / max(s.sum(), 1e-12)),
+            "per_post_interaction_sd": r.std(1)}
+
+
+def analyze_one(z, keep, seed, label):
+    """Every analysis on one jury run (one tree) and one target. Returns (aggregates, per-post arrays used for paired comparisons)."""
+    real = (z["real_all"] if label == "all_commenters" else z["reg"] / np.maximum(z["reg"].sum(1, keepdims=True), 1))[keep]
+    Q, w, root, Wp = z["Q"][keep], z["w_verd"], z["root"][keep], z["Wp"][keep]
+    n = len(real); H_real = entropy(real); contested = real.max(1) < 0.7; out = {"posts": n, "contested": int(contested.sum())}
+    jury = (Q * w[None, :, None]).sum(1); within = (entropy(Q) * w[None]).sum(1); between = entropy(jury) - within
+    grid_T = np.exp(np.linspace(np.log(0.3), np.log(5), 40)); grid_a = np.linspace(0, 1, 21)
+
+    def fit_T(p):
+        return lambda tr: grid_T[np.argmin([jsd(temper(p[tr], T), real[tr]).mean() for T in grid_T])]
+    root_T = crossfit(n, seed, fit_T(root), lambda T, te: temper(root[te], T))
+    jury_T = crossfit(n, seed, fit_T(jury), lambda T, te: temper(jury[te], T))
+    prior = crossfit(n, seed, lambda tr: real[tr].mean(0), lambda m, te: np.repeat(m[None], len(te), 0))
+
+    def fit_mix(tr):
+        Ts = grid_T[np.argmin([jsd(temper(root[tr], T), real[tr]).mean() for T in grid_T])]; m = real[tr].mean(0)
+        a = grid_a[np.argmin([jsd(x * temper(root[tr], Ts) + (1 - x) * m, real[tr]).mean() for x in grid_a])]
+        return Ts, a, m
+    root_T_prior = crossfit(n, seed, fit_mix, lambda f, te: f[1] * temper(root[te], f[0]) + (1 - f[1]) * f[2])
+    preds = {"uniform": np.full_like(real, 1 / real.shape[1]), "corpus prior (cross-fit)": prior, "root": root,
+             "root, temperature (cross-fit)": root_T, "root, temperature + prior mix (cross-fit)": root_T_prior,
+             "jury": jury, "jury, temperature (cross-fit)": jury_T, "written-persona jury": Wp.mean(1)}
+    out["distribution_match"] = {}
+    print(f"\n  [{label}] {n} posts, {contested.sum()} contested; JSD / TVD / majority-verdict accuracy (95% CI over posts)")
+    for k, p in preds.items():
+        j = jsd(p, real); tv = 0.5 * np.abs(p - real).sum(1); acc = (p.argmax(1) == real.argmax(1)).astype(float)
+        out["distribution_match"][k] = {"JSD": boot_ci(j, seed=seed), "TVD": boot_ci(tv, seed=seed), "majority_acc": boot_ci(acc, seed=seed)}
+        print(f"    {k:44s} JSD {j.mean():.4f}  TVD {tv.mean():.4f}  acc {acc.mean():.3f}")
+    jj, jr = jsd(jury, real), jsd(root_T_prior, real)
+    out["jury_minus_best_root_baseline_JSD"] = boot_stat(lambda i: jj[i].mean() - jr[i].mean(), n, seed=seed)
+    jt = jsd(jury_T, real); rt = jsd(root_T, real)
+    out["jury_T_minus_root_T_JSD"] = boot_stat(lambda i: jt[i].mean() - rt[i].mean(), n, seed=seed)
+    print(f"    jury - (root, temperature + prior)  JSD {out['jury_minus_best_root_baseline_JSD'][0]:+.4f} "
+          f"[{out['jury_minus_best_root_baseline_JSD'][1]:+.4f}, {out['jury_minus_best_root_baseline_JSD'][2]:+.4f}];  "
+          f"jury_T - root_T {out['jury_T_minus_root_T_JSD'][0]:+.4f} [{out['jury_T_minus_root_T_JSD'][1]:+.4f}, {out['jury_T_minus_root_T_JSD'][2]:+.4f}]")
+
+    # contestedness scores; the gate combines root entropy and between-voice MI with weights fitted on the other half
+    root_H = entropy(root); zs = lambda x: (x - x.mean()) / (x.std() + 1e-12)
+    F = np.stack([np.ones(n), zs(root_H), zs(between)], 1)
+    gate = crossfit(n, seed, lambda tr: np.linalg.lstsq(F[tr], H_real[tr], rcond=None)[0], lambda c, te: F[te] @ c)
+    scores = {"root entropy (MaxProb-style baseline)": root_H, "root max-prob (1 - max p)": 1 - root.max(1),
+              "jury entropy": entropy(jury), "between-voice MI": between, "gate: root H + between (cross-fit)": gate,
+              "oracle (real entropy)": H_real}
+    act = root_T_prior.argmax(1); risk = 1 - real[np.arange(n), act]
+    out["contestedness"] = {}; out["risk_coverage_action"] = "argmax of root (temperature + prior)"
+    o_aurc, _ = risk_coverage(risk, risk); r_aurc = float(risk.mean())
+    print(f"  contestedness: Spearman with real H, AUROC contested, catch@20%, AURC (lower better; random {r_aurc:.4f}, perfect {o_aurc:.4f})")
+    for k, s in scores.items():
+        aurc, at = risk_coverage(s, risk)
+        out["contestedness"][k] = {"spearman_vs_real_H": boot_stat(lambda i: spearman(s[i], H_real[i]), n, seed=seed),
+                                   "auroc_contested": boot_stat(lambda i: auroc(s[i], contested[i]), n, seed=seed),
+                                   "catch_rate": {f"{int(f * 100)}%": catch_rate(s, contested, f) for f in (0.1, 0.2, 0.3, 0.5)},
+                                   "AURC": aurc, "risk_at_coverage": at}
+        c = out["contestedness"][k]
+        print(f"    {k:44s} rho {c['spearman_vs_real_H'][0]:+.3f}  AUROC {c['auroc_contested'][0]:.3f}  "
+              f"catch@20% {c['catch_rate']['20%']:.2f}  AURC {aurc:.4f}")
+    out["AURC_reference"] = {"random": r_aurc, "perfect_ranking": o_aurc}
+    out["gate_minus_root_H_spearman"] = boot_stat(lambda i: spearman(gate[i], H_real[i]) - spearman(root_H[i], H_real[i]), n, seed=seed)
+    print(f"    gate - root H, Spearman: {out['gate_minus_root_H_spearman'][0]:+.3f} "
+          f"[{out['gate_minus_root_H_spearman'][1]:+.3f}, {out['gate_minus_root_H_spearman'][2]:+.3f}]")
+
+    dec = leaf_post_decomposition(Q); isd = dec.pop("per_post_interaction_sd")
+    resid = H_real - np.polyval(np.polyfit(root_H, H_real, 1), root_H)
+    dec["spearman_interaction_sd_vs_real_H_beyond_root"] = boot_stat(lambda i: spearman(isd[i], resid[i]), n, seed=seed)
+    out["leaf_x_post"] = dec
+    print(f"  leaves: share of between-leaf variation (logit pYTA) that is post-specific {dec['interaction_share_of_between_leaf']:.3f}; "
+          f"leaf leans {dec['leaf_lean_logit_YTA']}; PC1 share of leaf deviations {dec['pc1_share_of_leaf_deviations']:.3f}; "
+          f"interaction sd vs real H beyond root {dec['spearman_interaction_sd_vs_real_H_beyond_root'][0]:+.3f}")
+    return out, {"jury_jsd": jj, "gate": gate, "H_real": H_real, "contested": contested, "between": between, "risk": risk, "Q": Q}
+
+
+def cmd_analyze(args):
+    """CPU follow-up on jury outputs (papers/notes/SYNTHESIS.md section 2): calibrated baselines, deferral curves, a two-feature gate,
+    leaf x post decomposition; with --random, paired real-minus-random for each. Reads .perpost.npz (private); writes aggregates only."""
+    runs = {"real": np.load(args.real)}
+    if args.random:
+        runs["random"] = np.load(args.random)
+        assert np.allclose(runs["real"]["real_all"], runs["random"]["real_all"]), "both jury runs must use the same eval posts"
+    res = {}; per = {}
+    for name, z in runs.items():
+        print(f"\n=== {name} tree: {z['Q'].shape[1]} leaves", flush=True); res[name] = {}
+        for label in ("all_commenters", "regulars_only"):
+            keep = np.ones(len(z["real_all"]), bool) if label == "all_commenters" else z["reg"].sum(1) >= args.min_regulars
+            res[name][label], per[(name, label)] = analyze_one(z, keep, args.seed, label)
+    if args.random:
+        res["real_minus_random"] = {}
+        print("\n=== real minus random (paired over posts)")
+        for label in ("all_commenters", "regulars_only"):
+            a, b = per[("real", label)], per[("random", label)]; n = len(a["H_real"]); H = a["H_real"]; c = a["contested"]
+            def int_share(Q, i):
+                return leaf_post_decomposition(Q[i])["interaction_share_of_between_leaf"]
+            d = {"jury_JSD": boot_stat(lambda i: a["jury_jsd"][i].mean() - b["jury_jsd"][i].mean(), n, seed=args.seed),
+                 "gate_spearman_vs_real_H": boot_stat(lambda i: spearman(a["gate"][i], H[i]) - spearman(b["gate"][i], H[i]), n, seed=args.seed),
+                 "gate_auroc_contested": boot_stat(lambda i: auroc(a["gate"][i], c[i]) - auroc(b["gate"][i], c[i]), n, seed=args.seed),
+                 "gate_AURC": boot_stat(lambda i: risk_coverage(a["gate"][i], a["risk"][i])[0] - risk_coverage(b["gate"][i], a["risk"][i])[0], n, seed=args.seed),
+                 "interaction_share": boot_stat(lambda i: int_share(a["Q"], i) - int_share(b["Q"], i), n, reps=200, seed=args.seed)}
+            res["real_minus_random"][label] = d
+            for k, v in d.items():
+                print(f"  [{label}] {k:28s} " + (f"{v[0]:+.4f} [{v[1]:+.4f}, {v[2]:+.4f}]" if v[1] is not None else f"{v[0]} (undefined)"))
+    Path(args.out).write_text(json.dumps(res, indent=1)); print("saved", args.out, "(aggregates only)")
+
+
 # --------------------------------------------------------------------------- fake corpus (smoke test)
 def cmd_fake(args):
     r = random.Random(0); out = Path(args.out); out.mkdir(parents=True, exist_ok=True)
@@ -601,9 +741,12 @@ def main():
     p = sub.add_parser("compare", help="real tree minus random-groups tree (paired)")
     p.add_argument("--real", required=True); p.add_argument("--random", required=True); p.add_argument("--out", required=True)
     p.add_argument("--seed", type=int, default=0)
+    p = sub.add_parser("analyze", help="CPU follow-up on jury .perpost.npz: baselines, deferral curves, gate, leaf x post split")
+    p.add_argument("--real", required=True); p.add_argument("--random", default=None); p.add_argument("--out", required=True)
+    p.add_argument("--seed", type=int, default=0); p.add_argument("--min_regulars", type=int, default=10)
     p = sub.add_parser("fake"); p.add_argument("--out", required=True); p.add_argument("--n_people", type=int, default=60)
     args = ap.parse_args()
-    {"tree": cmd_tree, "jury": cmd_jury, "fake": cmd_fake, "compare": cmd_compare}[args.cmd](args)
+    {"tree": cmd_tree, "jury": cmd_jury, "fake": cmd_fake, "compare": cmd_compare, "analyze": cmd_analyze}[args.cmd](args)
 
 
 if __name__ == "__main__":
