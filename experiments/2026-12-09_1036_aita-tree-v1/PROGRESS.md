@@ -1,0 +1,47 @@
+# aita-tree-v1: progress log
+
+This is a running log, newest entry first. When the run is done the request moves into this folder with a full
+README. Times are UTC-3.
+
+## 2026-12-09 13:05
+
+**Done**
+
+| step | Slurm | wall-clock | result |
+|---|---|---|---|
+| Kaggle download (CPU) | 27053 | 19 min | 22 GB, 23 parquet files |
+| `./run_smoke.sh` (CPU) | 27056 | 15 min | `smoke test OK` |
+| 0. corpus (`aita_corpus.py dump`, CPU, 2023-2024) | 27069 | 28 min | see `stats.json` aggregates below |
+| 1. pilot tree (1 B200) | 27070 | 5 min 50 s | 2 leaves, 87/113 people; split ACCEPT: own vs other child +0.090 [+0.049, +0.134] |
+| 4. random-groups tree (1 B200) | 27089 | 66 min | 8 leaves of 250; 7 splits "accepted" (forced); own vs other child about 0, e.g. -0.004 [-0.022, +0.015] |
+
+**Corpus (`stats.json`)**
+- 10.28 M top-level comments from 975,601 people in the date range.
+- Kept (>= 50 verdicts and >= 3,000 words): 24,401 people, of whom 19,510 are training people and 4,891 held out.
+  Verdicts per person, quartiles: 79 / 124 / 227.
+- 325,790 posts answered, of which 166,644 have >= 5 kept people and 47,362 have >= 20.
+
+**Pilot speed**
+- About 0.56 s per root step and 0.33 s per child step at `--bs 8`.
+- In the full tree, steps take about 0.3 s each (150 steps in 45 s); most of the wall-clock goes to routing and checks
+  over 2,000 people.
+
+**Running: 2. real tree (Slurm 27088, 1 B200), 1 h 29 min in so far**
+- Root: 2,000 people, 74,156 posts, 62,170 training comments.
+- Split of node 0 (2,000 people): sizes 1149/851 after 3 rounds; ACCEPT, own vs other child +0.054 [+0.044, +0.065]
+  (verdict +0.052 nats/comment, reasons +0.002 nats/token).
+- Split of node 1 (1,149 people): 919/230; ACCEPT, +0.050 [+0.038, +0.064].
+- Now splitting node 3 (919 people).
+- Estimate: 2 splits in about 1.5 h, and up to 7 splits for 8 leaves (fewer if some are rejected or too small). That is
+  roughly 2-4 h more.
+
+**Problem, fixed**
+- The first random-groups jury (27091) ran out of GPU memory: 176 GB in use.
+- `jury` scores all 15 tree nodes at once, so `--score_bs 16` means 240 sequences of up to about 2,000 post characters per
+  batch. The real tree's jury would hit the same limit.
+- Resubmitted both juries with `--score_bs 4`, which gives the same scores up to bf16 batch-padding noise, plus
+  `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`:
+  - `jury_random`: 27385, waiting for a GPU;
+  - `jury`, with `--activation_proxy`: 27384, after the tree;
+  - `compare`: 27386, after both juries.
+- Suggestion: a lower `--score_bs` default for `jury`, or score the nodes in chunks.
