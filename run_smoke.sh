@@ -35,7 +35,7 @@ $PY "$T" fake --out aita_fake
 $PY "$T" tree --tiny --corpus aita_fake --out aita_tree.pt --n_people 48 --min_people 10 --max_leaves 4 --steps_root 6 \
               --steps_child 4 --steps_refine 2 --rounds 2 --bs 4 --log 2 --min_gain -1 --proj 16 --max_post_chars 200 --max_r 16
 $PY "$T" jury --tiny --corpus aita_fake --tree aita_tree.pt --out aita_jury.json --n_posts 40 --min_verdicts 5 --n_heldout 10 \
-              --max_post_chars 200 --max_r 16 --min_regulars 1
+              --max_post_chars 200 --max_r 16 --min_regulars 1 --activation_proxy
 $PY "$T" tree --tiny --corpus aita_fake --out aita_tree_rand.pt --n_people 48 --min_people 10 --max_leaves 3 --steps_root 4 \
               --steps_child 3 --steps_refine 2 --rounds 2 --bs 4 --log 99 --proj 16 --max_post_chars 200 --max_r 16 --random_groups
 $PY "$T" jury --tiny --corpus aita_fake --tree aita_tree_rand.pt --out aita_jury_rand.json --n_posts 40 --min_verdicts 5 --n_heldout 10 \

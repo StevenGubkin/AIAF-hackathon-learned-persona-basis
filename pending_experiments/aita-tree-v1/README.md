@@ -22,7 +22,7 @@ python aita_tree.py tree --corpus <private>/aita --out <private>/pilot/tree.pt -
 python aita_tree.py tree --corpus <private>/aita --out <private>/v1/tree.pt 2>&1 | tee tree.log
 
 # 3. the jury test (2,000 held-out posts, 1,000 held-out people)
-python aita_tree.py jury --corpus <private>/aita --tree <private>/v1/tree.pt --out jury.json 2>&1 | tee jury.log
+python aita_tree.py jury --corpus <private>/aita --tree <private>/v1/tree.pt --out jury.json --activation_proxy 2>&1 | tee jury.log
 
 # 4. CONTROL: the same tree with people split at random (same training), and its jury test
 python aita_tree.py tree --corpus <private>/aita --out <private>/v1_random/tree.pt --random_groups 2>&1 | tee tree_random.log

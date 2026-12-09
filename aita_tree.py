@@ -295,6 +295,26 @@ def label_dist(model, softs, cod, post_ids, dev, bos, bs):
     return torch.cat(out)
 
 
+def activation_proxy(model, softs, cod, post_ids, dev, bos, bs):
+    """Per post: spread of the voices' final hidden states at the end of the prompt (where the verdict is about to be written).
+    Returns (n,) mean pairwise cosine distance of the raw states and (n,) mean pairwise JSD of the full next-token distributions
+    (the states read through the shared output layer). With soft-prompt leaves all weights are shared, so the states are in one
+    coordinate system."""
+    W = model.get_output_embeddings(); cos, js = [], []
+    for chunk in batches(post_ids, max(1, bs // softs.shape[0])):
+        batch = make_batch([(cod.prompt(p), cod.label_ids[0]) for p in chunk], dev)
+        with torch.no_grad():
+            h = hidden_for(model, softs, batch, bos)[:, :, 0, :].float()           # (B,N,d) state predicting the first answer token
+            hn = torch.nn.functional.normalize(h, dim=-1); N = h.shape[1]
+            c = 1 - hn @ hn.transpose(1, 2); off = ~torch.eye(N, dtype=torch.bool, device=h.device)
+            cos.append((c[:, off].mean(-1) if N > 1 else c[:, 0, 0]).cpu())
+            lp = torch.log_softmax(W(h.to(W.weight.dtype)).float(), -1); pr = lp.exp()
+            m = (pr[:, :, None] + pr[:, None]) / 2; lm = torch.log(m + 1e-12)
+            j = 0.5 * ((pr[:, :, None] * (lp[:, :, None] - lm)).sum(-1) + (pr[:, None] * (lp[:, None] - lm)).sum(-1))
+            js.append((j[:, off].mean(-1) if N > 1 else j[:, 0, 0]).cpu())
+    return torch.cat(cos).numpy(), torch.cat(js).numpy()
+
+
 def jsd(p, q):
     m = 0.5 * (p + q)
     kl = lambda a, b: (a * (np.log(a + 1e-12) - np.log(b + 1e-12))).sum(-1)
@@ -467,6 +487,18 @@ def cmd_jury(args):
             t["shape"].append(shape_report(k, mixes[k][keep], within[k][keep], r, root_H, contested, args.seed, X[keep][:, :, YTA_I].std(1)))
         res["targets"][tname] = t
 
+    if args.activation_proxy:   # MOONSHOT.md: can the spread of the leaves' final activations stand in for their answers' spread?
+        cosd, jsn = activation_proxy(model, torch.stack([n["z"] for n in leaves]).to(dev) * d, cod, ids, dev, bos, args.score_bs)
+        mi = entropy(mixes["jury (equal weights)"]) - entropy(Q).mean(1)   # the leaves' actual verdict disagreement (equal weights)
+        H_real = entropy(targets["all_commenters"][0]); n = len(ids)
+        res["activation_proxy"] = {
+            f"{name}_vs_{tgt}": boot_stat(lambda i, x=x, y=y: spearman(x[i], y[i]), n, seed=args.seed)
+            for name, x in (("raw_cosine_spread", cosd), ("next_token_JSD_spread", jsn))
+            for tgt, y in (("leaves_verdict_MI", mi), ("real_entropy", H_real))}
+        print("\n  activation proxy (Spearman over posts):", flush=True)
+        for k, v in res["activation_proxy"].items():
+            print(f"    {k:45s} {v[0]:+.3f} [{v[1]:+.3f}, {v[2]:+.3f}]", flush=True)
+
     # ---- voices: error correlation, N_eff, inherited harshness
     real = targets["all_commenters"][0]
     def spread(X):
@@ -564,6 +596,8 @@ def main():
     p.add_argument("--min_verdicts", type=int, default=20); p.add_argument("--n_heldout", type=int, default=1000)
     p.add_argument("--max_eval", type=int, default=8)
     p.add_argument("--min_regulars", type=int, default=10, help="min regulars' verdicts on a post for the regulars-only target")
+    p.add_argument("--activation_proxy", action="store_true",
+                   help="also test whether the spread of the leaves' final activations predicts their verdict disagreement (MOONSHOT.md)")
     p = sub.add_parser("compare", help="real tree minus random-groups tree (paired)")
     p.add_argument("--real", required=True); p.add_argument("--random", required=True); p.add_argument("--out", required=True)
     p.add_argument("--seed", type=int, default=0)

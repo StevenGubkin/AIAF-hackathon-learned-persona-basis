@@ -140,9 +140,27 @@ that is a summary of them, with the distribution behind it always available.
 - **Judgment, not competence.** Leaves model how people write; their "distribution" on code or on long agentic tasks is noise.
   Which questions go to the chorus is itself a decision, and it is logged.
 - **Cost.** Training costs about as much as a dense model (each token takes one root-to-leaf path, like MoE with routing by author;
-  branching the last 20% of layers into 64 leaves is ~14x the parameters). Hearing the whole chorus costs ~14x per token, so it is
-  consulted at decision points or sampled. A cheap head that *predicts* the chorus's distribution is a single face again: use it
-  only if it is regularly checked against the real chorus.
+  branching the last 20% of layers into 64 leaves is ~14x the parameters). **Reading** a shared prompt through every leaf costs
+  ~1 + 0.2N passes (trunk once, then N branches). **Generating** a full answer from every leaf costs ~N full models: the
+  sampled continuations diverge, so the trunk must process each leaf's own text. (An earlier draft said ~14x for the whole
+  chorus; that holds only for the shared prompt.) So full generation from all leaves is the expensive case to avoid, by:
+  1. **Reading the distribution at a decision point (exact, not a proxy).** When the answer space is discrete (a verdict, option
+     A/B, approve/reject), each leaf's next-token probabilities after the prompt *are* its answer distribution: one prompt pass
+     per leaf, no sampling. The AITA jury test works this way, and many high-stakes questions can be put as "which option?".
+  2. **Spread of the leaves' final activations as a proxy (the owner's idea).** Catches: separately trained leaf layers need not
+     share a coordinate system, so compare after the shared output layer (next-token distributions, or a shared readout), not
+     raw states; and activations also differ in tone and phrasing, which would overstate disagreement.
+  3. **A probe reading all N leaves' final states** that predicts the shape of the answer distribution sampling would give,
+     calibrated on a sampled subset and re-checked. Unlike a single predictor head it reads every leaf's actual state, so it
+     cannot invent spread the leaves lack (it can miss spread; the re-checks catch that). Precedent: semantic entropy probes
+     predict, from hidden states, how much sampled answers would disagree in meaning (Kossen et al. 2024, from memory, unverified).
+  4. **Stance first, explanation by representatives.** Every leaf gives a one-token stance (option 1); group leaves by stance;
+     generate a full explanation from one representative per group. A handful of generations instead of N, and each camp's own
+     reasoning stays visible.
+  A cheap head that *predicts* the chorus's distribution without reading the leaves is a single face again: use it only if it is
+  regularly checked against the real chorus. **Testable now (rung 1):** the AITA jury test computes each leaf's exact verdict
+  distribution; saving each leaf's final hidden state per post would show how well activation spread (raw, and after the shared
+  output layer) predicts verdict disagreement.
 - **Behaviour on contested questions:** the spokesperson's default is to show the distribution, not argue for a position. It can
   still make the strongest case for a view when asked; the default only narrows the channel through which one system pushes
   everyone the same way.
