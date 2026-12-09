@@ -37,3 +37,4 @@ runs_local/
 runs/
 tree*.pt
 *.splits.json
+*.perpost.npz

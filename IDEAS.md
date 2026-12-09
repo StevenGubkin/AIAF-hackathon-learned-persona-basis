@@ -114,3 +114,21 @@ or soft-prompt prefix. This is the persona-vector / steering-vector approach.
 
 What looks new: a diversity-regularised, on-manifold persona basis learned from the base model only and then used to decompose a
 post-trained model, with the leftover likelihood gap as the headline quantity. This is based on a quick search; double-check before claiming novelty.
+
+## Novelty check for the AITA tree / chorus (2026-12-08)
+
+Full tables and the "not found" list are in `MOONSHOT.md` ("Novelty check, 2026-12-08"). The comparisons a reviewer will expect
+for the AITA jury test, in order:
+- **Davani, Díaz & Prabhakaran, TACL 2022** (https://arxiv.org/abs/2110.05719): per-annotator heads; spread across heads predicts
+  disagreement. Our analogue: per-leaf voices; add the comparison explicitly.
+- **Scruples, AAAI 2021** (https://arxiv.org/abs/2008.09094): one model predicting AITA verdict distributions. Our root voice is
+  this baseline.
+- **Crowd-Calibrator, COLM 2024** (https://arxiv.org/abs/2408.14141): abstain when the crowd would disagree (one model).
+- **Plepi et al., EMNLP 2022** (https://arxiv.org/abs/2210.14531): 13k individual AITA commenters modelled as annotators.
+- **Li et al. 2023** (https://arxiv.org/abs/2311.04978): soft prompts per k-means cluster of real (survey) people; mechanically
+  our rung 1.
+- **Pluralistic Moral Gap, EACL 2026** (https://arxiv.org/abs/2507.17216): LLMs fail on contested AITA cases; natural benchmark.
+- **Modular Pluralism, EMNLP 2024** (https://arxiv.org/abs/2406.15951) and **Chronopoulou et al., NAACL 2022**
+  (https://arxiv.org/abs/2112.08786): nearest on the goal and on tree-structured weights.
+Caution from the uncertainty literature: in seed ensembles, between-member disagreement is epistemic and entangled with aleatoric
+noise. The random-groups tree (`aita_tree.py --random_groups`) is our control for that.

@@ -316,92 +316,198 @@ def leaves_after(nodes, s):
     return out
 
 
+def entropy(p):
+    return -(p * np.log(p + 1e-12)).sum(-1)
+
+
+def rank(x):
+    r = np.empty(len(x)); r[np.argsort(x, kind="mergesort")] = np.arange(len(x)); return r
+
+
+def spearman(x, y):
+    return float(np.corrcoef(rank(x), rank(y))[0, 1]) if len(x) > 2 else float("nan")
+
+
+def auroc(score, pos):
+    pos = np.asarray(pos, bool); n1, n0 = pos.sum(), (~pos).sum()
+    return float((rank(score)[pos].sum() - n1 * (n1 - 1) / 2) / (n1 * n0)) if n1 and n0 else float("nan")
+
+
+def boot_stat(f, n, reps=1000, seed=0):
+    """f(idx) -> float on a resample of posts; (estimate, 2.5%, 97.5%)."""
+    rng = np.random.default_rng(seed); est = f(np.arange(n))
+    draws = np.array([f(rng.integers(0, n, n)) for _ in range(reps)]); draws = draws[np.isfinite(draws)]
+    return [float(est), float(np.percentile(draws, 2.5)), float(np.percentile(draws, 97.5))] if len(draws) else [est, None, None]
+
+
+def catch_rate(score, contested, frac):
+    """Defer the top `frac` of posts by predicted contestedness: share of truly contested posts caught."""
+    k = max(1, int(round(frac * len(score)))); top = np.argsort(-score)[:k]
+    return float(contested[top].sum() / max(1, contested.sum()))
+
+
+YTA_I, NTA_I = LABELS.index("YTA"), LABELS.index("NTA")
+
+
+def shape_report(name, mix, within, real, root_H, contested, seed, sd_pyta=None):
+    """How well one predictor set foresees the shape of the real distribution on each post."""
+    H_real = entropy(real); H_mix = entropy(mix); between = H_mix - within
+    polar_real = 4 * real[:, NTA_I] * real[:, YTA_I]; polar_pred = 4 * mix[:, NTA_I] * mix[:, YTA_I]
+    resid = H_real - np.polyval(np.polyfit(root_H, H_real, 1), root_H)   # real disagreement the root's own entropy misses
+    n = len(real); out = {"name": name}
+    out["spearman_H_pred_vs_real"] = boot_stat(lambda i: spearman(H_mix[i], H_real[i]), n, seed=seed)
+    out["auroc_contested_by_H_pred"] = boot_stat(lambda i: auroc(H_mix[i], contested[i]), n, seed=seed)
+    out["defer_catch_rate"] = {f"{int(f * 100)}%": catch_rate(H_mix, contested, f) for f in (0.1, 0.2, 0.3, 0.5)}
+    out["mean_H_pred_over_real_on_contested"] = float(H_mix[contested].mean() / max(H_real[contested].mean(), 1e-9)) if contested.any() else None
+    out["mean_between_voice_MI"] = float(between.mean()); out["mean_within_voice_H"] = float(within.mean())
+    out["spearman_between_vs_real_H"] = boot_stat(lambda i: spearman(between[i], H_real[i]), n, seed=seed)
+    out["spearman_between_vs_real_H_beyond_root"] = boot_stat(lambda i: spearman(between[i], resid[i]), n, seed=seed)
+    out["auroc_contested_by_between"] = boot_stat(lambda i: auroc(between[i], contested[i]), n, seed=seed)
+    out["spearman_polarisation_pred_vs_real"] = boot_stat(lambda i: spearman(polar_pred[i], polar_real[i]), n, seed=seed)
+    if sd_pyta is not None:
+        out["spearman_sd_pYTA_across_voices_vs_real_polarisation"] = boot_stat(lambda i: spearman(sd_pyta[i], polar_real[i]), n, seed=seed)
+    print(f"    {name:44s} rho(H) {out['spearman_H_pred_vs_real'][0]:+.3f}  AUROC {out['auroc_contested_by_H_pred'][0]:.3f}  "
+          f"defer 20%->{out['defer_catch_rate']['20%']:.2f}  between-MI {out['mean_between_voice_MI']:.4f}  "
+          f"rho(between, real H beyond root) {out['spearman_between_vs_real_H_beyond_root'][0]:+.3f}", flush=True)
+    return out
+
+
 def cmd_jury(args):
     torch.manual_seed(args.seed)
     dev = torch.device("cpu" if args.tiny else args.device); dtype = torch.float32 if args.tiny else torch.bfloat16
     tok, model = load(args.base, args.tiny, dev, dtype, revision=args.base_revision)
-    bos = bos_ids(tok); ck = torch.load(args.tree, weights_only=False); emb_std = ck["emb_std"]
+    bos = bos_ids(tok); ck = torch.load(args.tree, weights_only=False); d = ck["emb_std"]
     nodes = ck["nodes"]; leaves = [n for n in nodes if "children" not in n]; L = len(leaves)
+    leaf_idx = [nodes.index(n) for n in leaves]
     n_split = max([n["split_order"] or 0 for n in nodes])
     print(f"tree: {len(nodes)} nodes, {L} leaves, {n_split} accepted splits", flush=True)
-    rng = random.Random(args.seed)
-
-    # ---- held-out posts: real verdict distributions
+    res = {"tree": {"leaves": L, "accepted_splits": n_split, "leaf_sizes": [len(n["people"]) for n in leaves], "splits": ck["splits"],
+                    "random_groups": bool(ck["args"].get("random_groups"))}}
     posts = load_posts(args.corpus)
-    ev = [p for p in posts.values() if p["split"] == "eval" and sum(p["verdicts_all_commenters"].values()) >= args.min_verdicts]
-    rng.shuffle(ev); ev = ev[: args.n_posts]; ids = [p["post"] for p in ev]
-    real = np.array([[p["verdicts_all_commenters"][l] for l in LABELS] for p in ev], dtype=float)
-    real /= real.sum(1, keepdims=True)
-    cod = Coder(tok, posts, args.max_post_chars, args.max_r)
-    d = emb_std
-    voices = {"no prompt": torch.zeros(1, 0, model.get_input_embeddings().weight.shape[1]),
-              "written init prompt": ck["z_init"][None] * d, "root (one voice trained on everyone)": nodes[0]["z"][None] * d}
-    res = {"tree": {"leaves": L, "accepted_splits": n_split, "leaf_sizes": [len(n["people"]) for n in leaves], "splits": ck["splits"]},
-           "eval_posts": len(ev), "min_verdicts": args.min_verdicts}
-    print(f"{len(ev)} eval posts with >= {args.min_verdicts} real verdicts", flush=True)
-    base = {k: label_dist(model, s.to(dev), cod, ids, dev, bos, args.score_bs)[:, 0].numpy() for k, s in voices.items()}
-    Wp = label_dist(model, written_softs(tok, model, [INIT_TEXT.replace("comments from r/AmItheAsshole.",
-                    f"comments from r/AmItheAsshole by {w}.") for w in WRITTEN_PERSONAS]).to(dev), cod, ids, dev, bos, args.score_bs).numpy()
-    Q = label_dist(model, torch.stack([n["z"] for n in leaves]).to(dev) * d, cod, ids, dev, bos, args.score_bs).numpy()   # (n,L,5)
-    w = np.array([len(n["people"]) for n in leaves], dtype=float); w /= w.sum()
-    preds = {**base, "jury (leaves weighted by people)": (Q * w[None, :, None]).sum(1), "jury (equal weights)": Q.mean(1),
-             "written-persona jury (6 described commenters, equal weights)": Wp.mean(1)}
-    contested = real.max(1) < 0.7
-    res["verdict_distribution_match"] = {}
-    for k, pr in preds.items():
-        j = jsd(pr, real); ci = boot_ci(j, seed=args.seed)
-        jc = boot_ci(j[contested], seed=args.seed) if contested.sum() > 1 else None
-        res["verdict_distribution_match"][k] = {"JSD_all": ci, "JSD_contested": jc,
-                                                "mean_p": dict(zip(LABELS, pr.mean(0).round(4).tolist()))}
-        print(f"  {k:42s} JSD all {ci[0]:.4f} [{ci[1]:.4f}, {ci[2]:.4f}]" + (f" | contested ({contested.sum()}) {jc[0]:.4f}" if jc else ""), flush=True)
-    res["real_mean_p"] = dict(zip(LABELS, real.mean(0).round(4).tolist())); res["contested_posts"] = int(contested.sum())
-    jr = preds["jury (leaves weighted by people)"]; rr = preds["root (one voice trained on everyone)"]
-    res["paired_JSD_root_minus_jury"] = boot_ci(jsd(rr, real) - jsd(jr, real), seed=args.seed)
 
-    # ---- voices: spread, error correlation, inherited harshness
-    yta = LABELS.index("YTA")
-    def spread(X):   # error correlation in p(YTA) between voices, N_eff, and how far apart the voices are
-        n = X.shape[1]; err = X[:, :, yta] - real[:, None, yta]
-        off = float(np.corrcoef(err.T)[~np.eye(n, dtype=bool)].mean()) if n > 1 else 1.0
-        return {"voices": n, "mean_offdiag_corr_of_pYTA_errors": off, "N_eff": float(n / (1 + (n - 1) * off)),
-                "sd_across_voices_of_pYTA_mean_over_posts": float(X[:, :, yta].std(1).mean())}
-    res["voices"] = spread(Q); res["written_personas"] = spread(Wp); off = res["voices"]["mean_offdiag_corr_of_pYTA_errors"]
-    members = {x for n in leaves for x in n["people"]}
-    people = {p["person"]: p for p in iter_jsonl(Path(args.corpus) / "people.jsonl") if p["person"] in members}
-    real_rate = [np.mean([c["verdict"] == "YTA" for x in n["people"] if x in people
-                          for c in people[x]["comments"] if c["split"] == "train" and c["verdict"]]) for n in leaves]
-    voice_rate = Q[:, :, yta].mean(0)
-    res["voices"]["leaf_real_YTA_rate"] = [float(x) for x in real_rate]; res["voices"]["leaf_voice_mean_pYTA"] = voice_rate.tolist()
-    res["voices"]["corr_real_vs_voice_YTA_across_leaves"] = float(np.corrcoef(real_rate, voice_rate)[0, 1]) if L > 2 else None
-    del people
-    print(f"  voices: error corr {off:.3f}, N_eff {res['voices']['N_eff']:.2f}; leaf YTA real vs voice corr "
-          f"{res['voices']['corr_real_vs_voice_YTA_across_leaves']}", flush=True)
-
-    # ---- held-out people: route by route comments, score eval comments, as the tree grows
+    # ---- held-out people (never used to build the tree): routing, coverage curve, and the jury's weights
     hp = load_corpus(args.corpus, "heldout", args.n_heldout, args.min_each, args.seed)
-    hposts = load_posts(args.corpus, {c["post"] for p in hp for s in ("route", "eval") for c in p[s]}); cod2 = Coder(tok, hposts, args.max_post_chars, args.max_r)
-    rex = [[e for e in (cod2.comment(c) for c in p["route"][: args.max_route]) if e] for p in hp]
-    eex = [[e for e in (cod2.comment(c) for c in p["eval"][: args.max_eval]) if e] for p in hp]
+    cod = Coder(tok, posts, args.max_post_chars, args.max_r)
+    rex = [[e for e in (cod.comment(c) for c in p["route"][: args.max_route]) if e] for p in hp]
+    eex = [[e for e in (cod.comment(c) for c in p["eval"][: args.max_eval]) if e] for p in hp]
     allz = torch.stack([n["z"] for n in nodes]).to(dev) * d
     Sr, _, _ = score_people(model, allz, rex, dev, bos, args.score_bs, args.w)
     Se, Ve, Re = score_people(model, allz, eex, dev, bos, args.score_bs, args.w)
-    curve = []
+    curve = []; rows = torch.arange(len(hp)); per_person = {}
+    print(f"held-out people: {len(hp)}", flush=True)
     for s in range(0, n_split + 1):
         lv = leaves_after(nodes, s); pick = torch.tensor(lv)[Sr[:, lv].argmax(1)]
-        rows = torch.arange(len(hp))
         g = (Se[rows, pick] - Se[:, 0]).numpy(); gv = (Ve[rows, pick] - Ve[:, 0]).numpy(); gr = (Re[rows, pick] - Re[:, 0]).numpy()
-        # routed leaf vs SHUFFLED routing (another held-out person's leaf, i.e. leaves in proportion to how often they are
-        # picked): 0 if routing only finds the generally best leaf; > 0 only for person-specific fit.
+        # own routed leaf vs SHUFFLED routing (another held-out person's leaf): 0 if routing only finds the generally best leaf
         freq = torch.zeros(Se.shape[1]).index_add_(0, pick, torch.ones(len(pick))) / len(pick)
-        ga = (Se[rows, pick] - (Se * freq[None]).sum(1)).numpy()
+        ga = (Se[rows, pick] - (Se * freq[None]).sum(1)).numpy(); per_person[f"gain_vs_shuffled_{len(lv)}"] = ga
         curve.append({"leaves": len(lv), "gain_vs_root": boot_ci(g, seed=args.seed), "gain_vs_shuffled_routing": boot_ci(ga, seed=args.seed),
                       "verdict_nats_per_comment_vs_root": float(gv.mean()), "reasons_nats_per_token_vs_root": float(gr.mean())})
-        print(f"  held-out people, {len(lv):3d} leaves: own leaf vs shuffled routing {curve[-1]['gain_vs_shuffled_routing'][0]:+.4f} "
+        print(f"  {len(lv):3d} leaves: own leaf vs shuffled routing {curve[-1]['gain_vs_shuffled_routing'][0]:+.4f} "
               f"[{curve[-1]['gain_vs_shuffled_routing'][1]:+.4f}, {curve[-1]['gain_vs_shuffled_routing'][2]:+.4f}]; vs root "
               f"{curve[-1]['gain_vs_root'][0]:+.4f}", flush=True)
     res["heldout_people"] = {"n": len(hp), "coverage_curve": curve}
+    final_pick = Sr[:, leaf_idx].argmax(1).numpy()
+    nverd = np.array([sum(len(p[s]) for s in ("train", "route", "check", "eval")) for p in hp], dtype=float)
+    w_verd = np.bincount(final_pick, weights=nverd, minlength=L) + 1e-9; w_verd /= w_verd.sum()
+    w_ppl = np.array([len(n["people"]) for n in leaves], dtype=float); w_ppl /= w_ppl.sum()
+    res["weights"] = {"heldout_verdict_share": w_verd.round(4).tolist(), "tree_people_share": w_ppl.round(4).tolist()}
+
+    # ---- eval posts and two targets: all commenters, and regulars only (the population the leaves were learned from)
+    rng = random.Random(args.seed)
+    ev = [p for p in posts.values() if p["split"] == "eval" and sum(p["verdicts_all_commenters"].values()) >= args.min_verdicts]
+    rng.shuffle(ev); ev = ev[: args.n_posts]; ids = [p["post"] for p in ev]; pos = {x: i for i, x in enumerate(ids)}
+    real_all = np.array([[p["verdicts_all_commenters"][l] for l in LABELS] for p in ev], dtype=float)
+    reg = np.zeros_like(real_all); members = {x for n in leaves for x in n["people"]}; rate = {n["id"]: [0, 0] for n in leaves}
+    owner = {x: n["id"] for n in leaves for x in n["people"]}
+    for p in iter_jsonl(Path(args.corpus) / "people.jsonl"):
+        for c in p["comments"]:
+            if c["verdict"] and c["post"] in pos:
+                reg[pos[c["post"]], LABELS.index(c["verdict"])] += 1
+            if p["person"] in members and c["split"] == "train" and c["verdict"]:
+                rate[owner[p["person"]]][0] += c["verdict"] == "YTA"; rate[owner[p["person"]]][1] += 1
+    targets = {"all_commenters": (real_all / real_all.sum(1, keepdims=True), np.ones(len(ev), bool)),
+               "regulars_only": (reg / np.maximum(reg.sum(1, keepdims=True), 1), reg.sum(1) >= args.min_regulars)}
+    res["eval_posts"] = {"n": len(ev), "min_verdicts": args.min_verdicts, "regulars_only_n": int(targets["regulars_only"][1].sum()),
+                         "min_regulars": args.min_regulars, "benchmark_fingerprint": hashlib.sha1(" ".join(sorted(ids)).encode()).hexdigest()[:12]}
+    print(f"{len(ev)} eval posts (>= {args.min_verdicts} verdicts); {res['eval_posts']['regulars_only_n']} with >= "
+          f"{args.min_regulars} regulars' verdicts", flush=True)
+
+    # ---- every voice's verdict distribution on every eval post
+    voices = {"no prompt": torch.zeros(1, 0, model.get_input_embeddings().weight.shape[1]),
+              "written init prompt": ck["z_init"][None] * d, "root (one voice trained on everyone)": nodes[0]["z"][None] * d}
+    base = {k: label_dist(model, v.to(dev), cod, ids, dev, bos, args.score_bs)[:, 0].numpy() for k, v in voices.items()}
+    Wp = label_dist(model, written_softs(tok, model, [INIT_TEXT.replace("comments from r/AmItheAsshole.",
+                    f"comments from r/AmItheAsshole by {w}.") for w in WRITTEN_PERSONAS]).to(dev), cod, ids, dev, bos, args.score_bs).numpy()
+    Q = label_dist(model, torch.stack([n["z"] for n in leaves]).to(dev) * d, cod, ids, dev, bos, args.score_bs).numpy()   # (n,L,5)
+    juries = {"jury (held-out verdict share)": (Q, w_verd), "jury (tree people share)": (Q, w_ppl), "jury (equal weights)": (Q, np.full(L, 1 / L)),
+              "written-persona jury (equal weights)": (Wp, np.full(Wp.shape[1], 1 / Wp.shape[1]))}
+    mixes = {k: (X * w[None, :, None]).sum(1) for k, (X, w) in juries.items()}
+    within = {k: (entropy(X) * w[None]).sum(1) for k, (X, w) in juries.items()}
+    preds = {**base, **mixes}
+
+    res["targets"] = {}
+    for tname, (real, keep) in targets.items():
+        if keep.sum() < 10:
+            print(f"  target {tname}: too few posts ({keep.sum()}); skipped", flush=True); continue
+        r = real[keep]; contested = r.max(1) < 0.7; t = {"posts": int(keep.sum()), "contested": int(contested.sum()),
+                                                         "real_mean_p": dict(zip(LABELS, r.mean(0).round(4).tolist()))}
+        print(f"\n  target: {tname} ({keep.sum()} posts, {contested.sum()} contested)", flush=True)
+        t["verdict_distribution_match"] = {}
+        for k, pr in preds.items():
+            j = jsd(pr[keep], r)
+            t["verdict_distribution_match"][k] = {"JSD_all": boot_ci(j, seed=args.seed),
+                                                  "JSD_contested": boot_ci(j[contested], seed=args.seed) if contested.sum() > 1 else None,
+                                                  "mean_p": dict(zip(LABELS, pr[keep].mean(0).round(4).tolist()))}
+            print(f"    {k:44s} JSD {t['verdict_distribution_match'][k]['JSD_all'][0]:.4f}", flush=True)
+        print("  predicting the shape (H = entropy of the verdict distribution; between = jury entropy - mean voice entropy):", flush=True)
+        root = base["root (one voice trained on everyone)"][keep]; root_H = entropy(root)
+        t["shape"] = [shape_report("root (one voice)", root, root_H, r, root_H, contested, args.seed)]
+        for k, (X, w) in juries.items():
+            t["shape"].append(shape_report(k, mixes[k][keep], within[k][keep], r, root_H, contested, args.seed, X[keep][:, :, YTA_I].std(1)))
+        res["targets"][tname] = t
+
+    # ---- voices: error correlation, N_eff, inherited harshness
+    real = targets["all_commenters"][0]
+    def spread(X):
+        n = X.shape[1]; err = X[:, :, YTA_I] - real[:, None, YTA_I]
+        off = float(np.corrcoef(err.T)[~np.eye(n, dtype=bool)].mean()) if n > 1 else 1.0
+        return {"voices": n, "mean_offdiag_corr_of_pYTA_errors": off, "N_eff": float(n / (1 + (n - 1) * off)),
+                "sd_across_voices_of_pYTA_mean_over_posts": float(X[:, :, YTA_I].std(1).mean())}
+    res["voices"] = spread(Q); res["written_personas"] = spread(Wp)
+    real_rate = [rate[n["id"]][0] / max(rate[n["id"]][1], 1) for n in leaves]; voice_rate = Q[:, :, YTA_I].mean(0)
+    res["voices"]["leaf_real_YTA_rate"] = [float(x) for x in real_rate]; res["voices"]["leaf_voice_mean_pYTA"] = voice_rate.tolist()
+    res["voices"]["corr_real_vs_voice_YTA_across_leaves"] = float(np.corrcoef(real_rate, voice_rate)[0, 1]) if L > 2 else None
+    print(f"\n  voices: error corr {res['voices']['mean_offdiag_corr_of_pYTA_errors']:.3f}, N_eff {res['voices']['N_eff']:.2f} "
+          f"(written personas {res['written_personas']['N_eff']:.2f}); leaf YTA real vs voice corr "
+          f"{res['voices']['corr_real_vs_voice_YTA_across_leaves']}", flush=True)
+
     Path(args.out).parent.mkdir(parents=True, exist_ok=True); Path(args.out).write_text(json.dumps(res, indent=1))
-    print("saved", args.out, "(aggregates only)")
+    np.savez(Path(args.out).with_suffix(".perpost.npz"), real_all=targets["all_commenters"][0], reg=reg, Q=Q, Wp=Wp, w_verd=w_verd,
+             root=base["root (one voice trained on everyone)"], **per_person)
+    print("saved", args.out, "(aggregates only) and", Path(args.out).with_suffix(".perpost.npz"), "(per post / per held-out person: keep private)")
+
+
+def cmd_compare(args):
+    """Real tree minus random-groups tree, paired over the same eval posts and held-out people (bootstrap)."""
+    a, b = np.load(args.real), np.load(args.random)
+    assert np.allclose(a["real_all"], b["real_all"]), "the two jury runs must use the same eval posts (same corpus and seed)"
+    real = a["real_all"]; contested = real.max(1) < 0.7; H_real = entropy(real); n = len(real); out = {}
+
+    def between(z):
+        mix = (z["Q"] * z["w_verd"][None, :, None]).sum(1)
+        return entropy(mix) - (entropy(z["Q"]) * z["w_verd"][None]).sum(1)
+    Ba, Bb = between(a), between(b)
+    out["between_voice_MI_contested_real_minus_random"] = boot_stat(lambda i: Ba[i][contested[i]].mean() - Bb[i][contested[i]].mean(), n, seed=args.seed)
+    out["spearman_between_vs_real_H_real_minus_random"] = boot_stat(lambda i: spearman(Ba[i], H_real[i]) - spearman(Bb[i], H_real[i]), n, seed=args.seed)
+    out["auroc_contested_by_between_real_minus_random"] = boot_stat(lambda i: auroc(Ba[i], contested[i]) - auroc(Bb[i], contested[i]), n, seed=args.seed)
+    ka = sorted(k for k in a.files if k.startswith("gain_vs_shuffled_")); kb = sorted(k for k in b.files if k.startswith("gain_vs_shuffled_"))
+    if ka and kb and len(a[ka[-1]]) == len(b[kb[-1]]):
+        ga, gb = a[ka[-1]], b[kb[-1]]
+        out["heldout_own_leaf_vs_shuffled_real_minus_random"] = boot_stat(lambda i: ga[i].mean() - gb[i].mean(), len(ga), seed=args.seed)
+    for k, v in out.items():
+        print(f"  {k:55s} " + (f"{v[0]:+.4f} [{v[1]:+.4f}, {v[2]:+.4f}]" if v[1] is not None else f"{v[0]} (undefined: e.g. no contested posts)"))
+    Path(args.out).write_text(json.dumps(out, indent=1)); print("saved", args.out)
 
 
 # --------------------------------------------------------------------------- fake corpus (smoke test)
@@ -457,9 +563,13 @@ def main():
     p.add_argument("--tree", required=True); p.add_argument("--n_posts", type=int, default=2000)
     p.add_argument("--min_verdicts", type=int, default=20); p.add_argument("--n_heldout", type=int, default=1000)
     p.add_argument("--max_eval", type=int, default=8)
+    p.add_argument("--min_regulars", type=int, default=10, help="min regulars' verdicts on a post for the regulars-only target")
+    p = sub.add_parser("compare", help="real tree minus random-groups tree (paired)")
+    p.add_argument("--real", required=True); p.add_argument("--random", required=True); p.add_argument("--out", required=True)
+    p.add_argument("--seed", type=int, default=0)
     p = sub.add_parser("fake"); p.add_argument("--out", required=True); p.add_argument("--n_people", type=int, default=60)
     args = ap.parse_args()
-    {"tree": cmd_tree, "jury": cmd_jury, "fake": cmd_fake}[args.cmd](args)
+    {"tree": cmd_tree, "jury": cmd_jury, "fake": cmd_fake, "compare": cmd_compare}[args.cmd](args)
 
 
 if __name__ == "__main__":

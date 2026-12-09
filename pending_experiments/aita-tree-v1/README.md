@@ -27,6 +27,9 @@ python aita_tree.py jury --corpus <private>/aita --tree <private>/v1/tree.pt --o
 # 4. CONTROL: the same tree with people split at random (same training), and its jury test
 python aita_tree.py tree --corpus <private>/aita --out <private>/v1_random/tree.pt --random_groups 2>&1 | tee tree_random.log
 python aita_tree.py jury --corpus <private>/aita --tree <private>/v1_random/tree.pt --out jury_random.json 2>&1 | tee jury_random.log
+
+# 5. real tree minus random tree, paired over the same posts and people (CPU, seconds)
+python aita_tree.py compare --real jury.perpost.npz --random jury_random.perpost.npz --out compare.json 2>&1 | tee compare.log
 ```
 
 Steps 2 and 4 are independent: with 2 GPUs, run them at the same time (`--device cuda:1` for one of them).
@@ -35,6 +38,11 @@ If step 2 looks like it will take more than ~8 hours from the pilot's speed, hal
 add `--ckpt` if memory is the problem. One GPU is enough; the script uses `--device cuda`.
 
 ## Why
+
+**Headline (owner's aim, 2026-12-08): can the jury predict the *shape* of the real verdict distribution per post (consensus vs
+contested), and does disagreement BETWEEN voices add to one voice's own uncertainty, beyond what a random-groups tree gives?**
+`jury.log` prints this under "predicting the shape"; `compare.log` gives real minus random.
+
 
 Do individual people's judgments form a tree of distinct, stable voices that a soft prompt can capture? The jury test asks:
 does a jury of leaf voices match the real spread of verdicts on held-out posts, do held-out people get predicted better by
@@ -50,8 +58,8 @@ for YTA-beyond-crowd, 0.85 for agreeing with the majority, 15,683 people).
 
 ## Outputs wanted back
 
-`pilot_tree.log`, `tree.log`, `jury.log`, `jury.json`, `<private>/v1/tree.splits.json`, and the same four for the
-random control (`tree_random.log`, `jury_random.log`, `jury_random.json`, `<private>/v1_random/tree.splits.json`). NOT tree.pt, NOT the corpus.
+`pilot_tree.log`, `tree.log`, `jury.log`, `jury.json`, `<private>/v1/tree.splits.json`, `compare.log`, `compare.json`, and the same four for the
+random control (`tree_random.log`, `jury_random.log`, `jury_random.json`, `<private>/v1_random/tree.splits.json`). NOT tree.pt, NOT `*.perpost.npz`, NOT the corpus.
 
 ## Order / priority
 
