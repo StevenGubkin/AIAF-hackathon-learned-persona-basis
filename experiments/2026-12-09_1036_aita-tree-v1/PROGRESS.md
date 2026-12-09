@@ -3,6 +3,28 @@
 This is a running log, newest entry first. When the run is done the request moves into this folder with a full
 README. Times are UTC-3.
 
+## 2026-12-09 15:05
+
+- **2. Real tree (27088): done in 2 h 34 min.**
+  - Node 4 (230 people) was rejected: +0.009 [-0.011, +0.032].
+  - Final tree: **4 leaves, of 919, 230, 523 and 328 people; 3 accepted splits.**
+- **4b. Random-groups jury (27385): done in 1 h 28 min.** Headline lines from `jury_random.log` (aggregates):
+  - The jury predicts the verdict distribution better than the written-persona jury: JSD 0.111 against 0.172.
+  - Predicting the shape (rho with real entropy H):
+    - root (one voice): +0.077, AUROC 0.547;
+    - jury, tree people share: +0.197, AUROC 0.601, between-MI 0.063;
+    - written-persona jury: +0.002, AUROC 0.514.
+  - rho(between, real H beyond root) is about 0 for every row (-0.007 to +0.009).
+  - Voices: error correlation 0.880, N_eff 1.12.
+- **3. Real jury (27384, `--activation_proxy`):** started 14:14, 47 min in, so far:
+  - routing coverage on 1,000 held-out people, own leaf vs shuffled routing:
+    - 2 leaves: +0.031 [+0.024, +0.040];
+    - 3 leaves: +0.058 [+0.049, +0.067];
+    - 4 leaves: +0.061 [+0.052, +0.071] (+0.102 vs root);
+  - 2,000 eval posts, 1,472 of them with >= 10 regulars' verdicts.
+  - The random jury took 88 min; this one also runs the activation proxy, so my estimate is about 1 h more.
+- **5. compare (27386):** after the real jury, a few seconds on CPU.
+
 ## 2026-12-09 14:05
 
 - **2. Real tree (27088): 2 h 29 min in.**
