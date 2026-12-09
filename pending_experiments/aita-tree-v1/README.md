@@ -52,9 +52,14 @@ for YTA-beyond-crowd, 0.85 for agreeing with the majority, 15,683 people).
 
 ## Needs
 
-- GPUs: 1 (B200); 2 lets the control run alongside
-- Time: unknown until the pilot; rough guess 3-6 h for step 2, under 1 h for step 3
-- Disk: ~25 GB raw data + ~2 GB corpus; tree.pt is small
+- GPUs: 1 (B200); 2 lets the control run alongside. Well inside the 4-GPU budget.
+- Time (with the 1.5x shared-cluster slack): pilot under 1 h; step 2 about 5-9 h; step 3 under 1.5 h; steps 4 + 5 the same
+  again. About 12-20 GPU-hours in all, so treat it as **two tiers**:
+  - **Tier 1 = steps 0-3** (real tree + jury). Usable on its own.
+  - **Tier 2 = steps 4-5** (random-groups control + compare). Approve separately. Running it alongside step 2 on a second
+    GPU saves wall-clock, so we'd like both tiers by Thursday night if possible.
+- Disk: about 30 GB at peak (~25 GB raw Kaggle download, ~2 GB corpus, small tree/jury outputs). Once the corpus is built,
+  the raw download can be deleted; after the run is summarized, the corpus, `tree*.pt` and `*.perpost.npz` can go too.
 
 ## Outputs wanted back
 

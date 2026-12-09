@@ -48,7 +48,7 @@ genuinely different voices and reports the **spread** of their judgments, escala
 | Condition pretraining on source | [MeCo](https://arxiv.org/abs/2501.01956) (URL prefix for 90% of pretraining: 33% less data, steerable); [follow-up](https://arxiv.org/pdf/2505.16570v2) (only URLs help). From memory: CTRL (2019) control codes; Korbak et al. 2023 conditional pretraining | Sources are sites, not authors; one shared network |
 | One module per user | [OPPU](https://arxiv.org/abs/2402.04401) (one LoRA per user; strong on LaMP); critiques: storage and overfitting per user ([PLUME](https://arxiv.org/pdf/2609.04715)); cluster-level adaptation ([CARD](https://arxiv.org/pdf/2601.06352)). From memory: Li et al. 2016 speaker embeddings | Personalisation for one user's benefit; no jury, no basis |
 | Model individual annotators, vote as a jury | [Jury Learning](https://arxiv.org/pdf/2202.02950) (Gordon et al. CHI 2022) | Small classifiers on toxicity; jurors are IDs, not a basis of people; not guarding a training loop |
-| Simulate specific people | [Generative agents of 1,052 people](https://arxiv.org/abs/2411.10109) (interviews; 85% of test-retest accuracy on the GSS) | Prompting a frontier model; no parameters per person |
+| Simulate specific people | [Generative agents of 1,052 people](https://arxiv.org/abs/2411.10109) (interviews; 85% of test-retest accuracy on the GSS in the 2024 version; the revision reports 0.83-0.92 normalised) | Prompting a frontier model; no parameters per person |
 | Match the spread of human opinion | [Distributional alignment benchmark](https://arxiv.org/abs/2411.05403) (Meister et al. NAACL 2025); [Pluralistic Moral Gap](https://arxiv.org/pdf/2507.17216) (AITA: models match humans only on consensus cases) | Persona prompts on one model; the spread is not built in |
 | Shared-trunk ensembles | Deep Sub-Ensembles, multi-head ensembles ([1910.08168](https://arxiv.org/pdf/1910.08168), [2107.04369](https://arxiv.org/abs/2107.04369)); a case study that shared-trunk members cannot express uncertainty the trunk lacks ([2611.02699](https://arxiv.org/pdf/2611.02699)) | Not language, not people; it is the warning for our design |
 
@@ -131,7 +131,8 @@ that is a summary of them, with the distribution behind it always available.
 
 - **Chorus:** trunk plus tree of leaves (above), leaves of at least thousands of people each (anonymity, and enough data that a
   leaf does not just collapse onto its parent).
-- **Spokesperson:** an instruct voice for conversation, trained to be helpful and harmless. On questions of *judgment* it
+- **Spokesperson** (superseded 2026-12-09 by "the assistant as one leaf", below; kept for the record): an instruct voice for
+  conversation, trained to be helpful and harmless. On questions of *judgment* it
   consults the chorus, and every answer carries: how contested the question is, which leaves it sided with, and how far its answer
   departs from the chorus's centre. Post-training that privileges one view stops being invisible inside the weights and becomes a
   logged departure.
@@ -179,7 +180,9 @@ freeze the *reference*, not the *capable model*:
   (~40-50%) and political attitudes (~1/3) in twin studies; more science literacy can *increase* cultural polarisation (Kahan et
   al. 2012, from memory). Risk against, specific to models: capability lives in shared weights and representations converge with
   scale ("Platonic representation hypothesis", Huh et al. 2024, from memory), so capability training could pull leaves together as
-  a side effect. Design B's check measures exactly that.
+  a side effect. Design B's check measures exactly that. Refined 2026-12-09: decoupled in that capability does not fix views,
+  coupled in that it shifts their distribution (few astrology mathematicians); so "the same distribution" applies to the mirror,
+  and the smarter chorus becomes a separate "uplifted chorus" (see "Where knowledge lives").
 - **No oracle for truth.** We do not ask the chorus to converge on "facts": deciding which views are facts is the power no single
   voice should hold. The chorus should contain a Lang leaf. On HIV the distribution is tight and the Lang leaf is a small
   outlier, so the spokesperson may act; the shape, not an oracle, tells you when to trust the chorus.
@@ -227,6 +230,77 @@ while single questions collapse, and the deferral rule works per question; (b) p
 retellers, which produced the schisms, while an AI is one high-fidelity transmitter to billions; (c) groups may keep distinct
 verdicts while converging on reasons, so track reasons too. The versioned mirror measures all three.
 
+## Where knowledge lives, and the assistant as a leaf (2026-12-09 discussion)
+
+**The problem (the owner's).** With gradients only along the author's path, a MathOverflow post teaches mathematics only to its
+author's leaf; a politically dissimilar mathematician's leaf never learns that lemma. Knowledge would scatter across leaves by
+accident of authorship. (Rung 1 is immune: all knowledge sits in the frozen shared model, leaves are soft prompts.)
+
+**Every post carries two signals:** *what is true or skilful* (every leaf should learn it) and *who says it, and how* (stance,
+values, taste: only the author's leaf). Candidate architectures that route them differently:
+
+1. **Residual leaves (product of experts).** The root is trained on all text without author labels, learning p(x). A leaf learns
+   only the log-ratio f_leaf(x) ≈ log p(x | leaf) − log p(x | root), and predicts root logits + f_leaf. Text everyone would
+   predict has zero residual, so it cannot settle in a leaf; it goes to the root and every leaf inherits it at once. A Lang-like
+   leaf still teaches everyone its mathematics; only its slant stays its own. Risk: pushes by default toward thin tilts of one
+   mind (the "faking spread" worry), and toward equal capability everywhere (see the next point).
+2. **Shared skill experts, leaves as routers (preferred).** A mixture of experts whose experts are shared skills (math, law,
+   cooking), trained by every token that uses them; each leaf owns only its routing and mixing weights: which experts it calls
+   on, and how much it trusts them. Same libraries, different judgment about what to rely on. The inverse of Modular Pluralism
+   (there communities are the modules; here skills are modules and communities are routing policies).
+3. **Shrinkage toward the parent** (hierarchical-Bayes prior). Keep path-only gradients but pull each node toward its parent;
+   a parameter stays in a leaf only if the leaf's own data keeps pushing it there, so what helps everyone migrates up. Gentlest
+   change to the tree; depends on tuning the pull.
+4. **Consensus-gated sharing (risky).** Broadcast a token's gradient to all leaves when nearly all predict it the same way;
+   contested tokens update only the author's path. Danger: the majority overwrites a dissenting leaf (the Lang/Serre case) on
+   anything it labels consensus. If ever used, consensus must come from real people's data, never from the model's judgment,
+   or it becomes the collapse engine.
+
+**Capability and outlook are coupled in the population (the owner's correction).** There are few astrology-and-crystals
+mathematicians, plausibly for structural reasons and not only community norms. So capability does not *fix* views (Serre,
+Lang) but it does *shift* their distribution. A mirror with equal mathematical skill in every leaf would contain a population
+that does not exist. **The mirror must reproduce the joint distribution of capability and outlook.** Design 2 handles this
+naturally (the astrology leaf learns from its people to rarely route to the rigorous-math expert: the skill is available in the
+system, used to different degrees); design 1 needs checking, as it defaults the other way.
+
+**Two objects, kept separate:**
+- **The mirror:** humanity as it is, joint distribution intact. Used for deferral and the collapse monitor.
+- **The uplifted chorus:** each leaf given full access to the shared skills and asked what it concludes (Design B's "smarter
+  chorus", made an explicit, separate operation). The gap between them triages contested questions: disagreement that
+  **collapses under uplift** is probably about facts or reasoning; disagreement that **persists** is about values, which is
+  what a human deliberative body most needs to know. Caveats: uplift is one voice deciding what "smarter" means, so the
+  uplifted chorus is advisory, labelled, and never used to update the mirror. And selection vs causation (does mathematical
+  training change outlook, or do certain outlooks select out of mathematics?) cannot be read from correlational data, so uplift
+  results are speculative by construction; longitudinal data (the same people over time, from the periodic updates) helps.
+
+**The assistant as one leaf (replaces the spokesperson above).** The helpful assistant becomes one individual in the chorus,
+trained to be helpful: a visible perspective, not a hidden voice deciding what the chorus "means". This takes Oz Amram's
+persona-selection framing literally, and turns this repo's Phase 1 question into "which mixture of human leaves explains the
+assistant?" It gives a built-in bias audit (is the assistant in the bulk or an outlier, nearest to which human clusters?), its
+opinions are shown as a marked point beside the distribution, and it does the work on uncontested tasks (code, maths, facts).
+Three conditions:
+1. **Zero weight in the mirror.** It represents no humans. Humans whose views were shaped by AI count; the AI itself does not.
+   Shown beside the distribution, never inside it.
+2. **Its own branch; its training cannot touch the shared trunk.** Post-training is the strongest optimisation pressure in the
+   system, where self-improvement pressure concentrates; if its gradients reach the root, every human leaf drifts toward it
+   (the collapse channel). Freeze the root against its updates, or give it a branch that only reads the trunk. Check: human
+   leaves must not move at all when the assistant is trained; if they do, something leaked.
+3. **It does not report the distribution.** Shape statistics (entropy, between-voice disagreement, act-or-defer) come from fixed
+   code it cannot modify (ROADMAP: never modify gate/eval code from inside the loop). It may write prose around those numbers;
+   the numbers are computed separately and shown beside it.
+
+Open, the owner's call: should the assistant leaf hold opinions on contested questions, or be trained to stay quiet? Leaning:
+let it, labelled; trained-in neutrality tends to hide a view rather than remove it.
+
+**Tests (rung 2b onward; a cheap descriptive version now):**
+- **Fidelity, not parity:** a leaf's in-character capability should match its own people's demonstrated capability (rigorous
+  where its people are rigorous). Large unexplained gaps mean knowledge trapped in, or missing from, leaves.
+- **Distinctness:** leaves still predict their own people's held-out text better than other leaves and than random-groups
+  leaves (the existing split test). Fidelity plus distinctness together measure how far capability and perspective decouple.
+- **Leakage:** human leaves unchanged when the assistant leaf is trained.
+- **Now (rung 1, small):** MMLU math (`persona_basis.py behave --task mmlu`) on each AITA leaf, as a description of how much soft
+  prompts alone shift in-character capability.
+
 ## Objections we take seriously
 
 1. **The trunk is shared.** Whatever the trunk gets wrong, every head inherits; the shared-trunk ensemble literature says spread
@@ -271,3 +345,8 @@ owner's go. ROADMAP's containment rules apply throughout.
 - **Collapse baseline:** today's disagreement numbers on a frozen benchmark, kept as the reference for later drift.
 - **Competence:** each voice's agreement with its own cluster's real verdicts.
 - **Oversight value:** planted-flaw rejection and escalation precision (the existing `items` / `vote` pipeline).
+- **Where knowledge lives:** fidelity (in-character capability matches the leaf's own people), distinctness, and leakage (human
+  leaves unchanged when the assistant leaf trains); see "Where knowledge lives".
+- **Facts vs values:** share of contested questions whose disagreement collapses in the uplifted chorus vs persists.
+- **Noise ceiling** (computed 2026-12-09, `papers/notes/SYNTHESIS.md`): split-half ceiling ~0.93 on rho(predicted H, real H);
+  corpus-prior JSD 0.127 is the bar to beat.

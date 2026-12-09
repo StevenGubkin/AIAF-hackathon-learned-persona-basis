@@ -38,3 +38,6 @@ runs/
 tree*.pt
 *.splits.json
 *.perpost.npz
+
+# third-party papers: copyrighted, never commit the PDFs
+papers/*.pdf
