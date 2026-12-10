@@ -1,28 +1,27 @@
 # Presentation script (REAL DATA)
 
-About 651 words, roughly 4.7 minutes at 140 words per minute.
+About 641 words, roughly 4.6 minutes at 140 words per minute.
 Every number cites an experiments record or repo file. Narration below is also in the deck's speaker notes (press N).
-Slides 13-15 are backup for questions.
 
-**Slide 1: Does machine disagreement track human disagreement?** (~18 s)
+**Slide 1: Does machine disagreement track human disagreement?** (~15 s)
 
-> When should an AI act on its own judgment, and when should it hand the question to people? We think the answer is: when people would disagree. This talk is a big idea, and a very small first test of it.
+> When should an AI act on its own judgment, and when should it hand the question to people? One reasonable answer: when people would disagree. We ran a small test of whether a model can tell.
 
-**Slide 2: One model gives you a point estimate** (~22 s) (source: local corpus aggregates, eval posts with >= 20 verdicts (data/ stays private; only shares shown))
+**Slide 2: Why: AI that trains AI** (~31 s)
+
+> Why does this matter? AI systems increasingly help train their successors: they generate the data, judge the outputs, write the feedback. Each of those is a judgment humans used to make, now taken at machine speed. Humans can't review every step, so the system has to know which judgments people would disagree on, and hand those back. And if its picture of human opinion narrows toward one view, that's a warning sign.
+
+**Slide 3: One model gives you a point estimate** (~22 s) (source: local corpus aggregates, eval posts with >= 20 verdicts (data/ stays private; only shares shown))
 
 > Ask a model a moral question and you get one answer: a point estimate. Ask a hundred people and you get a distribution. Sometimes it's tight, and the machine may act. Sometimes it's split down the middle, and the question should go to humans. We want models that know which is which.
 
-**Slide 3: Prompted diversity is fake diversity** (~27 s) (source: experiments/2026-12-08_1025_fixed-basis-fit-and-vote; Nine Judges, Two Effective Votes; Kim et al. ICML 2025)
+**Slide 4: Prompted diversity is fake diversity** (~24 s) (source: experiments/2026-12-08_1025_fixed-basis-fit-and-vote; Nine Judges, Two Effective Votes; Kim et al. ICML 2025)
 
-> The obvious fix is to prompt one model with many personas. It doesn't work. In our earlier run, sixteen persona prompts made almost perfectly correlated mistakes: about one point one independent voters out of sixteen. Published work finds nine frontier judges give about two effective votes. Our bet is that diversity has to be built into the weights, learned from real people.
+> The obvious fix is to prompt one model with many personas. It doesn't work. In our earlier run, sixteen persona prompts made almost perfectly correlated mistakes: about one point one independent voters out of sixteen. Published work finds nine frontier judges give about two effective votes. So we tried learning voices from real people's judgments instead.
 
-**Slide 4: The Saturn V: a model factored into people** (~29 s)
+**Slide 5: What we built** (~29 s) (source: kill criterion: MOONSHOT.md ladder rung 1, commit be6a86d (2026-12-08 23:20 -03), before the run)
 
-> So here is the Saturn V. A model whose architecture is factored into people: a shared trunk for language and knowledge, and a tree of branches and leaves, each trained on a real cluster of human authors. Ask the jury, read off the spread. Tight spread: act. Wide spread: defer. And if the spread collapses toward one voice over time, that's an alarm bell for any self-improving system.
-
-**Slide 5: What we actually built: the bottle rocket** (~30 s) (source: kill criterion: MOONSHOT.md ladder rung 1, commit be6a86d (2026-12-08 23:20 -03), before the run)
-
-> What we actually built is a bottle rocket. A frozen 7-billion-parameter model; each voice is just a learned soft prompt. Two thousand Reddit regulars. One kind of judgment. The tree splits people and keeps a split only if each half predicts its own people's held-out comments better. And the control is the same pipeline with people split at random. We wrote down the kill criterion the night before the run.
+> So instead of writing personas, we learned voices from real people. A frozen 7-billion-parameter model; each voice is a learned soft prompt. Two thousand Reddit regulars. The tree splits people and keeps a split only if each half predicts its own people's held-out comments better. The control is the same pipeline with people split at random. We wrote down the kill criterion the night before the run.
 
 **Slide 6: The test** (~18 s)
 
@@ -44,16 +43,10 @@ Slides 13-15 are backup for questions.
 
 > What did the voices learn? Mostly one dial: how harsh you are. Clear-cut posts get the same verdict from everyone; borderline posts split harsh judges from lenient ones. That's a real fact about human disagreement, and random groups can't find it. But it's one dial, not a space of perspectives. The voices still make the same mistakes, and training noise is about as big as the signal.
 
-**Slide 11: From bottle rocket to Saturn V** (~19 s) (source: MOONSHOT.md, The ladder)
+**Slide 11: What would make it bigger** (~24 s) (source: writeups/aita-tree-v1.md, Next)
 
-> So, from bottle rocket to Saturn V. Every rung has a kill criterion. This one passed, barely. The obvious next step is voices that own real weights, because a soft prompt can only re-weight what the frozen model already does, which fits the one-dial finding.
+> What would make it bigger? Voices with their own weights, because a soft prompt can only re-weight what the frozen model already does, which fits the one-dial finding. All nineteen thousand training people instead of two thousand. Several seeds per voice, since training noise is as big as the signal. And baselines we didn't get to. The moon shot: instead of a shoggoth wearing a smiley-face mask, a model that is an explicit mirror of humanity, with voices you can inspect and a spread that matches the real spread of human views.
 
-**Slide 12: It flew. A little.** (~18 s)
+**Slide 12: Summary** (~14 s)
 
-> So: it flew, a little. Voices learned from real people disagree where people disagree, and random voices don't. It's small. Whether building the diversity into the weights makes it big enough to decide when to defer to humans is the next rung. Thanks.
-
-**Slide 13: Caveats** (backup)
-
-**Slide 14: Numbers** (backup)
-
-**Slide 15: Can you read disagreement off activations?** (backup)
+> To sum up: voices learned from real people disagree where people disagree, and random voices don't. The signal is real and small, far from good enough to decide when to defer. Thanks.

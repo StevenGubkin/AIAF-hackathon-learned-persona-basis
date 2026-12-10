@@ -54,17 +54,6 @@
   .vals span { flex:1; text-align:center; font-size:20px; color:var(--text); font-variant-numeric:tabular-nums; }
   .verdict { margin-top:18px; font-size:28px; font-weight:700; }
 
-  /* rockets */
-  .px svg { image-rendering:pixelated; display:block; }
-  .rockets { display:flex; gap:120px; align-items:flex-end; justify-content:center; margin-top:10px; }
-  .rk { text-align:center; }
-  .rk .cap { font-size:30px; font-weight:700; margin-top:16px; }
-  .rk .cap small { display:block; font-weight:400; font-size:24px; color:var(--text2); margin-top:6px; }
-  .slide.go .launch { animation: launch 2.2s cubic-bezier(.5,0,.8,.4) both .6s; }
-  @keyframes launch { 0% { transform:translateY(0); } 15% { transform:translateY(4px); } 100% { transform:translateY(-34px); } }
-  .slide.go .fizzle { animation: fizzle 2.2s ease-out both .6s; }
-  @keyframes fizzle { 0% { transform:translateY(0) rotate(0); } 40% { transform:translateY(-60px) rotate(-6deg); } 100% { transform:translateY(-70px) rotate(-10deg); } }
-
   /* compare table */
   table.cmp { border-collapse:collapse; font-size:28px; width:100%; }
   table.cmp th { text-align:left; font-size:24px; color:var(--text2); padding:10px 18px; border-bottom:2px solid var(--text2); }
@@ -84,13 +73,22 @@
 
 <!-- 1 -->
 <section class="slide">
-  <div class="rockets" style="justify-content:flex-start;gap:40px;margin-top:40px">
-    <span class="px" data-art="saturn" data-scale="5"></span><span class="px" data-art="bottle" data-scale="5" style="align-self:flex-end"></span>
-  </div>
-  <h1 style="margin-top:36px">Does machine disagreement<br>track human disagreement?</h1>
-  <div class="sub">A bottle-rocket test of a Saturn V idea</div>
+  <h1 style="margin-top:200px">Does machine disagreement<br>track human disagreement?</h1>
+  <div class="sub">Voices learned from real r/AmItheAsshole commenters, tested against random ones</div>
   <div class="sub" style="margin-top:46px;font-size:26px">[Names] · [Event]</div>
-  <div class="notes">When should an AI act on its own judgment, and when should it hand the question to people? We think the answer is: when people would disagree. This talk is a big idea, and a very small first test of it.</div>
+  <div class="notes">When should an AI act on its own judgment, and when should it hand the question to people? One reasonable answer: when people would disagree. We ran a small test of whether a model can tell.</div>
+</section>
+
+<!-- 1b -->
+<section class="slide">
+  <h2>Why: AI that trains AI</h2>
+  <ul class="big">
+    <li>AI systems increasingly help train their successors: they generate the data, judge the outputs, write the feedback</li>
+    <li>Each of those judgments is a step humans used to make, now taken at machine speed</li>
+    <li>Humans can't review every step. The system has to know <b>which judgments people would disagree on</b>, and hand those back</li>
+    <li>And if a system's picture of human opinion narrows toward one view, that is a warning sign</li>
+  </ul>
+  <div class="notes">Why does this matter? AI systems increasingly help train their successors: they generate the data, judge the outputs, write the feedback. Each of those is a judgment humans used to make, now taken at machine speed. Humans can't review every step, so the system has to know which judgments people would disagree on, and hand those back. And if its picture of human opinion narrows toward one view, that's a warning sign.</div>
 </section>
 
 <!-- 2 -->
@@ -133,57 +131,22 @@
     <div class="tile warn"><div class="n">≈ 2</div><div class="l">effective votes from nine frontier-model judges (published work)</div></div>
   </div>
   <div class="sub" style="margin-top:56px">Ask one network to play many people and it makes one network's mistakes.<br>
-    <b style="color:var(--text)">Bet: the diversity has to live in the weights, learned from real people.</b></div>
+    <b style="color:var(--text)">So we tried learning voices from real people's judgments instead.</b></div>
   <div class="src">Ours: experiments/2026-12-08_1025_fixed-basis-fit-and-vote. Published: "Nine Judges, Two Effective Votes" (2026); Kim et al., ICML 2025.</div>
-  <div class="notes">The obvious fix is to prompt one model with many personas. It doesn't work. In our earlier run, sixteen persona prompts made almost perfectly correlated mistakes: about one point one independent voters out of sixteen. Published work finds nine frontier judges give about two effective votes. Our bet is that diversity has to be built into the weights, learned from real people.</div>
-</section>
-
-<!-- 4 -->
-<section class="slide">
-  <h2>The Saturn V: a model factored into people</h2>
-  <div style="display:flex;gap:50px;align-items:center;flex:1">
-    <svg viewBox="0 0 620 560" style="width:620px;flex:0 0 620px" font-family="-apple-system, Helvetica Neue, Arial" font-size="22">
-      <g stroke="#666" stroke-width="2.5" fill="none">
-        <path d="M310 470 L150 350"/><path d="M310 470 L310 350"/><path d="M310 470 L470 350"/>
-        <path d="M150 300 L80 190"/><path d="M150 300 L150 190"/><path d="M150 300 L220 190"/>
-        <path d="M310 300 L270 190"/><path d="M310 300 L350 190"/>
-        <path d="M470 300 L400 190"/><path d="M470 300 L470 190"/><path d="M470 300 L540 190"/>
-      </g>
-      <rect x="150" y="470" width="320" height="70" rx="12" fill="#191919"/>
-      <text x="310" y="513" fill="#fff" text-anchor="middle" font-weight="700">shared trunk: language, world</text>
-      <g fill="#257de0"><rect x="95" y="300" width="110" height="50" rx="10"/><rect x="255" y="300" width="110" height="50" rx="10"/><rect x="415" y="300" width="110" height="50" rx="10"/></g>
-      <g fill="#fff" text-anchor="middle" font-size="20"><text x="150" y="332">branch</text><text x="310" y="332">branch</text><text x="470" y="332">branch</text></g>
-      <g fill="#f47230">
-        <circle cx="80" cy="170" r="20"/><circle cx="150" cy="170" r="20"/><circle cx="220" cy="170" r="20"/><circle cx="270" cy="170" r="20"/>
-        <circle cx="350" cy="170" r="20"/><circle cx="400" cy="170" r="20"/><circle cx="470" cy="170" r="20"/><circle cx="540" cy="170" r="20"/>
-      </g>
-      <text x="310" y="125" text-anchor="middle" fill="#666">leaves: clusters of real people</text>
-      <path d="M80 60 Q310 0 540 60" stroke="#191919" stroke-width="2.5" fill="none" stroke-dasharray="6 6"/>
-      <text x="310" y="85" text-anchor="middle" font-weight="700">the jury: spread of verdicts</text>
-    </svg>
-    <ul class="big" style="font-size:33px">
-      <li>Diversity <b>in the parameters</b>, from real human variation</li>
-      <li>Every voice auditable: who it learned from</li>
-      <li>Spread calibrated to human spread → <b>know when to defer</b></li>
-      <li>A versioned mirror of humanity: <b>collapse toward one voice is a tripwire</b> for self-improving systems</li>
-    </ul>
-  </div>
-  <div class="notes">So here is the Saturn V. A model whose architecture is factored into people: a shared trunk for language and knowledge, and a tree of branches and leaves, each trained on a real cluster of human authors. Ask the jury, read off the spread. Tight spread: act. Wide spread: defer. And if the spread collapses toward one voice over time, that's an alarm bell for any self-improving system.</div>
+  <div class="notes">The obvious fix is to prompt one model with many personas. It doesn't work. In our earlier run, sixteen persona prompts made almost perfectly correlated mistakes: about one point one independent voters out of sixteen. Published work finds nine frontier judges give about two effective votes. So we tried learning voices from real people's judgments instead.</div>
 </section>
 
 <!-- 5 -->
 <section class="slide">
-  <h2>What we actually built: the bottle rocket</h2>
-  <table class="cmp">
-    <tr><th></th><th>Saturn V</th><th>Bottle rocket (this hackathon)</th></tr>
-    <tr><td>Model</td><td>pretrained with people-factored layers</td><td class="us">frozen Olmo-3 7B; each voice is one learned soft prompt</td></tr>
-    <tr><td>People</td><td>everyone who writes</td><td class="us">2,000 regular r/AmItheAsshole commenters</td></tr>
-    <tr><td>Judgments</td><td>anything</td><td class="us">one question type: the verdict (NTA, YTA, ESH, NAH, INFO)</td></tr>
-    <tr><td>Voices</td><td>thousands, deep tree</td><td class="us">4, grown by splitting people; a split is kept only if it predicts held-out comments better</td></tr>
-    <tr><td>Control</td><td></td><td class="us">same pipeline, people split <b>at random</b> (4 voices)</td></tr>
-  </table>
-  <div class="sub" style="margin-top:34px;font-size:30px">Kill criterion, written the night before the run: real-minus-random effects clearly above 0.</div>
-  <div class="notes">What we actually built is a bottle rocket. A frozen 7-billion-parameter model; each voice is just a learned soft prompt. Two thousand Reddit regulars. One kind of judgment. The tree splits people and keeps a split only if each half predicts its own people's held-out comments better. And the control is the same pipeline with people split at random. We wrote down the kill criterion the night before the run.</div>
+  <h2>What we built</h2>
+  <ul class="big">
+    <li>Frozen Olmo-3 7B base model; each <b>voice</b> is one learned soft prompt</li>
+    <li>2,000 regular r/AmItheAsshole commenters (2023–24)</li>
+    <li>A tree grown by splitting people; a split is kept only if each half predicts <b>its own people's held-out comments</b> better</li>
+    <li><b>Control:</b> the same pipeline with people split at random (matched at 4 voices)</li>
+    <li>Kill criterion written down the night before the run: real-minus-random clearly above 0</li>
+  </ul>
+  <div class="notes">So instead of writing personas, we learned voices from real people. A frozen 7-billion-parameter model; each voice is a learned soft prompt. Two thousand Reddit regulars. The tree splits people and keeps a split only if each half predicts its own people's held-out comments better. The control is the same pipeline with people split at random. We wrote down the kill criterion the night before the run.</div>
 </section>
 
 <!-- 6 -->
@@ -259,92 +222,28 @@
 
 <!-- 11 -->
 <section class="slide">
-  <h2>From bottle rocket to Saturn V</h2>
-  <table class="cmp ladder" style="font-size:26px">
-    <tr><th>Rung</th><th>What</th><th>Continue if</th></tr>
-    <tr class="here"><td>1</td><td><b>This:</b> soft-prompt voices on a frozen 7B, one subreddit</td><td><b>passed</b>, barely: real &gt; random</td></tr>
-    <tr><td>2a</td><td>Voices that own real weights (LoRA, then the last 20–50% of layers)</td><td>some depth decorrelates judgment without losing competence</td></tr>
-    <tr><td>2b</td><td>Tree vs flat vs factorial, at equal parameters</td><td>error correlation falls with tree distance</td></tr>
-    <tr><td>3</td><td>~1B model pretrained from scratch with people-factored heads</td><td>heads stay diverse, capability holds</td></tr>
-    <tr><td>4</td><td>Frontier chorus, versioned over time, gating what a self-improving system trains on</td><td>collapse tripwire fires before other signals</td></tr>
-  </table>
-  <div class="sub" style="margin-top:28px;font-size:28px">A soft prompt can only re-weight what the frozen model already does. That fits "one dial".</div>
-  <div class="notes">So, from bottle rocket to Saturn V. Every rung has a kill criterion. This one passed, barely. The obvious next step is voices that own real weights, because a soft prompt can only re-weight what the frozen model already does, which fits the one-dial finding.</div>
+  <h2>What would make it bigger</h2>
+  <ul class="big">
+    <li><b>Voices with their own weights</b> (e.g. LoRA): a soft prompt can only re-weight what the frozen model already does, which fits "one dial"</li>
+    <li><b>All 19,510 training people</b>, not 2,000: do more splits pass with more data?</li>
+    <li><b>Several seeds per voice</b>: training noise is about as big as the signal</li>
+    <li><b>Baselines we skipped</b>: a trained probe for contestedness; an instruct model asked for a distribution</li>
+    <li><b>The moon shot:</b> instead of a shoggoth with a smiley-face mask, an explicit <b>mirror of humanity</b>: voices you can inspect, whose spread matches the real spread of human views</li>
+  </ul>
+  <div class="notes">What would make it bigger? Voices with their own weights, because a soft prompt can only re-weight what the frozen model already does, which fits the one-dial finding. All nineteen thousand training people instead of two thousand. Several seeds per voice, since training noise is as big as the signal. And baselines we didn't get to. The moon shot: instead of a shoggoth wearing a smiley-face mask, a model that is an explicit mirror of humanity, with voices you can inspect and a spread that matches the real spread of human views.</div>
 </section>
 
 <!-- 12 -->
 <section class="slide">
-  <div class="rockets" style="justify-content:flex-start;margin-top:20px"><span class="px fizzle" data-art="bottle" data-scale="6"></span></div>
-  <h2 style="margin-top:30px">It flew. A little.</h2>
-  <div class="closing">Disagreement between voices learned from real people carries a real, small signal about where people disagree, and random voices carry none.<br><br>
-    <span class="hl">Whether diversity built into the weights makes it big enough to defer on is the next rung.</span></div>
-  <div class="notes">So: it flew, a little. Voices learned from real people disagree where people disagree, and random voices don't. It's small. Whether building the diversity into the weights makes it big enough to decide when to defer to humans is the next rung. Thanks.</div>
-</section>
-
-<!-- Backup -->
-<section class="slide">
-  <div class="badge">BACKUP</div>
-  <h2>Caveats</h2>
-  <ul class="big" style="font-size:31px">
-    <li>One seed per tree, one model, one subreddit; 2,000 of 19,510 training people</li>
-    <li>Contestedness prediction as a whole (the jury's total entropy) is <b>no better</b> than a random jury's: 0.15 vs 0.17. The difference is in <i>where</i> the disagreement comes from.</li>
-    <li>One voice is no better than a constant guess: it says NTA on every post (always-NTA is right 69% of the time)</li>
-    <li>Olmo-3 may have seen these threads in pretraining (affects absolute numbers more than real-minus-random)</li>
-    <li>Prior art: per-annotator models predicting disagreement (Davani et al. 2022); soft prompts per cluster of people (Li et al. 2023). New here: the beyond-one-voice test against a random-groups control, the validated tree, the deferral framing.</li>
-  </ul>
-  <div class="notes">Backup slide for questions.</div>
-</section>
-
-<section class="slide">
-  <div class="badge">BACKUP · REAL DATA</div>
-  <h2>Numbers</h2>
-  <table class="cmp tight" style="font-size:22px">
-    <tr><th>Quantity (all commenters, 95% CI)</th><th>Real tree</th><th>Random, 4 voices</th></tr>
-    <tr><td>Held-out people: own voice vs another (nats/comment)</td><td class="us">+0.061 [+0.052, +0.071]</td><td>+0.018 [+0.009, +0.028]</td></tr>
-    <tr><td>Between-voice disagreement vs real entropy (Spearman)</td><td class="us">+0.116 [+0.073, +0.159]</td><td>−0.042 [−0.087, −0.002]</td></tr>
-    <tr><td>AUROC for contested posts, same score</td><td class="us">0.554</td><td>0.485</td></tr>
-    <tr><td>Jury distance to real verdicts (JSD; constant guess 0.127)</td><td class="us">0.116</td><td>0.114</td></tr>
-    <tr><td>Share of voice differences on one axis</td><td class="us">76%</td><td>50%</td></tr>
-    <tr><td>Paired real − random: Spearman / AUROC</td><td class="us" colspan="2">+0.158 [+0.093, +0.221] / +0.069 [+0.031, +0.111]</td></tr>
-    <tr><td>Regulars only, gate (root + disagreement) real − random</td><td class="us" colspan="2">Spearman +0.139 [+0.082, +0.199]; AUROC +0.075 [+0.027, +0.119]</td></tr>
-  </table>
-  <div class="src">experiments/2026-12-09_1036_aita-tree-v1 and 2026-12-09_1527_aita-tree-v1-followup; write-up: writeups/aita-tree-v1.md.</div>
-  <div class="notes">Backup slide for questions.</div>
-</section>
-
-<section class="slide">
-  <div class="badge">BACKUP · REAL DATA</div>
-  <h2>Can you read disagreement off activations?</h2>
-  <ul class="big" style="font-size:33px">
-    <li>Spread of the voices' raw final hidden states: <b>fails</b> (−0.15 with real disagreement), even though the voices share every weight</li>
-    <li>Same states read through the shared output layer: works as well as the voices' actual answers (+0.11)</li>
-    <li>Lesson: compare voices <i>after</i> the shared readout</li>
-  </ul>
-  <div class="notes">Backup slide for questions.</div>
+  <h2 style="margin-top:160px">Summary</h2>
+  <div class="closing">Disagreement between voices learned from real people carries a real, small signal about where people disagree, and voices learned from random groups carry none.<br><br>
+    <span class="hl">It is far from good enough to decide when to defer to humans.</span></div>
+  <div class="notes">To sum up: voices learned from real people disagree where people disagree, and random voices don't. The signal is real and small, far from good enough to decide when to defer. Thanks.</div>
 </section>
 
 <div class="counter" id="counter"></div>
 </div>
 <script>
-  // ---- pixel art ----
-  const ART = {
-    bottle: ["....KK....","...KccK...","...KccK...","...KGGK...","..KGGGGK..",".KGGGGGGK.",".KGHGGGGK.",".KGHGGGGK.",
-             ".KGHGGGGK.",".KGGGGGGK.",".KGGGGGGK.","KKGGGGGGKK","KFKGGGGKFK","KF.KKKK.FK","K........K","....OO....",
-             "...OYYO...","....OO...."],
-    saturn: [".....K.....",".....K.....","....KWK....","....KWK....","...KWWWK...","...KKKKK...","...KWWWK...",
-             "..KWWWWWK..","..KWWWWWK..","..KKKKKKK..","..KWWWWWK..","..KWWWWWK..","..KWWWWWK..","..KWWWWWK..",
-             ".KKKKKKKKK.",".KWWWWWWWK.",".KWWWWWWWK.",".KWWWWWWWK.",".KWWWWWWWK.",".KWWWWWWWK.",".KKKKKKKKK.",
-             ".KWKWKWKWK.",".KWWWWWWWK.",".KWWWWWWWK.",".KWWWWWWWK.",".KWWWWWWWK.",".KWWWWWWWK.",".KWKWKWKWK.",
-             "KKWWWWWWWKK","KFKKKKKKKFK","KF.KK.KK.FK","...OO.OO...","..OYYOYYO..","..OYYOYYO..","...O...O..."]
-  };
-  const PAL = {K:"#191919", W:"#ffffff", G:"#bfe6dc", H:"#ffffff", c:"#257de0", F:"#f47230", O:"#f47230", Y:"#f2c200"};
-  document.querySelectorAll(".px").forEach(el => {
-    const g = ART[el.dataset.art], s = +(el.dataset.scale || 5), w = Math.max(...g.map(r => r.length));
-    let r = "";
-    g.forEach((row, y) => [...row].forEach((ch, x) => { if (ch !== ".") r += `<rect x="${x}" y="${y}" width="1" height="1" fill="${PAL[ch]}"/>`; }));
-    el.innerHTML = `<svg viewBox="0 0 ${w} ${g.length}" width="${w * s}" height="${g.length * s}" shape-rendering="crispEdges">${r}</svg>`;
-  });
-
   // ---- navigation ----
   const slides = [...document.querySelectorAll('.slide')]; let i = 0;
   document.querySelectorAll(".bars div").forEach(b => b.style.height = Math.max(2, b.dataset.h * 2.4) + "px");
