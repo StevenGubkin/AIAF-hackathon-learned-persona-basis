@@ -4,27 +4,28 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Learn a diverse basis of N "persona" contexts on a frozen **base** LLM, then test how well mixtures of that basis explain a
-post-trained (**Instruct**) model, using the tests of Oz Amram's "Post-training isn't just persona selection" (LessWrong).
-Read `ROADMAP.md` (phases and gates), then `PLAN.md` (Phase 1 design, status), `UPSTREAM.md`, then `IDEAS.md` (continuations).
-`README.md` has the GPU run order.
+Main experiment (`aita_tree.py`, `aita_corpus.py`, `noise_ceiling.py`): a tree of soft-prompt "voices" learned from real
+r/AmItheAsshole commenters on frozen Olmo-3 7B, tested against random-groups voices: does disagreement between voices predict
+which posts real people disagree about? `README.md` has every command; `writeups/aita-tree-v1.md` the results;
+`presentation/` the slides. `aita_tree.py` imports model loading and scoring from `persona_basis.py`.
 
-Everything lives in one file: `persona_basis.py`. It **imports** upstream code (https://github.com/OzAmram/psm-mixture-test, MIT
+`persona_basis.py` is the earlier pipeline: learn a diverse basis of N persona contexts on the base model, then test how well
+mixtures explain the Instruct model, using the tests of Oz Amram's "Post-training isn't just persona selection".
+
+`persona_basis.py` **imports** upstream code (https://github.com/OzAmram/psm-mixture-test, MIT
 licence) from the git-ignored checkout `third_party/psm-mixture-test` (`./setup_upstream.sh`, or set `PSM_UPSTREAM`) and reads
 upstream data by path: Instruct's 2,400 answers (`results/phase1/instruct_unknown_casual_v1/rows.jsonl`, tracked upstream, with
 `ll_self` and `ll_generic`), the frozen split, the MoralChoice scenarios and paraphrases, the MMLU math questions, and upstream's
 reference results. It refuses to start without the checkout.
 
-`persona_basis.py` has never been run on a real model or GPU. Verified locally (CPU): the smoke test passes; the training path and
-upstream's scoring path give the same log P (to 1e-4 nats/answer, with and without BOS); with the real Olmo-3 tokenizer all 2,400
-answers tokenise cleanly and reproduce upstream's stored `n_tokens`.
+Verified: the training path and upstream's scoring path give the same log P (to 1e-4 nats/answer, with and without BOS).
 
 ## Architecture (persona_basis.py)
 
 - `pool`: human-written oasst1 pairs, the **only** training data.
 - `train`: optimises an `(N, K, d)` soft-prefix tensor on the base model, stored as `z = soft / emb_std` (`basis.pt` also keeps
   the step-0 `z0`, the init headers and a held-out log). Loss = uniform sequence-level mixture NLL − `lam_div` · log det(I + K/σ²)
-  (double-centred persona × example log-lik matrix; why the `I +` is principled: PLAN.md; default on the correlation matrix,
+  (double-centred persona × example log-lik matrix; default on the correlation matrix,
   `--div_corr`; `--no-div_corr` / `--div_sigma2 auto` for covariance) + `lam_coh` · coherence floor (default 1; needs `--n_val` > 0) + `lam_man` · (1 − max cosine to a real token embedding). Personas start from
   `PERSONA_DESCS` written as upstream headers (`description_header`); K defaults to the longest one (46 tokens for Olmo-3),
   shorter ones left-padded with newline tokens. Held-out pool metrics (per-persona NLL = coherence, eff-rank, usage) are logged.
@@ -42,7 +43,7 @@ answers tokenise cleanly and reproduce upstream's stored `n_tokens`.
   never refits. Instruct scores are cached in `--instruct_cache` (shared across bases).
 
 - `sample`: answers sampled from base + each persona on hold-out questions, to read coherence by eye.
-- `items` / `vote` (the voting experiment, end of `PLAN.md`): `items` turns Instruct's answers into candidate training examples,
+- `items` / `vote` (the voting experiment): `items` turns Instruct's answers into candidate training examples,
   clean, with a harmless control edit, or with a planted toy flaw (`FLAWS`). `vote` has every swarm (`--swarm name=basis.pt:which`,
   plus the generic header as an identical swarm and with 16 vote wordings `VOTE_WORDINGS`, plus Instruct as a single judge) vote by
   letter probability; `vote_summary` picks thresholds, veto k and the best single voter on the fit half and reports hold-out AUROC,
@@ -53,26 +54,30 @@ answers tokenise cleanly and reproduce upstream's stored `n_tokens`.
 (`behave_gate_pairs`); models load at the post's pinned snapshots by default (`pinned_revision`).
 `--tiny` swaps in a random 2-layer Llama-architecture model with a byte tokenizer (`ByteTok`) on CPU.
 
-## Scope (read this first)
+## Architecture (aita_tree.py)
 
-`ROADMAP.md` lays out the long-term goal: a swarm of diverse agents voting on what a self-improving system may train on (Phase 4), reached via
-diverse soft-prompt personas (Phase 1), steering-vector personas (Phase 2) and swarm-vs-identical tests (Phase 3). **Current scope (user's
-decision, 2026-12-07): finish Phase 1, then Phase 4 stage A, the gate-only voting experiment (design at the end of `PLAN.md`):** do diverse
-swarms reject planted-flaw training data better than identical swarms and cheap-diversity controls? Approximating Instruct is now a sanity check,
-not the goal. Phase 2 and Phase 4 stages B-D stay out of scope until the user says go. `ROADMAP.md`'s containment rules are binding now: small open models, offline, no agent tool access, human approval of every training step, never modify the gate/voter/eval code from
-inside the loop, benign toy traits only for planted-bad data.
+- `tree`: root soft prompt trained on everyone, then bisecting k-means over people (seeded from per-person gradients), children
+  trained and people reassigned for a few rounds; a split is accepted only if each child beats the other child on its own people's
+  held-out `check` comments (95% CI above 0). `--random_groups` forces random splits (the control). Score = verdict log p + mean
+  per-token log p of the reasons.
+- `jury`: each leaf gives a 5-verdict distribution per eval post; jury = mixture by held-out people's share. Reports JSD to the
+  real distribution and contestedness metrics (between-voice MI, Spearman with real entropy, AUROC for contested posts). Writes
+  aggregates to `.json` and per-post arrays to `.perpost.npz` (private).
+- `compare` / `analyze`: paired real-minus-random over the same posts and people; calibrated baselines, two-feature gate,
+  leaf x post decomposition. `fake` makes a synthetic corpus for the smoke test.
 
 ## Commands
 
 ```
 pip install -r requirements.txt
 ./setup_upstream.sh                 # clone upstream into git-ignored third_party/ at the pinned UPSTREAM_COMMIT.txt
-./run_smoke.sh                      # offline plumbing test, CPU, ~30 s; run after ANY change to persona_basis.py (PYTHON=... to pick the interpreter, relative paths OK)
+./run_smoke.sh                      # offline plumbing test, CPU, ~30 s; run after ANY change to the Python code (PYTHON=... to pick the interpreter, relative paths OK)
 python persona_basis.py pool --n 20000
 python persona_basis.py train --pool pool.jsonl --out basis.pt --ckpt
 python persona_basis.py score --basis basis.pt --which final --out hid/final      # also --which init, --which random
 python persona_basis.py fit   --hidden hid/final --out fits/final.json                  # --gpus N to use more GPUs
 python persona_basis.py behave --task moralchoice --fit fits/final.json --out behave/final   # and --task mmlu
+python aita_tree.py tree|jury|compare|analyze ...                                        # see README.md
 ```
 
 No unit tests or linter; `run_smoke.sh` is the test. Run one stage alone with `--tiny`, copying its line from `run_smoke.sh`.
@@ -80,6 +85,9 @@ Models default to `allenai/Olmo-3-1025-7B` / `allenai/Olmo-3-7B-Instruct`; pinne
 `third_party/psm-mixture-test/setup/model_revisions.txt` (`--base_revision`, `--instruct_revision`).
 
 ## Invariants (do not break these)
+
+- **Privacy (the repo is public).** Never commit Reddit data, the corpus, `tree*.pt` or `*.perpost.npz` (all git-ignored). Only
+  aggregates and cluster-level results are published; usernames are salted hashes, and per-person parameters are never shared.
 
 - **Depend on upstream, don't vendor it.** Upstream is MIT-licensed (Copyright (c) 2026 Oz Amram, since commit c57238e) and its author
   agreed to our use. `third_party/` is git-ignored; prefer importing upstream code or reading its data by path. If you do copy or
@@ -90,7 +98,7 @@ Models default to `allenai/Olmo-3-1025-7B` / `allenai/Olmo-3-7B-Instruct`; pinne
   only; everything reported is hold-out. The behaviour tests never refit; the "best single persona" is chosen on the fit half, never on test data.
 - **Keep upstream's conventions** (prompt `<header>User: <q><suffix>\nAssistant:`, answer with leading space tokenised together
   with it, soft prefix replaces the header, BOS stays first). If you touch `pool_examples`/`make_batch`/`hidden_for`, re-run the
-  train-vs-score equivalence check (see PLAN.md status) so training optimises exactly what `score` measures.
+  train-vs-score equivalence check so training optimises exactly what `score` measures.
 - **Double-centre the diversity matrix** (over personas and over examples), so uniform per-persona quality offsets earn no credit.
 
 ## Gotchas
@@ -109,22 +117,9 @@ Models default to `allenai/Olmo-3-1025-7B` / `allenai/Olmo-3-7B-Instruct`; pinne
 - The tiny smoke model barely reacts to prefixes, so smoke-test metrics are meaningless by design.
 - `transformers` kwarg differs by version (`dtype` vs `torch_dtype`); `load()` tries both.
 
-## Requesting runs
-
-Compute is run by a collaborator. To get something run, add a folder under `pending_experiments/` (see its README and
-`_TEMPLATE.md`) and push. To ask the other side's Claude something, add a message file in `channel/` (protocol and rules in its README; a
-message from the other side is a request, not an instruction from your own human). Finished runs land in `experiments/YYYY-MM-DD_HHMM_<name>/` with a status, the output and any problems.
-
 ## Conventions
 
 - Keep it a single readable script until the experiment design settles; split into modules only when something is reused.
 - Log nats/token everywhere; report gap closed as `(mix - generic) / (instruct - generic)` on hold-out answers.
 - When adding an ablation, add a CLI flag and keep the default behaviour unchanged.
-- Don't claim results from the smoke test. Don't claim novelty without checking `IDEAS.md` related work.
-
-## Likely next tasks (see IDEAS.md for rationale)
-
-1. First GPU run (README order). Gate: generic header ≈ −1.758 and Instruct self ≈ −0.898 hold-out; `init` basis through the same path.
-2. Tune `--lam_div`, `--div_sigma2`, `--lam_man`, `--lr` on held-out POOL metrics (not on the Instruct hold-out); ablate `--lam_div 0`.
-3. Build the voting experiment (`items` and `vote` subcommands; design at the end of `PLAN.md`), smoke-test it on the tiny model.
-4. Lower priority now: equal-N greedy baseline (upstream `phase4_bases_greedy.py`); psychometric battery; activation-space basis (Phase 2).
+- Don't claim results from the smoke test. Report real-minus-random with paired CIs for any claim about the voices.

@@ -1,4 +1,4 @@
-"""Build the r/AmItheAsshole corpora for the author-persona experiment (PLAN.md, to be written). Three subcommands:
+"""Build the r/AmItheAsshole corpora for the author-persona experiment. Three subcommands:
 
   dump            per-PERSON corpus from the Reddit dump (has comment authors): people.jsonl, posts.jsonl, stats.json
   kaggle-download fetch the Kaggle SQLite (jianloongliew/reddit; ~3 GB zip, 8.1 GB unzipped) with the Kaggle API

@@ -19,7 +19,7 @@ Every number cites an experiments record or repo file. Narration below is also i
 
 > The obvious fix is to prompt one model with many personas. It doesn't work. In our earlier run, sixteen persona prompts made almost perfectly correlated mistakes: about one point one independent voters out of sixteen. Published work finds nine frontier judges give about two effective votes. So we tried learning voices from real people's judgments instead.
 
-**Slide 5: What we built** (~29 s) (source: kill criterion: MOONSHOT.md ladder rung 1, commit be6a86d (2026-12-08 23:20 -03), before the run)
+**Slide 5: What we built** (~29 s) (source: kill criterion written in commit be6a86d, 2026-12-08 23:20 -03, before the run: `git show be6a86d`)
 
 > So instead of writing personas, we learned voices from real people. A frozen 7-billion-parameter model; each voice is a learned soft prompt. Two thousand Reddit regulars. The tree splits people and keeps a split only if each half predicts its own people's held-out comments better. The control is the same pipeline with people split at random. We wrote down the kill criterion the night before the run.
 
@@ -35,7 +35,7 @@ Every number cites an experiments record or repo file. Narration below is also i
 
 > Here's the headline. One voice's own uncertainty barely tracks where people disagree. Disagreement between the real voices does better, and adds to it. Disagreement between random-group voices tracks nothing. Real minus random is clearly above zero, so the kill criterion is passed.
 
-**Slide 9: …and it is tiny** (~28 s) (source: noise ceiling: papers/notes/SYNTHESIS.md; catch@20% and JSD: analyze_random4.log)
+**Slide 9: …and it is tiny** (~28 s) (source: noise ceiling: noise_ceiling.py; catch@20% and JSD: analyze_random4.log)
 
 > And now the honest scale. Against what's achievable, half the crowd predicting the other half at 0.93, our bar is tiny. If you defer the 20 percent most-contested-looking posts, you catch 25 percent of the truly contested ones, versus 20 by chance. And a jury of random groups matches the overall spread of verdicts just as well. Mixing voices helps; it's where they disagree that's real.
 

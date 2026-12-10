@@ -1,9 +1,0 @@
-== pb-stage0 job 23509 on b200-1 at 2026-12-07 19:55:03 UTC, repo e191383
-NVIDIA B200, 183359 MiB
-== venv at 2026-12-07 19:55:03
-torch 2.14.1+cu130 cuda 13.0 transformers 5.27.0
-NVIDIA B200 (10, 0)
-Unable to load any of {libcudnn_engines_runtime_compiled.so.9.24.0, libcudnn_engines_runtime_compiled.so.9.24, libcudnn_engines_runtime_compiled.so.9, libcudnn_engines_runtime_compiled.so}.
-Traceback (most recent call last):
-  File "<string>", line 1, in <module>
-RuntimeError: cuDNN Frontend error: CUDNN_BACKEND_TENSOR_DESCRIPTOR cudnnFinalize failedptrDesc->finalize() cudnn_status: CUDNN_STATUS_SUBLIBRARY_LOADING_FAILED

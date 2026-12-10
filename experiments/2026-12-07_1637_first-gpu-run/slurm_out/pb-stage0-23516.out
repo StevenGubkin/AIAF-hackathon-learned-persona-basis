@@ -1,29 +1,0 @@
-== pb-stage0 job 23516 on b200-2 at 2026-12-07 20:02:12 UTC, repo e191383
-NVIDIA B200, 183359 MiB
-== venv at 2026-12-07 20:02:12
-torch 2.14.1+cu130 cuda 13.0 transformers 5.27.0
-NVIDIA B200 (10, 0)
-sdpa ok True
-== setup_upstream at 2026-12-07 20:06:51
-Upstream at /data/rockysison/retreat-2026/persona-basis/repo/third_party/psm-mixture-test, commit c57238e5af9fdec019220d97f4e51bcc1767c7ae
-== smoke at 2026-12-07 20:06:57
-smoke test OK (workdir: /tmp/tmp.Ufxr1oEV35)
-== pool at 2026-12-07 20:13:20
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-wrote 13763 pairs to pool.jsonl
-== trial bs=16 at 2026-12-07 20:14:13
-loading allenai/Olmo-3-1025-7B @ a81bae42db3975be1671e27b9c9a56da1a9f980f
-Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:  23%|██▎       | 80/355 [00:00<00:00, 676.90it/s]Loading weights:  42%|████▏     | 148/355 [00:00<00:00, 271.25it/s]Loading weights:  53%|█████▎    | 187/355 [00:00<00:00, 230.73it/s]Loading weights:  61%|██████    | 216/355 [00:00<00:00, 217.72it/s]Loading weights:  73%|███████▎  | 258/355 [00:00<00:00, 258.90it/s]Loading weights:  81%|████████▏ | 289/355 [00:01<00:00, 263.18it/s]Loading weights:  90%|████████▉ | 319/355 [00:01<00:00, 235.71it/s]Loading weights: 100%|██████████| 355/355 [00:01<00:00, 263.30it/s]
-/data/rockysison/retreat-2026/persona-basis/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3207: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
-  warnings.warn(
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:  25%|██▌       | 2/8 [00:00<00:00,  9.54it/s]Fetching 8 files:  88%|████████▊ | 7/8 [00:00<00:00, 20.89it/s]Fetching 8 files: 100%|██████████| 8/8 [00:07<00:00,  1.03it/s]
-pool: 13648 train / 32 held-out pairs; N=16 K=46 BOS=[] emb_std=0.1258
-[held-out pool] no persona (bare transcript) NLL 1.7381
-[held-out pool @ 0] mixture NLL 1.7044 | persona NLL mean 1.7274 max 1.7507 | eff-rank 3.75/16 | mean|corr| 0.43 | usage-entropy 2.49/2.77 | manifold 0.0000
-[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
-step    1 loss 1.9975 nll 2.0203 div 0.4576 man 0.0000 usage-entropy 2.53/2.77
-[held-out pool @ 3] mixture NLL 1.6723 | persona NLL mean 1.7108 max 1.7837 | eff-rank 4.10/16 | mean|corr| 0.37 | usage-entropy 2.35/2.77 | manifold 0.0025
-saved trial.pt
-== trial OK with bs=16 at 2026-12-07 20:15:41

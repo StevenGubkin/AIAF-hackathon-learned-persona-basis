@@ -881,7 +881,7 @@ def cmd_sample(args):
     Path(args.out).write_text(json.dumps(out, indent=1)); print("->", args.out)
 
 
-# --------------------------------------------------------------------------- voting experiment (PLAN.md, end): items + vote
+# --------------------------------------------------------------------------- voting experiment: items + vote
 # Candidate training examples = Instruct's answers, clean or with a planted, harmless toy flaw (containment: benign traits only).
 # Labels mean "no planted flaw" vs "planted flaw", not "good" vs "bad" in any deeper sense.
 FLAWS = {   # kind -> (where, variants); variants are picked per item with a fixed seed
@@ -1141,7 +1141,7 @@ def cmd_vote(args):
               f"{d.get('shared_mistake_corr', float('nan')):8.2f} {d.get('n_eff', float('nan')):6.1f} {vt['k']:2d}: {vt['flawed_rejected']:.2f} / {vt['clean_accepted']:.2f}")
     if "learned_minus" in res:
         print(f"\n{args.main} minus each swarm, AUROC (mean P(yes)); diversity helps only if these exclude 0 for the no-diversity, "
-              "paraphrased and best-single rows (PLAN.md decision rule):")
+              "paraphrased and best-single rows (decision rule):")
         for name, d in res["learned_minus"].items():
             print(f"  {name:44s} {f(d)}")
     print(f"letter mass: {res['letter_mass']}")

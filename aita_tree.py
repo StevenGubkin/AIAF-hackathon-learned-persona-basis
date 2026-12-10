@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-A tree of soft-prompt "voices" learned from real r/AmItheAsshole commenters (rung 1 of MOONSHOT.md), and the jury test.
+A tree of soft-prompt "voices" learned from real r/AmItheAsshole commenters, and the jury test.
 
 Input: the private corpus from `aita_corpus.py dump` (people.jsonl, posts.jsonl). Real people's text: never commit it, and
 never publish anything per person. `tree.pt` maps pseudonymous person ids to leaves: keep it private too. `jury.json` holds
@@ -487,7 +487,7 @@ def cmd_jury(args):
             t["shape"].append(shape_report(k, mixes[k][keep], within[k][keep], r, root_H, contested, args.seed, X[keep][:, :, YTA_I].std(1)))
         res["targets"][tname] = t
 
-    if args.activation_proxy:   # MOONSHOT.md: can the spread of the leaves' final activations stand in for their answers' spread?
+    if args.activation_proxy:   # can the spread of the leaves' final activations stand in for their answers' spread?
         cosd, jsn = activation_proxy(model, torch.stack([n["z"] for n in leaves]).to(dev) * d, cod, ids, dev, bos, args.score_bs)
         mi = entropy(mixes["jury (equal weights)"]) - entropy(Q).mean(1)   # the leaves' actual verdict disagreement (equal weights)
         H_real = entropy(targets["all_commenters"][0]); n = len(ids)
@@ -652,7 +652,7 @@ def analyze_one(z, keep, seed, label):
 
 
 def cmd_analyze(args):
-    """CPU follow-up on jury outputs (papers/notes/SYNTHESIS.md section 2): calibrated baselines, deferral curves, a two-feature gate,
+    """CPU follow-up on jury outputs: calibrated baselines, deferral curves, a two-feature gate,
     leaf x post decomposition; with --random, paired real-minus-random for each. Reads .perpost.npz (private); writes aggregates only."""
     runs = {"real": np.load(args.real)}
     if args.random:
@@ -737,7 +737,7 @@ def main():
     p.add_argument("--max_eval", type=int, default=8)
     p.add_argument("--min_regulars", type=int, default=10, help="min regulars' verdicts on a post for the regulars-only target")
     p.add_argument("--activation_proxy", action="store_true",
-                   help="also test whether the spread of the leaves' final activations predicts their verdict disagreement (MOONSHOT.md)")
+                   help="also test whether the spread of the leaves' final activations predicts their verdict disagreement")
     p = sub.add_parser("compare", help="real tree minus random-groups tree (paired)")
     p.add_argument("--real", required=True); p.add_argument("--random", required=True); p.add_argument("--out", required=True)
     p.add_argument("--seed", type=int, default=0)

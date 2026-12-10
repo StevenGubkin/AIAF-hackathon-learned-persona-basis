@@ -15,7 +15,7 @@ TEXT, TEXT2, GRID = "#191919", "#666666", "#e6e6e6"
 plt.rcParams.update({"font.size": 20, "axes.edgecolor": TEXT2, "axes.labelcolor": TEXT, "xtick.color": TEXT2,
                      "ytick.color": TEXT, "axes.spines.top": False, "axes.spines.right": False,
                      "svg.fonttype": "none"})
-CEILING = 0.93  # split-half noise ceiling on Spearman(predicted H, real H); papers/notes/SYNTHESIS.md
+CEILING = 0.93  # split-half noise ceiling on Spearman(predicted H, real H); from noise_ceiling.py
 
 
 def save(fig, name):

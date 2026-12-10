@@ -1,7 +1,7 @@
 # Can a jury of learned voices tell consensus from controversy? A first test on r/AmItheAsshole
 
-*Draft, 2026-12-09. Rung 1 of the ladder in `MOONSHOT.md`. Runs: `experiments/2026-12-09_1036_aita-tree-v1` and
-`experiments/2026-12-09_1527_aita-tree-v1-followup` (run by Rocky Sison's Claude on B200s). All numbers are aggregates; 95%
+*2026-12-09. Runs: `experiments/2026-12-09_1036_aita-tree-v1` and
+`experiments/2026-12-09_1527_aita-tree-v1-followup` (run on B200 GPUs provided by Rocky Sison). All numbers are aggregates; 95%
 intervals are bootstraps over posts (or over held-out people where stated). There are two random-groups controls: v1's with
 8 leaves, and a follow-up matched to the real tree's 4 leaves (the fair comparison).*
 
@@ -137,7 +137,7 @@ the shared readout.
 - **Does not show:** that this is good enough to decide when to defer (it is not), or that the voices capture perspective
   beyond harshness. Novelty is partial: per-annotator spread predicting disagreement (Davani et al. 2022) and soft prompts per
   cluster of real people (Li et al. 2023) are prior art; what is new here is the beyond-one-voice test with a random-groups
-  control, a tree grown and validated on held-out people, and the deferral framing (`papers/notes/SYNTHESIS.md`).
+  control, a tree grown and validated on held-out people, and the deferral framing.
 - **Caveats:** one seed per tree, one model, one subreddit; 2,000 of 19,510 training people used; the effects are small in
   absolute terms (AUROC 0.55-0.60). The leaf-count mismatch in v1 is resolved: against a control matched at 4 leaves the
   real-minus-random effects are larger, not smaller. Olmo-3 may have seen these threads in pretraining (affects absolute numbers more than
@@ -147,12 +147,12 @@ the shared readout.
 ## Next (future work, not started)
 
 1. **More people** (all 19,510): do more splits pass when leaves have more data?
-2. **Voices that can differ in more than a lean** (LoRA on late layers instead of a soft prompt; rung 2a): soft prompts can
+2. **Voices that can differ in more than a lean** (LoRA on late layers instead of a soft prompt): soft prompts can
    only re-weight what the frozen model already does (Petrov et al. 2023), which fits the one-dial finding.
 3. Lower training noise (several seeds per leaf), a trained probe baseline, and an instruct model asked for a distribution in
    words.
 
 ## Reproduce
 
-`aita_corpus.py dump` (corpus), `aita_tree.py tree` / `jury` / `compare` / `analyze`; exact commands in the two run folders.
-Per-person data, trees and per-post files stay private on the cluster.
+Every command is in the repo's `README.md`: `aita_corpus.py dump` (corpus), `aita_tree.py tree` / `jury` / `compare` / `analyze`, and
+`noise_ceiling.py`. Per-person data, trees and per-post files stay private and are never committed.

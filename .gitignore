@@ -1,4 +1,4 @@
-# Upstream checkout: never commit (no LICENSE file upstream; see UPSTREAM.md)
+# Upstream checkout: never commit (cloned by setup_upstream.sh)
 third_party/
 
 # Python / env

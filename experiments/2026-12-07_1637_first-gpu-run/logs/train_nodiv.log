@@ -1,44 +1,0 @@
-loading allenai/Olmo-3-1025-7B @ a81bae42db3975be1671e27b9c9a56da1a9f980f
-Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:  20%|█▉        | 70/355 [00:00<00:00, 425.85it/s]Loading weights:  32%|███▏      | 113/355 [00:00<00:00, 342.17it/s]Loading weights:  41%|████▏     | 147/355 [00:00<00:01, 196.75it/s]Loading weights:  48%|████▊     | 171/355 [00:00<00:00, 184.36it/s]Loading weights:  56%|█████▋    | 200/355 [00:00<00:00, 200.47it/s]Loading weights:  66%|██████▋   | 236/355 [00:01<00:00, 199.73it/s]Loading weights:  73%|███████▎  | 258/355 [00:01<00:00, 192.01it/s]Loading weights:  78%|███████▊  | 278/355 [00:01<00:00, 172.50it/s]Loading weights: 100%|██████████| 355/355 [00:01<00:00, 258.04it/s]
-/data/rockysison/retreat-2026/persona-basis/repo/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3207: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
-  warnings.warn(
-Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 914.46it/s]
-pool: 13424 train / 256 held-out pairs; N=16 K=46 BOS=[] emb_std=0.1258
-[held-out pool] no persona (bare transcript) NLL 1.7632
-[held-out pool @ 0] mixture NLL 1.7209 | persona NLL mean 1.7445 max 1.7652 | eff-rank 7.22/16 | mean|corr| 0.29 | usage-entropy 2.56/2.77 | manifold 0.0000
-[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
-step    1 loss 2.2923 nll 2.2923 div 0.1112 man 0.0000 usage-entropy 2.28/2.77
-step   10 loss 2.2205 nll 2.2158 div 0.3324 man 0.0093 usage-entropy 2.53/2.77
-step   20 loss 1.8550 nll 1.8457 div 0.4046 man 0.0185 usage-entropy 2.55/2.77
-step   30 loss 1.6248 nll 1.6126 div 0.3999 man 0.0243 usage-entropy 2.35/2.77
-step   40 loss 1.7600 nll 1.7457 div 0.3644 man 0.0285 usage-entropy 2.53/2.77
-step   50 loss 1.9898 nll 1.9737 div 0.3476 man 0.0322 usage-entropy 2.35/2.77
-step   60 loss 2.0863 nll 2.0684 div 0.4263 man 0.0358 usage-entropy 2.36/2.77
-step   70 loss 1.7060 nll 1.6866 div 0.4745 man 0.0388 usage-entropy 2.51/2.77
-step   80 loss 1.9468 nll 1.9263 div 0.4509 man 0.0411 usage-entropy 2.48/2.77
-step   90 loss 1.9840 nll 1.9625 div 0.5056 man 0.0429 usage-entropy 2.42/2.77
-step  100 loss 2.1801 nll 2.1578 div 0.4652 man 0.0446 usage-entropy 2.40/2.77
-[held-out pool @ 100] mixture NLL 1.6353 | persona NLL mean 1.7087 max 1.7882 | eff-rank 7.80/16 | mean|corr| 0.29 | usage-entropy 2.50/2.77 | manifold 0.0448
-step  110 loss 1.9085 nll 1.8853 div 0.3269 man 0.0463 usage-entropy 2.52/2.77
-step  120 loss 1.8076 nll 1.7839 div 0.4054 man 0.0475 usage-entropy 2.56/2.77
-step  130 loss 1.3934 nll 1.3695 div 0.4325 man 0.0479 usage-entropy 2.48/2.77
-step  140 loss 1.6394 nll 1.6150 div 0.3668 man 0.0487 usage-entropy 2.31/2.77
-step  150 loss 1.6103 nll 1.5856 div 0.3838 man 0.0494 usage-entropy 2.44/2.77
-step  160 loss 2.0131 nll 1.9881 div 0.3924 man 0.0500 usage-entropy 2.48/2.77
-step  170 loss 1.8497 nll 1.8242 div 0.4099 man 0.0510 usage-entropy 2.43/2.77
-step  180 loss 1.9038 nll 1.8779 div 0.4428 man 0.0518 usage-entropy 2.50/2.77
-step  190 loss 1.6793 nll 1.6530 div 0.4052 man 0.0525 usage-entropy 2.44/2.77
-step  200 loss 2.2312 nll 2.2046 div 0.7165 man 0.0533 usage-entropy 2.58/2.77
-[held-out pool @ 200] mixture NLL 1.6306 | persona NLL mean 1.7268 max 1.9449 | eff-rank 6.68/16 | mean|corr| 0.30 | usage-entropy 2.54/2.77 | manifold 0.0534
-step  210 loss 1.8874 nll 1.8605 div 0.5021 man 0.0538 usage-entropy 2.38/2.77
-step  220 loss 1.8128 nll 1.7856 div 0.4462 man 0.0544 usage-entropy 2.48/2.77
-step  230 loss 1.8482 nll 1.8207 div 0.3914 man 0.0549 usage-entropy 2.42/2.77
-step  240 loss 1.5733 nll 1.5457 div 0.4359 man 0.0550 usage-entropy 2.45/2.77
-step  250 loss 2.2537 nll 2.2260 div 0.3866 man 0.0553 usage-entropy 2.15/2.77
-step  260 loss 1.6298 nll 1.6019 div 0.4336 man 0.0559 usage-entropy 2.44/2.77
-step  270 loss 1.7916 nll 1.7632 div 0.3362 man 0.0568 usage-entropy 2.33/2.77
-step  280 loss 1.5627 nll 1.5337 div 0.3683 man 0.0580 usage-entropy 2.29/2.77
-step  290 loss 1.6570 nll 1.6278 div 0.3029 man 0.0584 usage-entropy 2.33/2.77
-step  300 loss 1.4499 nll 1.4206 div 0.4185 man 0.0587 usage-entropy 2.31/2.77
-[held-out pool @ 300] mixture NLL 1.6296 | persona NLL mean 1.7096 max 1.7919 | eff-rank 7.22/16 | mean|corr| 0.27 | usage-entropy 2.61/2.77 | manifold 0.0587
-saved basis_nodiv.pt
