@@ -49,4 +49,4 @@ Every number cites an experiments record or repo file. Narration below is also i
 
 **Slide 12: Summary** (~14 s)
 
-> To sum up: voices learned from real people disagree where people disagree, and random voices don't. The signal is real and small, far from good enough to decide when to defer. Thanks.
+> To sum up: voices learned from real people disagree where people disagree, and random voices don't. The signal is real and small. Thanks.
