@@ -1,27 +1,27 @@
 # Presentation script (REAL DATA)
 
-About 641 words, roughly 4.6 minutes at 140 words per minute.
+About 704 words, roughly 5.0 minutes at 140 words per minute.
 Every number cites an experiments record or repo file. Narration below is also in the deck's speaker notes (press N).
 
-**Slide 1: Does machine disagreement track human disagreement?** (~15 s)
+**Slide 1: Not One Voice, But Many: Can Diverse Personas Mirror Populations?** (~15 s)
 
 > When should an AI act on its own judgment, and when should it hand the question to people? One reasonable answer: when people would disagree. We ran a small test of whether a model can tell.
 
-**Slide 2: Why: AI that trains AI** (~31 s)
+**Slide 2: Why: AI that trains AI** (~48 s)
 
-> Why does this matter? AI systems increasingly help train their successors: they generate the data, judge the outputs, write the feedback. Each of those is a judgment humans used to make, now taken at machine speed. Humans can't review every step, so the system has to know which judgments people would disagree on, and hand those back. And if its picture of human opinion narrows toward one view, that's a warning sign.
+> Why does this matter? AI systems increasingly help train their successors: they generate the data, judge the outputs, write the feedback. Each of those is a judgment humans used to make, now taken at machine speed. Humans can't review every step, so the system has to know which judgments people would disagree on, and hand those back. The moon shot: instead of a shoggoth wearing a smiley-face mask, a model that is an explicit mirror of humanity, with voices you can inspect and a spread that matches the real spread of human views. A mirror also shows drift: if its picture of human opinion narrows toward one view, that's a warning sign.
 
-**Slide 3: One model gives you a point estimate** (~22 s) (source: local corpus aggregates, eval posts with >= 20 verdicts (data/ stays private; only shares shown))
+**Slide 3: Distributions of human voices matter** (~24 s) (source: local corpus aggregates, eval posts with >= 20 verdicts (data/ stays private; only shares shown))
 
-> Ask a model a moral question and you get one answer: a point estimate. Ask a hundred people and you get a distribution. Sometimes it's tight, and the machine may act. Sometimes it's split down the middle, and the question should go to humans. We want models that know which is which.
+> Ask a model a moral question and you get one answer: a point estimate. Ask a hundred people and you get a distribution. Sometimes it's tight: people agree, so the AI can decide on its own. Sometimes it's split down the middle, and the question should go to humans. We want models that know which is which.
 
-**Slide 4: Prompted diversity is fake diversity** (~24 s) (source: experiments/2026-12-08_1025_fixed-basis-fit-and-vote; Nine Judges, Two Effective Votes; Kim et al. ICML 2025)
+**Slide 4: Invented diversity isn't real diversity** (~32 s) (source: experiments/2026-12-08_1025_fixed-basis-fit-and-vote; Nine Judges, Two Effective Votes; Kim et al. ICML 2025)
 
-> The obvious fix is to prompt one model with many personas. It doesn't work. In our earlier run, sixteen persona prompts made almost perfectly correlated mistakes: about one point one independent voters out of sixteen. Published work finds nine frontier judges give about two effective votes. So we tried learning voices from real people's judgments instead.
+> The obvious fix is to give one model many personas. It doesn't work. In our earlier run, sixteen soft-prompt personas, written by us and trained to differ, made almost perfectly correlated mistakes: about one point one independent voters out of sixteen. Published work finds nine frontier judges give about two effective votes. So we kept the same machinery but changed where the diversity comes from: each voice is learned from a real group of people.
 
-**Slide 5: What we built** (~29 s) (source: kill criterion written in commit be6a86d, 2026-12-08 23:20 -03, before the run: `git show be6a86d`)
+**Slide 5: What we built** (~32 s) (source: kill criterion written in commit be6a86d, 2026-12-08 23:20 -03, before the run: `git show be6a86d`)
 
-> So instead of writing personas, we learned voices from real people. A frozen 7-billion-parameter model; each voice is a learned soft prompt. Two thousand Reddit regulars. The tree splits people and keeps a split only if each half predicts its own people's held-out comments better. The control is the same pipeline with people split at random. We wrote down the kill criterion the night before the run.
+> Each voice is still a soft prompt on a frozen 7-billion-parameter model, but it's trained on the comments of a real group of people, not on a description we wrote. Two thousand Reddit regulars. The tree splits people and keeps a split only if each half predicts its own people's held-out comments better. The control is the same pipeline with people split at random. We wrote down the kill criterion the night before the run.
 
 **Slide 6: The test** (~18 s)
 
@@ -45,8 +45,8 @@ Every number cites an experiments record or repo file. Narration below is also i
 
 **Slide 11: What would make it bigger** (~24 s) (source: writeups/aita-tree-v1.md, Next)
 
-> What would make it bigger? Voices with their own weights, because a soft prompt can only re-weight what the frozen model already does, which fits the one-dial finding. All nineteen thousand training people instead of two thousand. Several seeds per voice, since training noise is as big as the signal. And baselines we didn't get to. The moon shot: instead of a shoggoth wearing a smiley-face mask, a model that is an explicit mirror of humanity, with voices you can inspect and a spread that matches the real spread of human views.
+> What would make it bigger? Voices with their own weights, because a soft prompt can only re-weight what the frozen model already does, which fits the one-dial finding. All nineteen thousand training people instead of two thousand. Several seeds per voice, since training noise is as big as the signal. And baselines we didn't get to.
 
-**Slide 12: Summary** (~14 s)
+**Slide 12: Summary** (~10 s)
 
 > To sum up: voices learned from real people disagree where people disagree, and random voices don't. The signal is real and small. Thanks.

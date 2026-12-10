@@ -4,7 +4,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>A jury of voices: does machine disagreement track human disagreement?</title>
+<title>Not One Voice, But Many: Can Diverse Personas Mirror Populations?</title>
 <style>
   :root { --text:#191919; --text2:#666; --blue:#257de0; --orange:#f47230; --green:#00b894; --gray:#9aa0a6; --grid:#e6e6e6; }
   html, body { margin:0; height:100%; background:#111; font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; }
@@ -71,7 +71,7 @@
 
 <!-- 1 -->
 <section class="slide">
-  <h1 style="margin-top:200px">Does machine disagreement<br>track human disagreement?</h1>
+  <h1 style="margin-top:200px">Not One Voice, But Many:<br>Can Diverse Personas Mirror Populations?</h1>
   <div class="sub">Voices learned from real r/AmItheAsshole commenters, tested against random ones</div>
   <div class="sub" style="margin-top:46px;font-size:26px">Steven Gubkin · AI Alignment Hackathon in Brazil · AI Alignment Foundation</div>
   <div class="notes">When should an AI act on its own judgment, and when should it hand the question to people? One reasonable answer: when people would disagree. We ran a small test of whether a model can tell.</div>
@@ -80,71 +80,67 @@
 <!-- 1b -->
 <section class="slide">
   <h2>Why: AI that trains AI</h2>
-  <ul class="big">
+  <ul class="big" style="font-size:33px">
     <li>AI systems increasingly help train their successors: they generate the data, judge the outputs, write the feedback</li>
     <li>Each of those judgments is a step humans used to make, now taken at machine speed</li>
     <li>Humans can't review every step. The system has to know <b>which judgments people would disagree on</b>, and hand those back</li>
-    <li>And if a system's picture of human opinion narrows toward one view, that is a warning sign</li>
+    <li><b>The moon shot:</b> instead of a shoggoth with a smiley-face mask, an explicit <b>mirror of humanity</b>: voices you can inspect, whose spread matches the real spread of human views</li>
+    <li>A mirror also shows drift: if its picture of human opinion narrows toward one view, that is a warning sign</li>
   </ul>
-  <div class="notes">Why does this matter? AI systems increasingly help train their successors: they generate the data, judge the outputs, write the feedback. Each of those is a judgment humans used to make, now taken at machine speed. Humans can't review every step, so the system has to know which judgments people would disagree on, and hand those back. And if its picture of human opinion narrows toward one view, that's a warning sign.</div>
+  <div class="notes">Why does this matter? AI systems increasingly help train their successors: they generate the data, judge the outputs, write the feedback. Each of those is a judgment humans used to make, now taken at machine speed. Humans can't review every step, so the system has to know which judgments people would disagree on, and hand those back. The moon shot: instead of a shoggoth wearing a smiley-face mask, a model that is an explicit mirror of humanity, with voices you can inspect and a spread that matches the real spread of human views. A mirror also shows drift: if its picture of human opinion narrows toward one view, that's a warning sign.</div>
 </section>
 
 <!-- 2 -->
 <section class="slide">
   <div class="badge">REAL DATA · r/AmItheAsshole</div>
-  <h2>One model gives you a point estimate</h2>
+  <h2><i>Distributions</i> of human voices matter</h2>
   <div class="pe">
-    <div class="chat">
-      <div class="bubble me">Am I the asshole?</div>
-      <div class="bubble">Not the asshole.</div>
-      <div class="sub" style="font-size:24px;margin-top:20px">Our single trained voice says NTA on every post.</div>
-    </div>
     <div class="hists">
       <div class="hist">
         <h3>Consensus</h3><div class="cap">38% of posts: one verdict gets ≥ 90%</div>
         <div class="vals"><span>96%</span><span>1%</span><span>1%</span><span>1%</span><span>1%</span></div>
         <div class="bars"><div data-h="96"></div><div data-h="1.3"></div><div data-h="0.7"></div><div data-h="0.8"></div><div data-h="1.3"></div></div>
         <div class="labs"><span>NTA</span><span>YTA</span><span>ESH</span><span>NAH</span><span>INFO</span></div>
-        <div class="verdict" style="color:var(--blue)">→ the machine may act</div>
+        <div class="verdict" style="color:var(--blue)">→ people agree: the AI can decide</div>
       </div>
       <div class="hist">
         <h3>Contested</h3><div class="cap">3% of posts: NTA and YTA each 35–55%</div>
         <div class="vals"><span>44%</span><span>43%</span><span>5%</span><span>4%</span><span>4%</span></div>
         <div class="bars"><div data-h="43.5"></div><div data-h="43.1"></div><div data-h="5.1"></div><div data-h="4.3"></div><div data-h="3.9"></div></div>
         <div class="labs"><span>NTA</span><span>YTA</span><span>ESH</span><span>NAH</span><span>INFO</span></div>
-        <div class="verdict" style="color:var(--orange)">→ ask people</div>
+        <div class="verdict" style="color:var(--orange)">→ people split: ask them</div>
       </div>
     </div>
   </div>
   <div class="src">Average verdict shares among real commenters, 13,591 posts (2023–24) with ≥ 20 verdicts.</div>
-  <div class="notes">Ask a model a moral question and you get one answer: a point estimate. Ask a hundred people and you get a distribution. Sometimes it's tight, and the machine may act. Sometimes it's split down the middle, and the question should go to humans. We want models that know which is which.</div>
+  <div class="notes">Ask a model a moral question and you get one answer: a point estimate. Ask a hundred people and you get a distribution. Sometimes it's tight: people agree, so the AI can decide on its own. Sometimes it's split down the middle, and the question should go to humans. We want models that know which is which.</div>
 </section>
 
 <!-- 3 -->
 <section class="slide">
-  <h2>Prompted diversity is fake diversity</h2>
+  <h2>Invented diversity isn't real diversity</h2>
   <div class="tiles" style="margin-top:30px">
-    <div class="tile warn"><div class="n">0.87–0.96</div><div class="l">error correlation between 16 persona prompts on one 7B model (our previous run)</div></div>
+    <div class="tile warn"><div class="n">0.87–0.96</div><div class="l">error correlation between 16 soft-prompt personas we wrote and trained to differ (our previous run)</div></div>
     <div class="tile warn"><div class="n">≈ 1.1</div><div class="l">effectively independent voters, out of 16</div></div>
     <div class="tile warn"><div class="n">≈ 2</div><div class="l">effective votes from nine frontier-model judges (published work)</div></div>
   </div>
-  <div class="sub" style="margin-top:56px">Ask one network to play many people and it makes one network's mistakes.<br>
-    <b style="color:var(--text)">So we tried learning voices from real people's judgments instead.</b></div>
+  <div class="sub" style="margin-top:56px">Personas we make up, even when trained to differ, make one network's mistakes.<br>
+    <b style="color:var(--text)">So: the same soft-prompt machinery, but each voice learned from a real group of people.</b></div>
   <div class="src">Ours: experiments/2026-12-08_1025_fixed-basis-fit-and-vote. Published: "Nine Judges, Two Effective Votes" (2026); Kim et al., ICML 2025.</div>
-  <div class="notes">The obvious fix is to prompt one model with many personas. It doesn't work. In our earlier run, sixteen persona prompts made almost perfectly correlated mistakes: about one point one independent voters out of sixteen. Published work finds nine frontier judges give about two effective votes. So we tried learning voices from real people's judgments instead.</div>
+  <div class="notes">The obvious fix is to give one model many personas. It doesn't work. In our earlier run, sixteen soft-prompt personas, written by us and trained to differ, made almost perfectly correlated mistakes: about one point one independent voters out of sixteen. Published work finds nine frontier judges give about two effective votes. So we kept the same machinery but changed where the diversity comes from: each voice is learned from a real group of people.</div>
 </section>
 
 <!-- 5 -->
 <section class="slide">
   <h2>What we built</h2>
   <ul class="big">
-    <li>Frozen Olmo-3 7B base model; each <b>voice</b> is one learned soft prompt</li>
+    <li>Each <b>voice</b>: a soft prompt on frozen Olmo-3 7B, trained on <b>a real group's comments</b>, not on a description we wrote</li>
     <li>2,000 regular r/AmItheAsshole commenters (2023–24)</li>
     <li>A tree grown by splitting people; a split is kept only if each half predicts <b>its own people's held-out comments</b> better</li>
     <li><b>Control:</b> the same pipeline with people split at random (matched at 4 voices)</li>
     <li>Kill criterion written down the night before the run: real-minus-random clearly above 0</li>
   </ul>
-  <div class="notes">So instead of writing personas, we learned voices from real people. A frozen 7-billion-parameter model; each voice is a learned soft prompt. Two thousand Reddit regulars. The tree splits people and keeps a split only if each half predicts its own people's held-out comments better. The control is the same pipeline with people split at random. We wrote down the kill criterion the night before the run.</div>
+  <div class="notes">Each voice is still a soft prompt on a frozen 7-billion-parameter model, but it's trained on the comments of a real group of people, not on a description we wrote. Two thousand Reddit regulars. The tree splits people and keeps a split only if each half predicts its own people's held-out comments better. The control is the same pipeline with people split at random. We wrote down the kill criterion the night before the run.</div>
 </section>
 
 <!-- 6 -->
@@ -226,9 +222,8 @@
     <li><b>All 19,510 training people</b>, not 2,000: do more splits pass with more data?</li>
     <li><b>Several seeds per voice</b>: training noise is about as big as the signal</li>
     <li><b>Baselines we skipped</b>: a trained probe for contestedness; an instruct model asked for a distribution</li>
-    <li><b>The moon shot:</b> instead of a shoggoth with a smiley-face mask, an explicit <b>mirror of humanity</b>: voices you can inspect, whose spread matches the real spread of human views</li>
   </ul>
-  <div class="notes">What would make it bigger? Voices with their own weights, because a soft prompt can only re-weight what the frozen model already does, which fits the one-dial finding. All nineteen thousand training people instead of two thousand. Several seeds per voice, since training noise is as big as the signal. And baselines we didn't get to. The moon shot: instead of a shoggoth wearing a smiley-face mask, a model that is an explicit mirror of humanity, with voices you can inspect and a spread that matches the real spread of human views.</div>
+  <div class="notes">What would make it bigger? Voices with their own weights, because a soft prompt can only re-weight what the frozen model already does, which fits the one-dial finding. All nineteen thousand training people instead of two thousand. Several seeds per voice, since training noise is as big as the signal. And baselines we didn't get to.</div>
 </section>
 
 <!-- 12 -->
