@@ -13,6 +13,8 @@ This repo holds three tries at that, in order:
 | 2 | [`attempt2-aita-tree/`](attempt2-aita-tree) | A tree of soft-prompt voices grown from 24,000 real r/AmItheAsshole commenters, each split validated on held-out people | 4 real voices; their disagreement flags contested posts better than random groups, but weakly (+0.12 vs a 0.93 ceiling), mostly one harshness dial | One prompt per group is too thin: give each person their own weights |
 | 3 | [`attempt3-speaker-masks/`](attempt3-speaker-masks) | One shared weight update on Qwen3-0.6B; each of 100 members of Congress owns a code of 3 lines over GF(32) (9% of every matrix) | 90% of members picked out of 100 by their own voice; party signal small and absent for the most independent members; ties random blocks, beats same-size LoRAs on fit | A modest success; next, test the voices on opinions, not just speech |
 
+**Write-up (2 pages):** [`writeup.md`](writeup.md), also as [`writeup.pdf`](writeup.pdf).
+
 **Slides:** [`presentation/deck.html`](presentation/deck.html) (open in a browser; arrow keys; N opens speaker notes in a separate window) and the
 3-minute script [`presentation/script.md`](presentation/script.md). Figures: `python presentation/make_figs.py` and
 `python presentation/fig_codes.py`.
