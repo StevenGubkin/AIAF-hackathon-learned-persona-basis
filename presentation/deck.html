@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- Mirroring-humanity deck. Try 3 numbers: attempt3-speaker-masks/runs/summary.json (analyze.py) and the voice-centred party effect in make_figs.py.
-     Arrow keys / click to move, N = notes. -->
+     Arrow keys / click to move; N opens the speaker notes in a separate window. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -21,16 +21,13 @@
   .counter { position:absolute; bottom:24px; right:36px; font-size:18px; color:#aaa; }
   .notes { display:none; position:absolute; left:0; right:0; bottom:0; background:rgba(25,25,25,.92); color:#fff;
            font-size:24px; line-height:1.45; padding:22px 40px; }
-  body.shownotes .slide.on .notes { display:block; }
   .foot { font-size:21px; color:var(--text2); margin-top:auto; font-style:italic; }
   .D { color:var(--blue); } .R { color:var(--red); }
-  @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
-  .reveal { opacity:0; } .slide.go .reveal { animation: fadeIn .6s forwards var(--d, 1.2s); }
+  
 
   /* title grid */
   .people { display:grid; grid-template-columns:repeat(25, 26px); gap:8px; margin-top:90px; }
-  .people span { width:26px; height:26px; border-radius:6px; opacity:0; }
-  .slide.go .people span { animation: fadeIn .3s forwards; }
+  .people span { width:26px; height:26px; border-radius:6px; }
   .people span.me { outline:4px solid var(--text); outline-offset:2px; }
 
   /* quotes */
@@ -72,8 +69,7 @@
   .hb .bar { height:60px; border-radius:0 8px 8px 0; background:var(--blue); width:0; }
   .slide.go .hb .bar { animation: grow 1.1s ease-out forwards; animation-delay:var(--d); }
   @keyframes grow { to { width:var(--w); } }
-  .hb .val { font-size:30px; color:var(--text2); margin-left:16px; white-space:nowrap; position:absolute; top:12px; left:calc(var(--w) + 4px); opacity:0; }
-  .slide.go .hb .val { animation: fadeIn .4s forwards; animation-delay:calc(var(--d) + 1s); }
+  .hb .val { font-size:30px; color:var(--text2); margin-left:16px; white-space:nowrap; position:absolute; top:12px; left:calc(var(--w) + 4px); }
 
   .closing { font-size:42px; line-height:1.45; max-width:1350px; }
   .epi { font-size:52px; line-height:1.45; margin:0 80px; font-style:italic; }
@@ -87,6 +83,10 @@
   .tag { display:inline-block; font-size:24px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:#fff;
          background:var(--text2); border-radius:8px; padding:6px 14px; margin-bottom:18px; align-self:flex-start; }
   .tag.win { background:var(--blue); }
+  .steps { flex:1; font-size:29px; line-height:1.4; margin:0; padding-left:36px; }
+  .steps li { margin-bottom:22px; }
+  .legend { font-size:24px; color:var(--text2); margin-top:12px; }
+  .legend .sw { display:inline-block; width:20px; height:20px; border-radius:4px; vertical-align:-3px; margin-right:6px; }
 </style>
 </head>
 <body>
@@ -94,8 +94,7 @@
 
 <!-- 1 -->
 <section class="slide">
-  <div class="people" id="people"></div>
-  <h1 style="margin-top:60px">A Mirror, Not a Monolith</h1>
+  <h1 style="margin-top:250px">A Mirror, Not a Monolith</h1>
   <div class="sub">Three tries at fitting humanity into one model</div>
   <div class="sub" style="margin-top:50px;font-size:26px">Steven Gubkin · AI Alignment Hackathon in Brazil · AI Alignment Foundation</div>
   <div class="notes">Three tries at fitting humanity into one model.</div>
@@ -109,7 +108,7 @@
     <div class="reveal" style="--d:1s">One model should be able to hold that distribution: many real voices, not their average.</div>
     <div class="reveal" style="--d:2s">And it should be <b>checkable against real people</b>, so it can't drift as the model improves itself.</div>
   </div>
-  <div class="notes">My hunch: ask a model, you get one answer. Ask people, you get a distribution. One model should be able to hold that distribution, many real voices, each checkable against real people, so it can't quietly drift as it improves itself.</div>
+  <div class="notes">My hunch: ask a model, you get one answer. Ask people, you get a distribution. One model should be able to hold that distribution, many real voices, each checkable against real people, so it can't drift as it improves itself.</div>
 </section>
 
 <!-- attempt 1 -->
@@ -122,7 +121,7 @@
     <div class="row lesson reveal" style="--d:0.6s"><div class="k">Lesson</div><div class="v">Diverse isn't human. Tie each voice to real people.</div></div>
   </div>
   <div class="foot">attempt1-persona-basis/experiments/2026-12-08_1025_fixed-basis-fit-and-vote</div>
-  <div class="notes">Try one: sixteen personas, rewarded for being as different from each other as possible. As a jury, their mistakes were ninety percent correlated. Really just one voice. Diverse isn't human.</div>
+  <div class="notes">Try one: sixteen personas, rewarded for being as different from each other as possible. As a jury, their mistakes were ninety percent correlated. Really just one voice. Diverse isn't the same as human.</div>
 </section>
 
 <!-- attempt 2 -->
@@ -143,6 +142,7 @@
   <div class="tag win">Try 3</div>
   <h1 style="font-size:76px">One model, one voice per person</h1>
   <div class="sub">100 members of Congress, each with their own slice of the weights</div>
+  <div class="people" id="people" style="margin-top:60px"></div>
   <div class="notes">Try three: give each person their own weights.</div>
 </section>
 
@@ -177,10 +177,20 @@
 
 <!-- 5 -->
 <section class="slide">
-  <h2>Each person is three lines</h2>
-  <div class="fig" style="flex:0 0 auto"><img src="fig_codes.png" style="height:470px"></div>
-  <div class="sub center" style="font-size:29px;margin-top:22px">One shared update &Delta;; each voice switches on 9% of every matrix: 3 lines over GF(32).<br>Two voices share exactly 0 or 9 blocks, so <b>100 voices run in one batch</b>.</div>
-  <div class="notes">How? Freeze the model and train one shared update. Each person switches on their own nine percent of every matrix: three parallel lines over a finite field. Two people share exactly zero or nine blocks, so a hundred voices run in one batch.</div>
+  <h2>Each person owns 9% of the weights</h2>
+  <div style="display:flex;gap:56px;align-items:center;flex:1;min-height:0">
+    <ol class="steps">
+      <li>Freeze the model. Train <b>one shared update</b> to every weight matrix.</li>
+      <li>Cut each matrix into a <b>32 &times; 32 grid</b> of blocks. A person's voice uses only their own 96 blocks.</li>
+      <li>Which 96? Three parallel <b>lines</b> in a finite geometry: like lines on graph paper, but the arithmetic wraps around (GF(32)), so they look scattered.</li>
+      <li>Two lines cross at most once, so any two people share <b>exactly 0 or 9</b> blocks: a small, known overlap.</li>
+    </ol>
+    <div style="flex:0 0 auto;text-align:center">
+      <img src="fig_codes.png" style="width:760px">
+      <div class="legend"><span class="sw" style="background:var(--blue)"></span>one person &nbsp; <span class="sw" style="background:var(--red)"></span>another person &nbsp; <span class="sw" style="background:#191919"></span>shared</div>
+    </div>
+  </div>
+  <div class="notes">How does it work? Freeze the model and train one shared update. Cut every weight matrix into a grid of blocks; each person owns nine percent of them, laid out as three lines in a finite geometry. Lines cross at most once, so any two people share exactly zero or nine blocks: a small, known overlap.</div>
 </section>
 
 <!-- 6 -->
@@ -264,11 +274,11 @@
 </div>
 <div class="counter" id="counter"></div>
 <script>
-  // title grid: the 100 trained members, Democratic caucus then Republican; Sanders outlined
+  // try-3 grid: the 100 trained members, Democratic caucus then Republican; Sanders outlined
   const CAUCUS = "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR";
   const ppl = document.getElementById("people");
   [...CAUCUS].forEach((c, j) => { const s = document.createElement("span");
-    s.style.background = c === "D" ? "var(--blue)" : "var(--red)"; s.style.animationDelay = (j * 12) + "ms";
+    s.style.background = c === "D" ? "var(--blue)" : "var(--red)";
     if (j === 37) s.className = "me"; ppl.appendChild(s); });
   let timers = [];
   function countUp(el) {
@@ -278,17 +288,37 @@
     el.textContent = a + "%"; timers.push(setTimeout(() => requestAnimationFrame(step), 400));
   }
   function onEnter(sl) { timers.forEach(clearTimeout); timers = []; sl.querySelectorAll("[data-count]").forEach(countUp); }
+  // speaker notes live in a separate presenter window (press N), so they never cover the slide
+  let notesWin = null;
+  function slideTitle(s) { const h = s && s.querySelector('h1, h2'); return h ? h.textContent.trim() : '(end)'; }
+  function updateNotes() {
+    if (!notesWin || notesWin.closed) return;
+    const s = slides[i], nxt = slides[i + 1];
+    notesWin.document.getElementById('n').textContent = (s.querySelector('.notes') || {}).textContent || '';
+    notesWin.document.getElementById('h').textContent = `${i + 1} / ${slides.length}: ${slideTitle(s)}`;
+    notesWin.document.getElementById('x').textContent = nxt ? `Next: ${slideTitle(nxt)}` : 'Last slide';
+  }
+  function openNotes() {
+    if (notesWin && !notesWin.closed) { notesWin.focus(); return; }
+    notesWin = window.open('', 'speaker-notes', 'width=900,height=500');
+    if (!notesWin) return;
+    notesWin.document.write(`<!DOCTYPE html><title>Speaker notes</title><body style="font-family:-apple-system,Helvetica,Arial,sans-serif;
+      margin:30px;background:#191919;color:#fff"><div id="h" style="font-size:20px;color:#aaa"></div>
+      <div id="n" style="font-size:34px;line-height:1.45;margin:18px 0"></div><div id="x" style="font-size:20px;color:#aaa"></div>
+      <script>addEventListener('keydown', e => window.opener && window.opener.dispatchEvent(new KeyboardEvent('keydown', {key: e.key})));<\/script></body>`);
+    notesWin.document.close(); updateNotes();
+  }
   const slides = [...document.querySelectorAll('.slide')]; let i = 0;
   function show(n) { i = Math.max(0, Math.min(slides.length - 1, n));
     slides.forEach((s, j) => { s.classList.toggle('on', j === i); s.classList.remove('go'); });
     void slides[i].offsetWidth; slides[i].classList.add('go'); onEnter(slides[i]);
-    document.getElementById('counter').textContent = `${i + 1} / ${slides.length}  ·  N = notes`; }
+    document.getElementById('counter').textContent = `${i + 1} / ${slides.length}`; updateNotes(); }
   function fit() { const s = Math.min(innerWidth / 1600, innerHeight / 900);
     document.getElementById('stage').style.transform = `translate(-50%,-50%) scale(${s})`; }
   addEventListener('keydown', e => {
     if (['ArrowRight', ' ', 'PageDown'].includes(e.key)) show(i + 1);
     if (['ArrowLeft', 'PageUp'].includes(e.key)) show(i - 1);
-    if (e.key === 'n' || e.key === 'N') document.body.classList.toggle('shownotes'); });
+    if (e.key === 'n' || e.key === 'N') openNotes(); });
   addEventListener('click', () => show(i + 1)); addEventListener('resize', fit); fit(); show((parseInt(location.hash.slice(1)) || 1) - 1);
 </script>
 </body>
