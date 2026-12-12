@@ -1,0 +1,210 @@
+HTTP Error 429 thrown while requesting GET https://huggingface.co/api/models/Qwen/Qwen3-0.6B/tree/main/additional_chat_templates
+Retrying in 1s [Retry 1/5].
+HTTP Error 429 thrown while requesting GET https://huggingface.co/api/models/Qwen/Qwen3-0.6B/tree/main/additional_chat_templates
+Retrying in 2s [Retry 2/5].
+HTTP Error 429 thrown while requesting GET https://huggingface.co/api/models/Qwen/Qwen3-0.6B/tree/main/additional_chat_templates
+Retrying in 4s [Retry 3/5].
+HTTP Error 429 thrown while requesting GET https://huggingface.co/api/models/Qwen/Qwen3-0.6B/tree/main/additional_chat_templates
+Retrying in 8s [Retry 4/5].
+train    S000851 Charles Stenholm         Dem Hou eval (16, 512) from 2004-10-05  train (781, 512)
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (248235 > 131072). Running this sequence through the model will result in indexing errors
+train    S000465 Ike Skelton              Dem Hou eval (16, 512) from 2010-12-17  train (781, 512)
+train    P000258 Collin Peterson          Dem Hou eval (16, 512) from 2019-02-25  train (781, 512)
+train    T000350 James Traficant          Dem Hou eval (16, 512) from 2002-07-24  train (781, 512)
+train    H000114 Lee Hamilton             Dem Hou eval (16, 512) from 1998-10-15  train (781, 512)
+train    B000400 Ken Bentsen              Dem Hou eval (16, 512) from 2002-10-24  train (781, 512)
+train    E000284 J. Exon                  Dem Sen eval (16, 512) from 1996-09-19  train (781, 512)
+train    B001210 Robert Byrd              Dem Sen eval (16, 512) from 2009-11-18  train (781, 512)
+train    B000780 John Breaux              Dem Sen eval (16, 512) from 2004-10-05  train (781, 512)
+train    N000171 Samuel Nunn              Dem Sen eval (16, 512) from 1996-09-30  train (781, 512)
+train    L000304 Joseph Lieberman         Dem Sen eval (16, 512) from 2012-12-30  train (781, 512)
+train    F000268 Wendell Ford             Dem Sen eval (16, 512) from 1998-10-09  train (781, 512)
+train    L000169 James Leach              Rep Hou eval (16, 512) from 2006-07-19  train (781, 512)
+train    H000789 Stephen Horn             Rep Hou eval (16, 512) from 2002-10-11  train (781, 512)
+train    B000586 Sherwood Boehlert        Rep Hou eval (16, 512) from 2006-07-24  train (781, 512)
+train    P000583 Ronald Paul              Rep Hou eval (16, 512) from 2012-11-14  train (781, 512)
+train    S000522 Christopher Smith        Rep Hou eval (16, 512) from 2024-10-01  train (781, 512)
+train    S001144 Christopher Shays        Rep Hou eval (16, 512) from 2008-09-16  train (781, 512)
+train    E000092 Vernon Ehlers            Rep Hou eval (16, 512) from 2010-05-19  train (781, 512)
+train    C000243 Michael Castle           Rep Hou eval (16, 512) from 2010-05-06  train (781, 512)
+train    M000941 Constance Morella        Rep Hou eval (16, 512) from 2002-10-09  train (781, 512)
+train    C001057 Norm Coleman             Rep Sen eval (16, 512) from 2008-09-08  train (781, 512)
+train    R000460 William Roth             Rep Sen eval (16, 512) from 2000-10-03  train (781, 512)
+train    C001035 Susan Collins            Rep Sen eval (16, 512) from 2024-09-24  train (781, 512)
+train    M001153 Lisa Murkowski           Rep Sen eval (16, 512) from 2024-09-18  train (781, 512)
+train    A000210 Robert Andrews           Dem Hou eval (16, 512) from 2013-10-29  train (781, 512)
+train    M000309 Carolyn McCarthy         Dem Hou eval (16, 512) from 2014-03-13  train (781, 512)
+train    P000598 Jared Polis              Dem Hou eval (16, 512) from 2018-06-21  train (781, 512)
+train    D000327 Norman Dicks             Dem Hou eval (16, 512) from 2012-07-18  train (781, 512)
+train    K000008 Paul Kanjorski           Dem Hou eval (16, 512) from 2010-07-15  train (781, 512)
+train    F000061 Russell Feingold         Dem Sen eval (16, 512) from 2010-08-05  train (781, 512)
+train    R000361 John Rockefeller         Dem Sen eval (16, 512) from 2014-12-04  train (781, 512)
+train    P000595 Gary Peters              Dem Sen eval (16, 512) from 2024-06-17  train (781, 512)
+train    M001025 Carol Moseley Braun      Dem Sen eval (16, 512) from 1998-09-17  train (781, 512)
+train    D000064 Thomas Daschle           Dem Sen eval (16, 512) from 2004-10-11  train (781, 512)
+train    B001057 Dale Bumpers             Dem Sen eval (16, 512) from 1998-10-08  train (781, 512)
+train    S000112 Bob Schaffer             Rep Hou eval (16, 512) from 2002-11-15  train (781, 512)
+train    B001232 Judy Biggert             Rep Hou eval (16, 512) from 2012-09-10  train (781, 512)
+train    T000467 Glenn Thompson           Rep Hou eval (16, 512) from 2024-12-05  train (781, 512)
+train    S000303 E. Shaw                  Rep Hou eval (16, 512) from 2006-07-20  train (781, 512)
+train    R000395 Harold Rogers            Rep Hou eval (16, 512) from 2023-09-18  train (781, 512)
+train    W000791 Greg Walden              Rep Hou eval (16, 512) from 2020-12-09  train (781, 512)
+train    S000364 John Shimkus             Rep Hou eval (16, 512) from 2020-09-22  train (781, 512)
+train    S001143 Mark Souder              Rep Hou eval (16, 512) from 2009-12-15  train (781, 512)
+train    P000265 Thomas Petri             Rep Hou eval (16, 512) from 2013-10-23  train (781, 512)
+train    M000355 Mitch McConnell          Rep Sen eval (16, 512) from 2024-12-16  train (781, 512)
+train    A000355 Spencer Abraham          Rep Sen eval (16, 512) from 2000-12-07  train (781, 512)
+train    P000449 Robert Portman           Rep Sen eval (16, 512) from 2022-12-14  train (781, 512)
+train    G000333 T. Gorton                Rep Sen eval (16, 512) from 2000-10-05  train (781, 512)
+train    G000386 Charles Grassley         Rep Sen eval (16, 512) from 2024-09-16  train (781, 512)
+train    T000460 Mike Thompson            Dem Hou eval (16, 512) from 2024-11-19  train (781, 512)
+train    C000537 James Clyburn            Dem Hou eval (16, 512) from 2024-05-14  train (781, 512)
+train    S000344 Brad Sherman             Dem Hou eval (16, 512) from 2024-07-25  train (781, 512)
+train    L000090 Tom Lantos               Dem Hou eval (16, 512) from 2007-12-06  train (781, 512)
+train    U000038 Mark Udall               Dem Hou eval (16, 512) from 2014-12-10  train (781, 512)
+train    L000263 Sander Levin             Dem Hou eval (16, 512) from 2018-06-26  train (781, 512)
+train    F000339 Barney Frank             Dem Hou eval (16, 512) from 2012-10-05  train (781, 512)
+train    I000026 Jay Inslee               Dem Hou eval (16, 512) from 2011-07-25  train (781, 512)
+train    W000779 Ron Wyden                Dem Sen eval (16, 512) from 2024-12-05  train (781, 512)
+train    M000639 Robert Menendez          Dem Sen eval (16, 512) from 2023-12-06  train (781, 512)
+train    K000148 John Kerry               Dem Sen eval (16, 512) from 2013-01-30  train (781, 512)
+train    C001070 Robert Casey             Dem Sen eval (16, 512) from 2024-05-01  train (781, 512)
+train    C000266 Steve Chabot             Rep Hou eval (16, 512) from 2022-02-01  train (781, 512)
+train    M001138 Donald Manzullo          Rep Hou eval (16, 512) from 2012-05-16  train (781, 512)
+train    H000172 James Hansen             Rep Hou eval (16, 512) from 2002-11-14  train (781, 512)
+train    H000981 Duncan Hunter            Rep Hou eval (16, 512) from 2008-09-26  train (781, 512)
+train    S001183 David Schweikert         Rep Hou eval (16, 512) from 2024-12-06  train (781, 512)
+train    K000220 Jack Kingston            Rep Hou eval (16, 512) from 2014-07-09  train (781, 512)
+train    L000447 Trent Lott               Rep Sen eval (16, 512) from 2007-10-30  train (781, 512)
+train    M001085 Frank Murkowski          Rep Sen eval (16, 512) from 2002-10-04  train (781, 512)
+train    R000595 Marco Rubio              Rep Sen eval (16, 512) from 2024-02-09  train (781, 512)
+train    T000254 J. Thurmond              Rep Sen eval (16, 512) from 2002-11-18  train (781, 512)
+train    F000439 William Frist            Rep Sen eval (16, 512) from 2006-12-08  train (781, 512)
+train    S000059 Richard Santorum         Rep Sen eval (16, 512) from 2006-12-07  train (781, 512)
+train    V000127 David Vitter             Rep Sen eval (16, 512) from 2016-11-15  train (781, 512)
+train    S000480 Louise Slaughter         Dem Hou eval (16, 512) from 2018-02-06  train (781, 512)
+train    S001145 Janice Schakowsky        Dem Hou eval (16, 512) from 2023-06-13  train (781, 512)
+train    C000984 Elijah Cummings          Dem Hou eval (16, 512) from 2019-02-13  train (781, 512)
+train    S000810 Fortney Stark            Dem Hou eval (16, 512) from 2012-07-17  train (781, 512)
+train    W000207 Melvin Watt              Dem Hou eval (16, 512) from 2013-09-18  train (753, 512)
+train    M000312 James McGovern           Dem Hou eval (16, 512) from 2024-12-10  train (781, 512)
+train    H001038 Brian Higgins            Dem Hou eval (16, 512) from 2023-11-13  train (781, 512)
+train    R000606 Jamie Raskin             Dem Hou eval (16, 512) from 2024-12-04  train (781, 512)
+train    M001163 Doris Matsui             Dem Hou eval (16, 512) from 2023-04-25  train (781, 512)
+train    M000087 Carolyn Maloney          Dem Hou eval (16, 512) from 2012-11-14  train (781, 512)
+train    M001143 Betty McCollum           Dem Hou eval (16, 512) from 2024-09-19  train (781, 512)
+train    L000123 Frank Lautenberg         Dem Sen eval (16, 512) from 2012-09-19  train (781, 512)
+train    K000105 Edward Kennedy           Dem Sen eval (16, 512) from 2009-07-20  train (781, 512)
+train    P000591 Tom Price                Rep Hou eval (16, 512) from 2015-03-24  train (781, 512)
+train    F000450 Virginia Foxx            Rep Hou eval (16, 512) from 2024-10-11  train (781, 512)
+train    A000217 Richard Armey            Rep Hou eval (16, 512) from 2002-11-22  train (781, 512)
+train    D000217 Thomas DeLay             Rep Hou eval (16, 512) from 2005-10-26  train (781, 512)
+train    M001144 Jeff Miller              Rep Hou eval (16, 512) from 2016-11-29  train (781, 512)
+train    K000362 Steve King               Rep Hou eval (16, 512) from 2020-10-01  train (781, 512)
+train    D000435 Robert Dornan            Rep Hou eval (16, 512) from 1996-09-30  train (781, 512)
+train    A000215 Bill Archer              Rep Hou eval (16, 512) from 2000-11-14  train (781, 512)
+train    C000873 Philip Crane             Rep Hou eval (16, 512) from 2004-07-22  train (781, 512)
+train    I000024 James Inhofe             Rep Sen eval (16, 512) from 2021-12-15  train (781, 512)
+train    H000463 Jesse Helms              Rep Sen eval (16, 512) from 2002-11-19  train (781, 512)
+train    T000162 Craig Thomas             Rep Sen eval (16, 512) from 2007-03-27  train (781, 512)
+heldout  E000063 Thomas Edwards           Dem Hou eval (16, 512) from 2010-07-28
+heldout  C001059 Jim Costa                Dem Hou eval (16, 512) from 2024-10-29
+heldout  R000011 Nick Rahall              Dem Hou eval (16, 512) from 2014-07-25
+heldout  C000794 Jerry Costello           Dem Hou eval (16, 512) from 2012-04-25
+heldout  G000309 Barton Gordon            Dem Hou eval (16, 512) from 2010-12-18
+heldout  L000035 Blanche Lincoln          Dem Sen eval (16, 512) from 2010-09-29
+heldout  C001034 J. Cleland               Dem Sen eval (16, 512) from 2002-09-10
+heldout  K000146 J. Kerrey                Dem Sen eval (16, 512) from 2000-10-26
+heldout  L000550 Mary Landrieu            Dem Sen eval (16, 512) from 2014-12-10
+heldout  B000243 Max Baucus               Dem Sen eval (16, 512) from 2013-12-20
+heldout  M001183 Joe Manchin              Dem Sen eval (16, 512) from 2024-12-03
+heldout  G000041 Greg Ganske              Rep Hou eval (16, 512) from 2001-12-11
+heldout  J000255 Walter Jones             Rep Hou eval (16, 512) from 2018-03-13
+heldout  L000155 Rick Lazio               Rep Hou eval (16, 512) from 2000-10-11
+heldout  D000136 Thomas Davis             Rep Hou eval (16, 512) from 2008-07-30
+heldout  J000163 Nancy Johnson            Rep Hou eval (16, 512) from 2006-07-19
+heldout  S000097 H. Saxton                Rep Hou eval (16, 512) from 2008-02-13
+heldout  L000553 Steven LaTourette        Rep Hou eval (16, 512) from 2012-03-27
+heldout  K000360 Mark Kirk                Rep Hou eval (16, 512) from 2016-05-12
+heldout  G000212 Benjamin Gilman          Rep Hou eval (16, 512) from 2002-10-11
+heldout  S000663 Olympia Snowe            Rep Sen eval (16, 512) from 2012-12-13
+heldout  C000269 John Chafee              Rep Sen eval (16, 512) from 1999-10-18
+heldout  S001142 Gordon Smith             Rep Sen eval (16, 512) from 2008-09-11
+heldout  V000126 George Voinovich         Rep Sen eval (16, 512) from 2010-11-30
+heldout  D000294 Michael DeWine           Rep Sen eval (16, 512) from 2006-12-08
+heldout  R000170 Silvestre Reyes          Dem Hou eval (16, 512) from 2012-06-20
+heldout  S000749 John Spratt              Dem Hou eval (16, 512) from 2010-07-01
+heldout  E000226 Bob Etheridge            Dem Hou eval (16, 512) from 2010-07-01
+heldout  K000172 Dale Kildee              Dem Hou eval (16, 512) from 2011-10-26
+heldout  G000410 Gene Green               Dem Hou eval (16, 512) from 2004-09-08
+heldout  C000174 Thomas Carper            Dem Sen eval (16, 512) from 2024-12-11
+heldout  P000193 Claiborne Pell           Dem Sen eval (16, 512) from 1996-10-01
+heldout  F000062 Dianne Feinstein         Dem Sen eval (16, 512) from 2023-06-22
+heldout  T000464 Jon Tester               Dem Sen eval (16, 512) from 2024-06-20
+heldout  G000352 Bob Graham               Dem Sen eval (16, 512) from 2004-12-07
+heldout  R000575 Mike Rogers              Rep Hou eval (16, 512) from 2024-12-11
+heldout  L000371 Robert Livingston        Rep Hou eval (16, 512) from 1998-10-20
+heldout  B000575 Roy Blunt                Rep Hou eval (16, 512) from 2022-12-06
+heldout  T000188 William Thomas           Rep Hou eval (16, 512) from 2006-12-27
+heldout  D000533 John Duncan              Rep Hou eval (16, 512) from 2018-07-11
+heldout  K000016 John Kasich              Rep Hou eval (16, 512) from 2000-09-12
+heldout  C000071 Dave Camp                Rep Hou eval (16, 512) from 2014-12-03
+heldout  W000672 Frank Wolf               Rep Hou eval (16, 512) from 2014-09-19
+heldout  L000111 Tom Latham               Rep Hou eval (16, 512) from 2014-06-09
+heldout  W000437 Roger Wicker             Rep Sen eval (16, 512) from 2024-09-25
+heldout  C000567 Thad Cochran             Rep Sen eval (16, 512) from 2017-05-25
+heldout  H001028 Charles Hagel            Rep Sen eval (16, 512) from 2008-05-08
+heldout  H000338 Orrin Hatch              Rep Sen eval (16, 512) from 2018-12-03
+heldout  G000445 Judd Gregg               Rep Sen eval (16, 512) from 2010-06-23
+heldout  S001198 Dan Sullivan             Rep Sen eval (16, 512) from 2024-09-19
+heldout  O000007 David Obey               Dem Hou eval (16, 512) from 2010-09-29
+heldout  C000494 Eva Clayton              Dem Hou eval (16, 512) from 2002-07-22
+heldout  R000577 Tim Ryan                 Dem Hou eval (16, 512) from 2022-07-20
+heldout  E000179 Eliot Engel              Dem Hou eval (16, 512) from 2020-12-07
+heldout  D000191 Peter DeFazio            Dem Hou eval (16, 512) from 2022-12-05
+heldout  M000797 Patsy Mink               Dem Hou eval (16, 512) from 2002-07-17
+heldout  C001069 Joe Courtney             Dem Hou eval (16, 512) from 2024-07-08
+heldout  M001169 Christopher Murphy       Dem Sen eval (16, 512) from 2024-06-17
+heldout  H000206 Thomas Harkin            Dem Sen eval (16, 512) from 2014-12-11
+heldout  A000069 Daniel Akaka             Dem Sen eval (16, 512) from 2012-12-12
+heldout  W000288 Paul Wellstone           Dem Sen eval (16, 512) from 2002-10-09
+heldout  C000556 Howard Coble             Rep Hou eval (16, 512) from 2013-07-17
+heldout  O000163 Michael Oxley            Rep Hou eval (16, 512) from 2006-09-27
+heldout  D000492 David Dreier             Rep Hou eval (16, 512) from 2012-12-20
+heldout  B001248 Michael Burgess          Rep Hou eval (16, 512) from 2024-11-13
+heldout  G000289 Bob Goodlatte            Rep Hou eval (16, 512) from 2018-12-20
+heldout  B000556 Tom Bliley               Rep Hou eval (16, 512) from 2000-10-17
+heldout  G000336 Porter Goss              Rep Hou eval (16, 512) from 2004-06-23
+heldout  C000880 Michael Crapo            Rep Sen eval (16, 512) from 2024-04-18
+heldout  R000307 Pat Roberts              Rep Sen eval (16, 512) from 2020-09-23
+heldout  C000858 Larry Craig              Rep Sen eval (16, 512) from 2008-09-23
+heldout  S001141 Jefferson Sessions       Rep Sen eval (16, 512) from 2016-07-06
+heldout  B001126 Conrad Burns             Rep Sen eval (16, 512) from 2006-06-09
+heldout  T000461 Patrick Toomey           Rep Sen eval (16, 512) from 2022-08-02
+heldout  T000250 John Thune               Rep Sen eval (16, 512) from 2024-12-10
+heldout  C001068 Steve Cohen              Dem Hou eval (16, 512) from 2024-07-10
+heldout  E000288 Keith Ellison            Dem Hou eval (16, 512) from 2018-05-17
+heldout  F000030 Sam Farr                 Dem Hou eval (16, 512) from 2016-09-20
+heldout  T000472 Mark Takano              Dem Hou eval (16, 512) from 2024-11-18
+heldout  S000248 José Serrano             Dem Hou eval (16, 512) from 2019-02-25
+heldout  L000287 John Lewis               Dem Hou eval (16, 512) from 2019-11-19
+heldout  O000159 Major Owens              Dem Hou eval (16, 512) from 2006-07-26
+heldout  T000469 Paul Tonko               Dem Hou eval (16, 512) from 2023-12-06
+heldout  D000096 Danny Davis              Dem Hou eval (16, 512) from 2024-07-10
+heldout  H001034 Michael Honda            Dem Hou eval (16, 512) from 2015-12-17
+heldout  W000802 Sheldon Whitehouse       Dem Sen eval (16, 512) from 2024-09-11
+heldout  S000064 Paul Sarbanes            Dem Sen eval (16, 512) from 2006-09-29
+heldout  S000033 Bernard Sanders          Ind Sen eval (16, 512) from 2024-11-20
+heldout  C001062 K. Conaway               Rep Hou eval (16, 512) from 2019-12-19
+heldout  R000582 David Roe                Rep Hou eval (16, 512) from 2018-12-10
+heldout  A000358 W. Akin                  Rep Hou eval (16, 512) from 2011-07-14
+heldout  C001093 Doug Collins             Rep Hou eval (16, 512) from 2020-02-13
+heldout  S000275 John Shadegg             Rep Hou eval (16, 512) from 2010-03-16
+heldout  P000373 Joseph Pitts             Rep Hou eval (16, 512) from 2016-07-05
+heldout  P000587 Mike Pence               Rep Hou eval (16, 512) from 2012-12-20
+heldout  K000363 John Kline               Rep Hou eval (16, 512) from 2015-12-02
+heldout  T000238 Mac Thornberry           Rep Hou eval (16, 512) from 2019-09-17
+heldout  B001066 Jim Bunning              Rep Sen eval (16, 512) from 2010-07-21
+heldout  N000102 Don Nickles              Rep Sen eval (16, 512) from 2004-12-07
+heldout  B001261 John Barrasso            Rep Sen eval (16, 512) from 2024-12-20
+saved data/tokens.pt: train 40.0M tokens over 100 speakers, eval 1.64M tokens over 200 speakers

@@ -4,16 +4,20 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Main experiment (`aita_tree.py`, `aita_corpus.py`, `noise_ceiling.py`): a tree of soft-prompt "voices" learned from real
-r/AmItheAsshole commenters on frozen Olmo-3 7B, tested against random-groups voices: does disagreement between voices predict
-which posts real people disagree about? `README.md` has every command; `writeups/aita-tree-v1.md` the results;
-`presentation/` the slides. `aita_tree.py` imports model loading and scoring from `persona_basis.py`.
+"Mirroring humanity": three tries at making one model hold many real people's voices, each in its own folder (root `README.md`
+tells the story; `presentation/` is the final deck for all three).
 
-`persona_basis.py` is the earlier pipeline: learn a diverse basis of N persona contexts on the base model, then test how well
-mixtures explain the Instruct model, using the tests of Oz Amram's "Post-training isn't just persona selection".
+- `attempt1-persona-basis/`: `persona_basis.py`, a diverse basis of N soft-prompt personas on the base model, tested as mixtures
+  against the Instruct model with Oz Amram's "Post-training isn't just persona selection" tests, and as a voting jury.
+- `attempt2-aita-tree/` (`aita_tree.py`, `aita_corpus.py`, `noise_ceiling.py`): a tree of soft-prompt voices learned from real
+  r/AmItheAsshole commenters on frozen Olmo-3 7B, tested against random-groups voices. `aita_tree.py` imports model loading and
+  scoring from `../attempt1-persona-basis/persona_basis.py` (it adds that folder to `sys.path`).
+- `attempt3-speaker-masks/`: per-person weight codes (3 lines over GF(32), `gf32_masks.py`) on Qwen3-0.6B, trained on the
+  Congressional Record (`masks.py`, `analyze.py`; data prep `conspeak_census.py`, `defection.py`, `select_members.py`, `prep.py`).
+  Its own README has the design and results. Weights and token data stay local (`*.pt`, `data/` are git-ignored).
 
 `persona_basis.py` **imports** upstream code (https://github.com/OzAmram/psm-mixture-test, MIT
-licence) from the git-ignored checkout `third_party/psm-mixture-test` (`./setup_upstream.sh`, or set `PSM_UPSTREAM`) and reads
+licence) from the git-ignored checkout `attempt1-persona-basis/third_party/psm-mixture-test` (`attempt1-persona-basis/setup_upstream.sh`, or set `PSM_UPSTREAM`) and reads
 upstream data by path: Instruct's 2,400 answers (`results/phase1/instruct_unknown_casual_v1/rows.jsonl`, tracked upstream, with
 `ll_self` and `ll_generic`), the frozen split, the MoralChoice scenarios and paraphrases, the MMLU math questions, and upstream's
 reference results. It refuses to start without the checkout.
@@ -70,23 +74,25 @@ Verified: the training path and upstream's scoring path give the same log P (to 
 
 ```
 pip install -r requirements.txt
-./setup_upstream.sh                 # clone upstream into git-ignored third_party/ at the pinned UPSTREAM_COMMIT.txt
-./run_smoke.sh                      # offline plumbing test, CPU, ~30 s; run after ANY change to the Python code (PYTHON=... to pick the interpreter, relative paths OK)
+attempt1-persona-basis/setup_upstream.sh   # clone upstream into git-ignored attempt1-persona-basis/third_party/ at UPSTREAM_COMMIT.txt
+./run_smoke.sh                      # offline plumbing test of all three tries, CPU; run after ANY change to the Python code (PYTHON=... to pick the interpreter, relative paths OK)
+cd attempt1-persona-basis
 python persona_basis.py pool --n 20000
 python persona_basis.py train --pool pool.jsonl --out basis.pt --ckpt
 python persona_basis.py score --basis basis.pt --which final --out hid/final      # also --which init, --which random
 python persona_basis.py fit   --hidden hid/final --out fits/final.json                  # --gpus N to use more GPUs
 python persona_basis.py behave --task moralchoice --fit fits/final.json --out behave/final   # and --task mmlu
-python aita_tree.py tree|jury|compare|analyze ...                                        # see README.md
+cd attempt2-aita-tree && python aita_tree.py tree|jury|compare|analyze ...                 # see attempt2-aita-tree/README.md
+cd attempt3-speaker-masks && python masks.py --mode lines|blocks|lora ...                 # see attempt3-speaker-masks/README.md
 ```
 
 No unit tests or linter; `run_smoke.sh` is the test. Run one stage alone with `--tiny`, copying its line from `run_smoke.sh`.
 Models default to `allenai/Olmo-3-1025-7B` / `allenai/Olmo-3-7B-Instruct`; pinned revisions are in
-`third_party/psm-mixture-test/setup/model_revisions.txt` (`--base_revision`, `--instruct_revision`).
+`attempt1-persona-basis/third_party/psm-mixture-test/setup/model_revisions.txt` (`--base_revision`, `--instruct_revision`).
 
 ## Invariants (do not break these)
 
-- **Privacy (the repo is public).** Never commit Reddit data, the corpus, `tree*.pt` or `*.perpost.npz` (all git-ignored). Only
+- **Privacy (the repo is public).** Never commit Reddit data, the corpus, `tree*.pt` or `*.perpost.npz` (all git-ignored), nor try 3's trained weights (`speakers.pt`). Only
   aggregates and cluster-level results are published; usernames are salted hashes, and per-person parameters are never shared.
 
 - **Depend on upstream, don't vendor it.** Upstream is MIT-licensed (Copyright (c) 2026 Oz Amram, since commit c57238e) and its author

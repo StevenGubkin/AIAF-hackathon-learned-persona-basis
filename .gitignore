@@ -43,4 +43,10 @@ tree*.pt
 papers/*.pdf
 
 # style references from other projects (never committed)
-presentation/mock/
+**/presentation/mock/
+
+# Attempt 3 (speaker masks): token data and trained weights stay local; small run results are committed
+*.pt
+voteview/*_votes.csv
+!attempt3-speaker-masks/runs/
+!attempt3-speaker-masks/runs/**/results.json

@@ -38,6 +38,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "attempt1-persona-basis"))  # shared model loading/scoring
 from persona_basis import load, enc, bos_ids, make_batch, hidden_for, token_logp, DEFAULT_BASE, pinned_revision
 from aita_corpus import LABELS, VERDICT
 

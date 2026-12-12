@@ -4,7 +4,7 @@
 # Needs the upstream checkout (./setup_upstream.sh). The training pool here is a tiny SYNTHETIC stand-in, not oasst1.
 set -euo pipefail
 PY=$("${PYTHON:-python3}" -c "import sys; print(sys.executable)")   # absolute, so relative PYTHON paths survive the cd below
-S="$(cd "$(dirname "$0")" && pwd)/persona_basis.py"; D=$(mktemp -d); cd "$D"
+R="$(cd "$(dirname "$0")" && pwd)"; S="$R/attempt1-persona-basis/persona_basis.py"; D=$(mktemp -d); cd "$D"
 $PY - <<'EOF'
 import json, random
 r = random.Random(0)
@@ -30,7 +30,7 @@ $PY "$S" vote   --tiny --items items.jsonl --swarm learned=basis.pt:final --swar
                 --swarm random=basis.pt:random --boot 50 --sample_draws 3 --min_letter_mass 0 --out vote
 $PY "$S" vote   --tiny --items items.jsonl --swarm learned=basis.pt:final --swarm cov=basis_cov.pt:final --criteria \
                 --boot 50 --sample_draws 3 --min_letter_mass 0 --out vote_criteria
-T="$(dirname "$S")/aita_tree.py"   # AITA tree of voices, on a synthetic corpus (no real data)
+T="$R/attempt2-aita-tree/aita_tree.py"   # AITA tree of voices, on a synthetic corpus (no real data)
 $PY "$T" fake --out aita_fake
 $PY "$T" tree --tiny --corpus aita_fake --out aita_tree.pt --n_people 48 --min_people 10 --max_leaves 4 --steps_root 6 \
               --steps_child 4 --steps_refine 2 --rounds 2 --bs 4 --log 2 --min_gain -1 --proj 16 --max_post_chars 200 --max_r 16
@@ -42,4 +42,7 @@ $PY "$T" jury --tiny --corpus aita_fake --tree aita_tree_rand.pt --out aita_jury
               --max_post_chars 200 --max_r 16 --min_regulars 1
 $PY "$T" compare --real aita_jury.perpost.npz --random aita_jury_rand.perpost.npz --out aita_compare.json
 $PY "$T" analyze --real aita_jury.perpost.npz --random aita_jury_rand.perpost.npz --out aita_analyze.json
+M="$R/attempt3-speaker-masks"   # speaker masks: GF(32) code checks and masking-correctness checks (tiny Qwen3, CPU)
+$PY "$M/gf32_masks.py" > /dev/null
+$PY "$M/check_masks.py"
 echo "smoke test OK (workdir: $D)"

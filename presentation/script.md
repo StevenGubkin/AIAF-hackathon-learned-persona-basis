@@ -1,52 +1,69 @@
-# Presentation script (REAL DATA)
+# Script: A Mirror, Not a Monolith (3-minute video)
 
-About 704 words, roughly 5.0 minutes at 140 words per minute.
-Every number cites an experiments record or repo file. Narration below is also in the deck's speaker notes (press N).
+Every number is real: attempt3-speaker-masks/runs/summary.json (analyze.py) and the voice-centred party effect in presentation/make_figs.py for try 3;
+attempt1-persona-basis/experiments/2026-12-08_1025_fixed-basis-fit-and-vote and attempt2-aita-tree/writeups/aita-tree-v1.md for tries 1 and 2.
+Speaker notes in presentation/deck.html (press N) hold the same text. About 366 words, about 2.6 minutes at 140 words/min, leaving time for the pause and animations. Slide 16 is a backup, not in the video.
 
-**Slide 1: Not One Voice, But Many: Can Diverse Personas Mirror Populations?** (~15 s)
+**Slide 1: A Mirror, Not a Monolith**
 
-> When should an AI act on its own judgment, and when should it hand the question to people? One reasonable answer: when people would disagree. We ran a small test of whether a model can tell.
+> Three tries at fitting humanity into one model.
 
-**Slide 2: Why: AI that trains AI** (~48 s)
+**Slide 2: The hunch**
 
-> Why does this matter? AI systems increasingly help train their successors: they generate the data, judge the outputs, write the feedback. Each of those is a judgment humans used to make, now taken at machine speed. Humans can't review every step, so the system has to know which judgments people would disagree on, and hand those back. The moon shot: instead of a shoggoth wearing a smiley-face mask, a model that is an explicit mirror of humanity, with voices you can inspect and a spread that matches the real spread of human views. A mirror also shows drift: if its picture of human opinion narrows toward one view, that's a warning sign.
+> My hunch: ask a model, you get one answer. Ask people, you get a distribution. One model should be able to hold that distribution, many real voices, each checkable against real people, so it can't quietly drift as it improves itself.
 
-**Slide 3: Distributions of human voices matter** (~24 s) (source: local corpus aggregates, eval posts with >= 20 verdicts (data/ stays private; only shares shown))
+**Slide 3: Try 1: Maximally diverse personas**
 
-> Ask a model a moral question and you get one answer: a point estimate. Ask a hundred people and you get a distribution. Sometimes it's tight: people agree, so the AI can decide on its own. Sometimes it's split down the middle, and the question should go to humans. We want models that know which is which.
+> Try one: sixteen personas, rewarded for being as different from each other as possible. As a jury, their mistakes were ninety percent correlated. Really just one voice. Diverse isn't human.
 
-**Slide 4: Invented diversity isn't real diversity** (~32 s) (source: experiments/2026-12-08_1025_fixed-basis-fit-and-vote; Nine Judges, Two Effective Votes; Kim et al. ICML 2025)
+**Slide 4: Try 2: A tree of real Reddit voices**
 
-> The obvious fix is to give one model many personas. It doesn't work. In our earlier run, sixteen soft-prompt personas, written by us and trained to differ, made almost perfectly correlated mistakes: about one point one independent voters out of sixteen. Published work finds nine frontier judges give about two effective votes. So we kept the same machinery but changed where the diversity comes from: each voice is learned from a real group of people.
+> Try two: real people. A tree of voices from twenty-four thousand Reddit commenters. Their disagreement flagged contested posts, but weakly, and it was mostly one dial: how harsh you are. One prompt for a whole group is too thin.
 
-**Slide 5: What we built** (~32 s) (source: kill criterion written in commit be6a86d, 2026-12-08 23:20 -03, before the run: `git show be6a86d`)
+**Slide 5: Try 3: One model, one voice per person**
 
-> Each voice is still a soft prompt on a frozen 7-billion-parameter model, but it's trained on the comments of a real group of people, not on a description we wrote. Two thousand Reddit regulars. The tree splits people and keeps a split only if each half predicts its own people's held-out comments better. The control is the same pipeline with people split at random. We wrote down the kill criterion the night before the run.
+> Try three: give each person their own weights.
 
-**Slide 6: The test** (~18 s)
+**Slide 6: Who said this?**
 
-> The test: two thousand held-out posts, each with at least twenty real verdicts. Each voice gives a verdict distribution. Does the disagreement between voices predict where people disagree, beyond what one voice's own uncertainty says, and beyond voices learned from random groups?
+> Who said this? [pause]
 
-**Slide 7: The tree finds real voices** (~23 s) (source: experiments/2026-12-09_1036_aita-tree-v1/results/tree.splits.json; followup compare_random4.log)
+**Slide 7: Who said this? (reveal)**
 
-> First: the tree finds real voices. Three of seven attempted splits passed. People the tree never saw are fit better by their own voice than by another one, and that beats the random control with a confidence interval well above zero. Almost all of it is in the verdict, not in writing style.
+> Left: a tiny model with Bernie Sanders' voice switched on. Right: the same model, no voice.
 
-**Slide 8: Real voices disagree where people do. Random voices don't.** (~18 s) (source: followup analyze_random4.log, compare_random4.log; v1 jury.log (beyond-root residual))
+**Slide 8: Each person is three lines**
 
-> Here's the headline. One voice's own uncertainty barely tracks where people disagree. Disagreement between the real voices does better, and adds to it. Disagreement between random-group voices tracks nothing. Real minus random is clearly above zero, so the kill criterion is passed.
+> How? Freeze the model and train one shared update. Each person switches on their own nine percent of every matrix: three parallel lines over a finite field. Two people share exactly zero or nine blocks, so a hundred voices run in one batch.
 
-**Slide 9: …and it is tiny** (~28 s) (source: noise ceiling: noise_ceiling.py; catch@20% and JSD: analyze_random4.log)
+**Slide 9: Trained on the Congressional Record**
 
-> And now the honest scale. Against what's achievable, half the crowd predicting the other half at 0.93, our bar is tiny. If you defer the 20 percent most-contested-looking posts, you catch 25 percent of the truly contested ones, versus 20 by chance. And a jury of random groups matches the overall spread of verdicts just as well. Mixing voices helps; it's where they disagree that's real.
+> The data: thirty years of the Congressional Record. A hundred members get a voice, a hundred are held out, and I oversampled the mavericks, who vote against their own party most.
 
-**Slide 10: What the voices learned: one harshness dial** (~29 s) (source: analyze_random4.log (PC1 share, interaction share); v1 jury.log (error corr 0.96, N_eff 1.03))
+**Slide 10: Each voice belongs to its owner**
 
-> What did the voices learn? Mostly one dial: how harsh you are. Clear-cut posts get the same verdict from everyone; borderline posts split harsh judges from lenient ones. That's a real fact about human disagreement, and random groups can't find it. But it's one dial, not a space of perspectives. The voices still make the same mistakes, and training noise is about as big as the signal.
+> On speeches the model never saw, ninety percent of members are picked out of a hundred by their own voice.
 
-**Slide 11: What would make it bigger** (~24 s) (source: writeups/aita-tree-v1.md, Next)
+**Slide 11: Ask the voices**
 
-> What would make it bigger? Voices with their own weights, because a soft prompt can only re-weight what the frozen model already does, which fits the one-dial finding. All nineteen thousand training people instead of two thousand. Several seeds per voice, since training noise is as big as the signal. And baselines we didn't get to.
+> Nobody told it anyone's party. Who says "millionaires and billionaires"? Bernie, second of a hundred. "Big government"? Ron Paul first, Barney Frank last.
 
-**Slide 12: Summary** (~10 s)
+**Slide 12: Party is a whisper**
 
-> To sum up: voices learned from real people disagree where people disagree, and random voices don't. The signal is real and small. Thanks.
+> Your own voice matters far more than your state, and your state more than your party. Party is a whisper.
+
+**Slide 13: Mavericks don't sound partisan**
+
+> But who is it quiet for? Loyal members sound like their party. The fifty most independent sound like neither, in both parties, even for members it never trained on. The mirror kept the mavericks.
+
+**Slide 14: Where this leaves the hunch**
+
+> My first tries blurred into one voice. This one kept a hundred real people, mavericks included. It's not distributional alignment yet: next, ask the voices questions and compare their spread to real people's. But now there's a mirror to check, after every round of self-improvement.
+
+**Slide 15: Whitman**
+
+> (Silent for three seconds.)
+
+**Slide 16: Backup: The geometry is free**
+
+> (Backup, for questions.) The finite-field structure costs nothing against random blocks, and shared blocks leak nothing between voices. Against a hundred LoRA adapters of the same total size, it fits much better. The trade-off: you can't train a new voice in isolation.

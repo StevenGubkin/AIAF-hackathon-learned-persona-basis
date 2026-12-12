@@ -5,3 +5,5 @@ scipy
 datasets   # only needed for the `pool` subcommand
 zstandard   # only for aita_corpus.py dump (.zst Reddit dumps)
 kaggle      # only for aita_corpus.py kaggle-download (optional; some versions also need `six`)
+duckdb      # only for attempt3 data prep (conspeak_census.py, defection.py)
+matplotlib  # only for figures

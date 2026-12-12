@@ -1,69 +1,92 @@
 <!DOCTYPE html>
-<!-- AITA jury deck. All numbers are real aggregates from experiments/2026-12-09_1036_aita-tree-v1 and
-     experiments/2026-12-09_1527_aita-tree-v1-followup (see script.md for sources). Arrow keys / click to move, N = notes. -->
+<!-- Mirroring-humanity deck. Try 3 numbers: attempt3-speaker-masks/runs/summary.json (analyze.py) and the voice-centred party effect in make_figs.py.
+     Arrow keys / click to move, N = notes. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Not One Voice, But Many: Can Diverse Personas Mirror Populations?</title>
+<title>A Mirror, Not a Monolith</title>
 <style>
-  :root { --text:#191919; --text2:#666; --blue:#257de0; --orange:#f47230; --green:#00b894; --gray:#9aa0a6; --grid:#e6e6e6; }
+  :root { --text:#191919; --text2:#666; --blue:#257de0; --red:#e8443a; --orange:#f47230; --green:#00b894; --grid:#e6e6e6; }
   html, body { margin:0; height:100%; background:#111; font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; }
   .stage { position:absolute; width:1600px; height:900px; left:50%; top:50%; transform-origin:center; background:#fff;
            color:var(--text); overflow:hidden; }
   .slide { position:absolute; inset:0; padding:80px 110px; box-sizing:border-box; display:none; flex-direction:column; }
   .slide.on { display:flex; }
-  h1 { font-size:76px; margin:0 0 24px; letter-spacing:-1px; line-height:1.1; }
-  h2 { font-size:54px; margin:0 0 34px; letter-spacing:-0.5px; }
+  h1 { font-size:84px; margin:0 0 24px; letter-spacing:-1px; }
+  h2 { font-size:56px; margin:0 0 36px; letter-spacing:-0.5px; }
   .sub { font-size:34px; color:var(--text2); line-height:1.4; }
-  .big { font-size:38px; line-height:1.45; margin:0; padding-left:40px; }
-  .big li { margin-bottom:20px; }
+  .center { text-align:center; }
   .fig { flex:1; display:flex; align-items:center; justify-content:center; min-height:0; }
   .fig img { max-width:100%; max-height:100%; }
-  .badge { position:absolute; top:28px; right:36px; font-size:22px; font-weight:700; padding:8px 16px; border-radius:6px;
-           color:var(--text2); border:2px solid var(--grid); }
   .counter { position:absolute; bottom:24px; right:36px; font-size:18px; color:#aaa; }
   .notes { display:none; position:absolute; left:0; right:0; bottom:0; background:rgba(25,25,25,.92); color:#fff;
            font-size:24px; line-height:1.45; padding:22px 40px; }
   body.shownotes .slide.on .notes { display:block; }
-  .tiles { display:flex; gap:36px; margin-top:20px; }
-  .tile { flex:1; border:2px solid var(--grid); border-radius:16px; padding:30px; }
-  .tile .n { font-size:66px; font-weight:700; color:var(--blue); font-variant-numeric:tabular-nums; }
-  .tile .l { font-size:27px; color:var(--text2); margin-top:10px; line-height:1.35; }
-  .tile.warn .n { color:var(--orange); }
-  .tile.dim .n { color:var(--text); }
-  .src { margin-top:auto; font-size:19px; color:var(--text2); font-style:italic; }
-  .closing { font-size:44px; line-height:1.45; max-width:1350px; }
-  .hl { background:#fff3cd; padding:0 6px; border-radius:4px; }
-
-  /* point estimate vs distribution */
-  .pe { display:flex; gap:60px; align-items:flex-start; margin-top:10px; }
-  .chat { flex:0 0 360px; }
-  .bubble { background:#f1f3f4; border-radius:22px; padding:22px 28px; font-size:30px; line-height:1.35; margin-bottom:18px; }
-  .bubble.me { background:var(--blue); color:#fff; margin-left:60px; }
-  .hists { flex:1; display:flex; gap:44px; }
-  .hist { flex:1; }
-  .hist h3 { font-size:28px; margin:0 0 6px; }
-  .hist .cap { font-size:21px; color:var(--text2); margin-bottom:16px; }
-  .bars { display:flex; align-items:flex-end; gap:10px; height:240px; border-bottom:2px solid var(--text2); }
-  .bars div { flex:1; background:var(--blue); border-radius:6px 6px 0 0; transform-origin:bottom; }
-  .slide.go .bars div { animation: rise .9s ease-out both .2s; }
-  @keyframes rise { from { transform:scaleY(0); } to { transform:scaleY(1); } }
-  .labs { display:flex; gap:10px; margin-top:8px; }
-  .labs span { flex:1; text-align:center; font-size:20px; color:var(--text2); }
-  .vals { display:flex; gap:10px; margin-bottom:6px; }
-  .vals span { flex:1; text-align:center; font-size:20px; color:var(--text); font-variant-numeric:tabular-nums; }
-  .verdict { margin-top:18px; font-size:28px; font-weight:700; }
-
-  /* compare table */
-  table.cmp { border-collapse:collapse; font-size:28px; width:100%; }
-  table.cmp th { text-align:left; font-size:24px; color:var(--text2); padding:10px 18px; border-bottom:2px solid var(--text2); }
-  table.cmp td { padding:14px 18px; border-bottom:1px solid var(--grid); vertical-align:top; line-height:1.3; }
-  table.cmp td:first-child { color:var(--text2); width:22%; }
-  table.cmp td.us { font-weight:600; }
-  table.tight td { padding:7px 14px; } table.tight td:first-child { width:38%; }
-
+  .foot { font-size:21px; color:var(--text2); margin-top:auto; font-style:italic; }
+  .D { color:var(--blue); } .R { color:var(--red); }
   @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
   .reveal { opacity:0; } .slide.go .reveal { animation: fadeIn .6s forwards var(--d, 1.2s); }
+
+  /* title grid */
+  .people { display:grid; grid-template-columns:repeat(25, 26px); gap:8px; margin-top:90px; }
+  .people span { width:26px; height:26px; border-radius:6px; opacity:0; }
+  .slide.go .people span { animation: fadeIn .3s forwards; }
+  .people span.me { outline:4px solid var(--text); outline-offset:2px; }
+
+  /* quotes */
+  .quotes { display:flex; gap:44px; margin-top:6px; }
+  .q { flex:1; border-radius:18px; padding:32px 36px; font-size:31px; line-height:1.42; background:#f4f5f6; }
+  .q .who { font-size:25px; font-weight:700; margin-top:24px; }
+  .q.bern { border:4px solid var(--blue); background:#fff; } .q.bern .who { color:var(--blue); }
+  .q .who.base { color:var(--text2); }
+
+  /* big statements */
+  .lines3 { font-size:54px; line-height:1.35; margin-top:30px; }
+  .lines3 div { margin-bottom:34px; }
+  .lines3 b { color:var(--blue); }
+
+  .eq { margin-top:70px; text-align:center; font-size:58px; }
+  .eq code { font-family:"SF Mono",Menlo,monospace; background:#f4f4f4; padding:14px 30px; border-radius:12px; }
+  .eq .k { color:var(--blue); }
+
+  .tiles { display:flex; gap:40px; margin-top:30px; }
+  .tile { flex:1; border:2px solid var(--grid); border-radius:16px; padding:34px; }
+  .tile .n { font-size:72px; font-weight:700; color:var(--blue); }
+  .tile .l { font-size:28px; color:var(--text2); margin-top:10px; line-height:1.35; }
+  .tile.o .n { color:var(--orange); } .tile.k .n { color:var(--text); }
+
+  .hero { font-size:260px; font-weight:800; color:var(--blue); line-height:1; text-align:center; margin-top:40px; font-variant-numeric:tabular-nums; }
+  .hero-l { font-size:44px; text-align:center; margin-top:10px; }
+  .hero-s { font-size:30px; color:var(--text2); text-align:center; margin-top:26px; }
+
+  table.ph { border-collapse:collapse; font-size:36px; width:100%; margin-top:10px; }
+  table.ph th { text-align:left; font-size:24px; color:var(--text2); font-weight:600; padding:10px 18px; border-bottom:2px solid var(--text2); }
+  table.ph td { padding:24px 18px; border-bottom:1px solid var(--grid); }
+  table.ph td:first-child { font-weight:700; }
+  table.ph td.rank { font-size:44px; font-weight:800; text-align:center; }
+
+  .hbars { margin-top:40px; display:flex; flex-direction:column; gap:40px; }
+  .hb { display:flex; align-items:center; gap:30px; font-size:34px; }
+  .hb .lab { flex:0 0 470px; text-align:right; }
+  .hb .track { flex:1; position:relative; height:60px; }
+  .hb .bar { height:60px; border-radius:0 8px 8px 0; background:var(--blue); width:0; }
+  .slide.go .hb .bar { animation: grow 1.1s ease-out forwards; animation-delay:var(--d); }
+  @keyframes grow { to { width:var(--w); } }
+  .hb .val { font-size:30px; color:var(--text2); margin-left:16px; white-space:nowrap; position:absolute; top:12px; left:calc(var(--w) + 4px); opacity:0; }
+  .slide.go .hb .val { animation: fadeIn .4s forwards; animation-delay:calc(var(--d) + 1s); }
+
+  .closing { font-size:42px; line-height:1.45; max-width:1350px; }
+  .epi { font-size:52px; line-height:1.45; margin:0 80px; font-style:italic; }
+  .epi-src { font-size:28px; color:var(--text2); margin:36px 80px 0; text-align:right; }
+
+  .attempt { display:flex; flex-direction:column; gap:26px; margin-top:6px; }
+  .attempt .row { display:flex; gap:30px; align-items:baseline; }
+  .attempt .k { flex:0 0 190px; font-size:30px; font-weight:800; color:var(--text2); text-transform:uppercase; letter-spacing:1px; }
+  .attempt .v { font-size:33px; line-height:1.38; }
+  .attempt .row.lesson .k { color:var(--blue); } .attempt .row.lesson .v { font-weight:700; }
+  .tag { display:inline-block; font-size:24px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:#fff;
+         background:var(--text2); border-radius:8px; padding:6px 14px; margin-bottom:18px; align-self:flex-start; }
+  .tag.win { background:var(--blue); }
 </style>
 </head>
 <body>
@@ -71,175 +94,191 @@
 
 <!-- 1 -->
 <section class="slide">
-  <h1 style="margin-top:200px">Not One Voice, But Many:<br>Can Diverse Personas Mirror Populations?</h1>
-  <div class="sub">Voices learned from real r/AmItheAsshole commenters, tested against random ones</div>
-  <div class="sub" style="margin-top:46px;font-size:26px">Steven Gubkin · AI Alignment Hackathon in Brazil · AI Alignment Foundation</div>
-  <div class="notes">When should an AI act on its own judgment, and when should it hand the question to people? One reasonable answer: when people would disagree. We ran a small test of whether a model can tell.</div>
+  <div class="people" id="people"></div>
+  <h1 style="margin-top:60px">A Mirror, Not a Monolith</h1>
+  <div class="sub">Three tries at fitting humanity into one model</div>
+  <div class="sub" style="margin-top:50px;font-size:26px">Steven Gubkin · AI Alignment Hackathon in Brazil · AI Alignment Foundation</div>
+  <div class="notes">Three tries at fitting humanity into one model.</div>
 </section>
 
-<!-- 1b -->
+<!-- hunch -->
 <section class="slide">
-  <h2>Why: AI that trains AI</h2>
-  <ul class="big" style="font-size:33px">
-    <li>AI systems increasingly help train their successors: they generate the data, judge the outputs, write the feedback</li>
-    <li>Each of those judgments is a step humans used to make, now taken at machine speed</li>
-    <li>Humans can't review every step. The system has to know <b>which judgments people would disagree on</b>, and hand those back</li>
-    <li><b>The moon shot:</b> instead of a shoggoth with a smiley-face mask, an explicit <b>mirror of humanity</b>: voices you can inspect, whose spread matches the real spread of human views</li>
-    <li>A mirror also shows drift: if its picture of human opinion narrows toward one view, that is a warning sign</li>
-  </ul>
-  <div class="notes">Why does this matter? AI systems increasingly help train their successors: they generate the data, judge the outputs, write the feedback. Each of those is a judgment humans used to make, now taken at machine speed. Humans can't review every step, so the system has to know which judgments people would disagree on, and hand those back. The moon shot: instead of a shoggoth wearing a smiley-face mask, a model that is an explicit mirror of humanity, with voices you can inspect and a spread that matches the real spread of human views. A mirror also shows drift: if its picture of human opinion narrows toward one view, that's a warning sign.</div>
+  <h2>The hunch</h2>
+  <div class="lines3">
+    <div>Ask a model, you get <b>one answer</b>. Ask people, you get <b>a distribution</b>.</div>
+    <div class="reveal" style="--d:1s">One model should be able to hold that distribution: many real voices, not their average.</div>
+    <div class="reveal" style="--d:2s">And it should be <b>checkable against real people</b>, so it can't drift as the model improves itself.</div>
+  </div>
+  <div class="notes">My hunch: ask a model, you get one answer. Ask people, you get a distribution. One model should be able to hold that distribution, many real voices, each checkable against real people, so it can't quietly drift as it improves itself.</div>
+</section>
+
+<!-- attempt 1 -->
+<section class="slide">
+  <div class="tag">Try 1</div>
+  <h2>Maximally diverse personas</h2>
+  <div class="attempt">
+    <div class="row"><div class="k">Tried</div><div class="v">16 soft-prompt personas on Olmo-3 7B, trained on human-written chats (OpenAssistant), pushed apart by a log-det diversity bonus.</div></div>
+    <div class="row"><div class="k">Got</div><div class="v">Diverse on paper. As a jury, their mistakes correlated 0.9: about <b>one</b> effective voice. Diversity made voting worse, not better.</div></div>
+    <div class="row lesson reveal" style="--d:0.6s"><div class="k">Lesson</div><div class="v">Diverse isn't human. Tie each voice to real people.</div></div>
+  </div>
+  <div class="foot">attempt1-persona-basis/experiments/2026-12-08_1025_fixed-basis-fit-and-vote</div>
+  <div class="notes">Try one: sixteen personas, rewarded for being as different from each other as possible. As a jury, their mistakes were ninety percent correlated. Really just one voice. Diverse isn't human.</div>
+</section>
+
+<!-- attempt 2 -->
+<section class="slide">
+  <div class="tag">Try 2</div>
+  <h2>A tree of real Reddit voices</h2>
+  <div class="attempt">
+    <div class="row"><div class="k">Tried</div><div class="v">Soft-prompt voices grown as a tree from 24,000 real r/AmItheAsshole commenters; a split was kept only if it held up on new people.</div></div>
+    <div class="row"><div class="k">Got</div><div class="v">4 real voices. Their disagreement flagged contested posts better than random groups did, but weakly (rank correlation +0.12 against a 0.93 ceiling), and it was mostly <b>one harshness dial</b>.</div></div>
+    <div class="row lesson reveal" style="--d:0.6s"><div class="k">Lesson</div><div class="v">A prompt for a group is too thin. Give each person their own weights.</div></div>
+  </div>
+  <div class="foot">attempt2-aita-tree/writeups/aita-tree-v1.md</div>
+  <div class="notes">Try two: real people. A tree of voices from twenty-four thousand Reddit commenters. Their disagreement flagged contested posts, but weakly, and it was mostly one dial: how harsh you are. One prompt for a whole group is too thin.</div>
+</section>
+
+<!-- attempt 3 -->
+<section class="slide" style="justify-content:center">
+  <div class="tag win">Try 3</div>
+  <h1 style="font-size:76px">One model, one voice per person</h1>
+  <div class="sub">100 members of Congress, each with their own slice of the weights</div>
+  <div class="notes">Try three: give each person their own weights.</div>
 </section>
 
 <!-- 2 -->
 <section class="slide">
-  <div class="badge">REAL DATA · r/AmItheAsshole</div>
-  <h2><i>Distributions</i> of human voices matter</h2>
-  <div class="pe">
-    <div class="hists">
-      <div class="hist">
-        <h3>Consensus</h3><div class="cap">38% of posts: one verdict gets ≥ 90%</div>
-        <div class="vals"><span>96%</span><span>1%</span><span>1%</span><span>1%</span><span>1%</span></div>
-        <div class="bars"><div data-h="96"></div><div data-h="1.3"></div><div data-h="0.7"></div><div data-h="0.8"></div><div data-h="1.3"></div></div>
-        <div class="labs"><span>NTA</span><span>YTA</span><span>ESH</span><span>NAH</span><span>INFO</span></div>
-        <div class="verdict" style="color:var(--blue)">→ people agree: the AI can decide</div>
+  <h2>Who said this?</h2>
+  <div class="quotes">
+    <div class="q">"Mr. President, let me be clear: I do not believe that in America, at a time of unprecedented economic crisis, the federal
+      government must provide massive bailouts to the wealthiest people and corporations in America. Let me be very clear&hellip;"
       </div>
-      <div class="hist">
-        <h3>Contested</h3><div class="cap">3% of posts: NTA and YTA each 35–55%</div>
-        <div class="vals"><span>44%</span><span>43%</span><span>5%</span><span>4%</span><span>4%</span></div>
-        <div class="bars"><div data-h="43.5"></div><div data-h="43.1"></div><div data-h="5.1"></div><div data-h="4.3"></div><div data-h="3.9"></div></div>
-        <div class="labs"><span>NTA</span><span>YTA</span><span>ESH</span><span>NAH</span><span>INFO</span></div>
-        <div class="verdict" style="color:var(--orange)">→ people split: ask them</div>
+    <div class="q">"Mr. President, let me be clear: I'm a student who is studying for the SAT, and I have been trying to solve these
+      problems for a while. However, I'm struggling with the questions that involve the number 30&hellip;"
       </div>
-    </div>
   </div>
-  <div class="src">Average verdict shares among real commenters, 13,591 posts (2023–24) with ≥ 20 verdicts.</div>
-  <div class="notes">Ask a model a moral question and you get one answer: a point estimate. Ask a hundred people and you get a distribution. Sometimes it's tight: people agree, so the AI can decide on its own. Sometimes it's split down the middle, and the question should go to humans. We want models that know which is which.</div>
+    <div class="notes">Who said this? [pause]</div>
 </section>
 
-<!-- 3 -->
+<!-- 2b reveal -->
 <section class="slide">
-  <h2>Invented diversity isn't real diversity</h2>
-  <div class="tiles" style="margin-top:30px">
-    <div class="tile warn"><div class="n">0.87–0.96</div><div class="l">error correlation between 16 soft-prompt personas we wrote and trained to differ (our previous run)</div></div>
-    <div class="tile warn"><div class="n">≈ 1.1</div><div class="l">effectively independent voters, out of 16</div></div>
-    <div class="tile warn"><div class="n">≈ 2</div><div class="l">effective votes from nine frontier-model judges (published work)</div></div>
+  <h2>Who said this?</h2>
+  <div class="quotes">
+    <div class="q bern">"Mr. President, let me be clear: I do not believe that in America, at a time of unprecedented economic crisis, the federal
+      government must provide massive bailouts to the wealthiest people and corporations in America. Let me be very clear&hellip;"
+      <div class="who">Our model's version of Bernie Sanders</div></div>
+    <div class="q">"Mr. President, let me be clear: I'm a student who is studying for the SAT, and I have been trying to solve these
+      problems for a while. However, I'm struggling with the questions that involve the number 30&hellip;"
+      <div class="who base">The base model</div></div>
   </div>
-  <div class="sub" style="margin-top:56px">Personas we make up, even when trained to differ, make one network's mistakes.<br>
-    <b style="color:var(--text)">So: the same soft-prompt machinery, but each voice learned from a real group of people.</b></div>
-  <div class="src">Ours: experiments/2026-12-08_1025_fixed-basis-fit-and-vote. Published: "Nine Judges, Two Effective Votes" (2026); Kim et al., ICML 2025.</div>
-  <div class="notes">The obvious fix is to give one model many personas. It doesn't work. In our earlier run, sixteen soft-prompt personas, written by us and trained to differ, made almost perfectly correlated mistakes: about one point one independent voters out of sixteen. Published work finds nine frontier judges give about two effective votes. So we kept the same machinery but changed where the diversity comes from: each voice is learned from a real group of people.</div>
+  <div class="foot">Qwen3-0.6B, same prompt, sampled. The model was never told a name. It learned from his floor speeches.</div>
+  <div class="notes">Left: a tiny model with Bernie Sanders' voice switched on. Right: the same model, no voice.</div>
 </section>
 
 <!-- 5 -->
 <section class="slide">
-  <h2>What we built</h2>
-  <ul class="big">
-    <li>Each <b>voice</b>: a soft prompt on frozen Olmo-3 7B, trained on <b>a real group's comments</b>, not on a description we wrote</li>
-    <li>2,000 regular r/AmItheAsshole commenters (2023–24)</li>
-    <li>A tree grown by splitting people; a split is kept only if each half predicts <b>its own people's held-out comments</b> better</li>
-    <li><b>Control:</b> the same pipeline with people split at random (matched at 4 voices)</li>
-    <li>Kill criterion written down the night before the run: real-minus-random clearly above 0</li>
-  </ul>
-  <div class="notes">Each voice is still a soft prompt on a frozen 7-billion-parameter model, but it's trained on the comments of a real group of people, not on a description we wrote. Two thousand Reddit regulars. The tree splits people and keeps a split only if each half predicts its own people's held-out comments better. The control is the same pipeline with people split at random. We wrote down the kill criterion the night before the run.</div>
+  <h2>Each person is three lines</h2>
+  <div class="fig" style="flex:0 0 auto"><img src="fig_codes.png" style="height:470px"></div>
+  <div class="sub center" style="font-size:29px;margin-top:22px">One shared update &Delta;; each voice switches on 9% of every matrix: 3 lines over GF(32).<br>Two voices share exactly 0 or 9 blocks, so <b>100 voices run in one batch</b>.</div>
+  <div class="notes">How? Freeze the model and train one shared update. Each person switches on their own nine percent of every matrix: three parallel lines over a finite field. Two people share exactly zero or nine blocks, so a hundred voices run in one batch.</div>
 </section>
 
 <!-- 6 -->
 <section class="slide">
-  <h2>The test</h2>
-  <ul class="big">
-    <li>2,000 held-out posts with ≥ 20 real verdicts each; 470 contested (no verdict above 70%)</li>
-    <li>Each voice gives a distribution over verdicts</li>
-    <li>Question: does <b>disagreement between voices</b> predict where <b>people</b> disagree,
-      <ul style="font-size:34px;margin-top:12px"><li>beyond one voice's own uncertainty?</li><li>beyond voices learned from random groups?</li></ul></li>
-  </ul>
-  <div class="notes">The test: two thousand held-out posts, each with at least twenty real verdicts. Each voice gives a verdict distribution. Does the disagreement between voices predict where people disagree, beyond what one voice's own uncertainty says, and beyond voices learned from random groups?</div>
+  <h2>Trained on the Congressional Record</h2>
+  <div class="tiles">
+    <div class="tile"><div class="n">100</div><div class="l">members with a voice, 1995&ndash;2024. 100 more held out.</div></div>
+    <div class="tile k"><div class="n">0.4M</div><div class="l">tokens of floor speeches each. Tested on their latest speeches, never trained on.</div></div>
+    <div class="tile o"><div class="n">50</div><div class="l">most independent members oversampled, by how often they vote against their party.</div></div>
+  </div>
+  <div class="foot">ConSpeak (public domain); party-line votes from Voteview. Balanced by party, chamber and independence.</div>
+  <div class="notes">The data: thirty years of the Congressional Record. A hundred members get a voice, a hundred are held out, and I oversampled the mavericks, who vote against their own party most.</div>
 </section>
 
 <!-- 7 -->
 <section class="slide">
-  <div class="badge">REAL DATA</div>
-  <h2>The tree finds real voices</h2>
-  <div class="tiles">
-    <div class="tile dim"><div class="n">3 of 7</div><div class="l">attempted splits passed the held-out test (random splits: ≈ 0 gain)</div></div>
-    <div class="tile"><div class="n">+0.061</div><div class="l">nats/comment: brand-new people fit better by their own voice than another (random voices: +0.018)</div></div>
-    <div class="tile"><div class="n">+0.043</div><div class="l">real minus random, 95% CI [+0.031, +0.056]</div></div>
-  </div>
-  <div class="sub" style="margin-top:44px;font-size:30px">Almost all of it is in the verdict, not in how the reasons are written.</div>
-  <div class="src">4,891 held-out people never seen in training. experiments/2026-12-09_1527_aita-tree-v1-followup.</div>
-  <div class="notes">First: the tree finds real voices. Three of seven attempted splits passed. People the tree never saw are fit better by their own voice than by another one, and that beats the random control with a confidence interval well above zero. Almost all of it is in the verdict, not in writing style.</div>
+  <h2>Each voice belongs to its owner</h2>
+  <div class="hero" data-count="90" data-from="1">90%</div>
+  <div class="hero-l">of members are picked out of 100 by their own voice</div>
+  <div class="hero-s">Chance: 1%. Top 5: 98%.</div>
+  <div class="notes">On speeches the model never saw, ninety percent of members are picked out of a hundred by their own voice.</div>
 </section>
 
 <!-- 8 -->
 <section class="slide">
-  <div class="badge">REAL DATA · headline</div>
-  <h2>Real voices disagree where people do. Random voices don't.</h2>
-  <div class="fig"><img src="fig_headline.svg" alt="Spearman with real disagreement: one voice +0.08, real voices +0.12, random voices -0.04"></div>
-  <div class="sub" style="font-size:28px">Real minus random: <b style="color:var(--text)">+0.16 [+0.09, +0.22]</b>. Adds to one voice's uncertainty: +0.12 [+0.08, +0.16].</div>
-  <div class="notes">Here's the headline. One voice's own uncertainty barely tracks where people disagree. Disagreement between the real voices does better, and adds to it. Disagreement between random-group voices tracks nothing. Real minus random is clearly above zero, so the kill criterion is passed.</div>
+  <h2>Ask the voices</h2>
+  <table class="ph">
+    <tr><th>"Mr. President, the problem is that the&hellip;"</th><th>Most likely voices</th><th style="text-align:center">Sanders</th></tr>
+    <tr><td>millionaires and billionaires</td><td class="D">Andrews, Sanders, Schakowsky</td><td class="rank">2<span style="font-size:24px;color:var(--text2)"> /100</span></td></tr>
+    <tr><td>pro-life movement</td><td class="R">Chris Smith, Steve King, Foxx</td><td class="rank">53</td></tr>
+    <tr><td>big government</td><td><span class="R">Ron Paul, DeLay, Price</span></td><td class="rank">91</td></tr>
+  </table>
+  <div class="foot">Probability of each phrase under each of the 100 voices. Last on "big government": Barney Frank.</div>
+  <div class="notes">Nobody told it anyone's party. Who says "millionaires and billionaires"? Bernie, second of a hundred. "Big government"? Ron Paul first, Barney Frank last.</div>
 </section>
 
 <!-- 9 -->
 <section class="slide">
-  <div class="badge">REAL DATA · the honest scale</div>
-  <h2>…and it is tiny</h2>
-  <div class="fig"><img src="fig_ceiling.svg" alt="Same bars against the noise ceiling of 0.93"></div>
-  <div class="tiles" style="margin-top:0;gap:28px">
-    <div class="tile warn" style="padding:16px 24px"><div class="n" style="font-size:40px">≈ 25% vs 20%</div><div class="l">of contested posts caught when deferring 20% of posts, vs picking at random</div></div>
-    <div class="tile warn" style="padding:16px 24px"><div class="n" style="font-size:40px">no better</div><div class="l">a random-group jury matches the overall verdict spread as well or slightly better</div></div>
+  <h2>Party is a whisper</h2>
+  <div class="sub">How much better a voice fits a member's speeches (nats per token):</div>
+  <div class="hbars">
+    <div class="hb"><div class="lab">their own voice</div><div class="track"><div class="bar" style="--w:92%;--d:.2s"></div><span class="val" style="--w:92%;--d:.2s">0.12</span></div></div>
+    <div class="hb"><div class="lab">a same-state voice</div><div class="track"><div class="bar" style="--w:4.6%;--d:1.2s"></div><span class="val" style="--w:4.6%;--d:1.2s">0.006</span></div></div>
+    <div class="hb"><div class="lab">a same-party voice</div><div class="track"><div class="bar" style="--w:1.3%;--d:2.2s"></div><span class="val" style="--w:1.3%;--d:2.2s">0.002</span></div></div>
   </div>
-  <div class="notes">And now the honest scale. Against what's achievable, half the crowd predicting the other half at 0.93, our bar is tiny. If you defer the 20 percent most-contested-looking posts, you catch 25 percent of the truly contested ones, versus 20 by chance. And a jury of random groups matches the overall spread of verdicts just as well. Mixing voices helps; it's where they disagree that's real.</div>
+  <div class="sub" style="margin-top:50px">Own voice: <b>0.12</b>. Speech is who you are, then where you're from, then your party.</div>
+  <div class="notes">Your own voice matters far more than your state, and your state more than your party. Party is a whisper.</div>
 </section>
 
 <!-- 10 -->
 <section class="slide">
-  <div class="badge">REAL DATA + schematic</div>
-  <h2>What the voices learned: one harshness dial</h2>
-  <svg viewBox="0 0 1380 300" style="width:100%;margin-top:6px" font-family="-apple-system, Helvetica Neue, Arial" font-size="24">
-    <line x1="60" y1="190" x2="1320" y2="190" stroke="#191919" stroke-width="3"/>
-    <text x="60" y="240" fill="#666">looks fine</text><text x="1320" y="240" fill="#666" text-anchor="end">looks bad</text>
-    <text x="690" y="285" fill="#666" text-anchor="middle">how the poster's behaviour looks (schematic)</text>
-    <g stroke="#257de0" stroke-width="5"><line x1="560" y1="150" x2="560" y2="230"/><line x1="640" y1="150" x2="640" y2="230"/><line x1="720" y1="150" x2="720" y2="230"/><line x1="800" y1="150" x2="800" y2="230"/></g>
-    <text x="680" y="135" fill="#257de0" text-anchor="middle" font-weight="700">4 voices' YTA thresholds: harsh ← → lenient</text>
-    <g font-weight="700" text-anchor="middle">
-      <circle cx="220" cy="190" r="16" fill="#191919"/><text x="220" y="70">clear-cut post</text><text x="220" y="100" fill="#257de0" font-weight="400">all say NTA</text>
-      <circle cx="680" cy="190" r="16" fill="#f47230"/><text x="680" y="40" fill="#f47230">borderline post: the voices split</text>
-      <circle cx="1150" cy="190" r="16" fill="#191919"/><text x="1150" y="70">clear-cut post</text><text x="1150" y="100" fill="#257de0" font-weight="400">all say YTA</text>
-    </g>
-  </svg>
-  <div class="tiles" style="margin-top:20px">
-    <div class="tile dim"><div class="n" style="font-size:54px">76%</div><div class="l">of how the real voices differ lies on one axis (random: 50%)</div></div>
-    <div class="tile warn"><div class="n" style="font-size:54px">0.96</div><div class="l">error correlation between voices: ≈ 1.03 independent voters</div></div>
-    <div class="tile warn"><div class="n" style="font-size:54px">≈ signal</div><div class="l">random voices pick up leans from training noise alone</div></div>
-  </div>
-  <div class="notes">What did the voices learn? Mostly one dial: how harsh you are. Clear-cut posts get the same verdict from everyone; borderline posts split harsh judges from lenient ones. That's a real fact about human disagreement, and random groups can't find it. But it's one dial, not a space of perspectives. The voices still make the same mistakes, and training noise is about as big as the signal.</div>
-</section>
-
-<!-- 11 -->
-<section class="slide">
-  <h2>What would make it bigger</h2>
-  <ul class="big">
-    <li><b>Voices with their own weights</b> (e.g. LoRA): a soft prompt can only re-weight what the frozen model already does, which fits "one dial"</li>
-    <li><b>All 19,510 training people</b>, not 2,000: do more splits pass with more data?</li>
-    <li><b>Several seeds per voice</b>: training noise is about as big as the signal</li>
-    <li><b>Baselines we skipped</b>: a trained probe for contestedness; an instruct model asked for a distribution</li>
-  </ul>
-  <div class="notes">What would make it bigger? Voices with their own weights, because a soft prompt can only re-weight what the frozen model already does, which fits the one-dial finding. All nineteen thousand training people instead of two thousand. Several seeds per voice, since training noise is as big as the signal. And baselines we didn't get to.</div>
+  <h2>Mavericks don't sound partisan</h2>
+  <div class="fig"><img src="fig_party.png"></div>
+  <div class="sub center" style="font-size:28px">Loyal members sound like their party. The most independent sound like neither. &rho; = &minus;0.25 [&minus;0.38, &minus;0.11]</div>
+  <div class="notes">But who is it quiet for? Loyal members sound like their party. The fifty most independent sound like neither, in both parties, even for members it never trained on. The mirror kept the mavericks.</div>
 </section>
 
 <!-- 12 -->
 <section class="slide">
-  <h2 style="margin-top:160px">Summary</h2>
-  <div class="closing">Disagreement between voices learned from real people carries a real, small signal about where people disagree, and voices learned from random groups carry none.</div>
-  <div class="notes">To sum up: voices learned from real people disagree where people disagree, and random voices don't. The signal is real and small. Thanks.</div>
+  <h2>Where this leaves the hunch</h2>
+  <div class="closing">Two tries gave me voices that blurred into one. This one kept <b>100 distinct real people</b>, and <b>kept the mavericks</b>.<br><br>
+    It isn't distributional alignment yet: next is asking the voices questions and checking their spread against how real people split.
+    But now there's a mirror to check, after every round of self-improvement.</div>
+  <div class="foot" style="font-size:22px">Caveats: a 0.6B model that invents facts; one seed; Congress only; voices tested on fit to speeches, not yet on opinions. Generations are synthetic, not quotes.</div>
+  <div class="notes">My first tries blurred into one voice. This one kept a hundred real people, mavericks included. It's not distributional alignment yet: next, ask the voices questions and compare their spread to real people's. But now there's a mirror to check, after every round of self-improvement.</div>
 </section>
 
-<div class="counter" id="counter"></div>
+<!-- 11 -->
+<section class="slide">
+  <div class="tag">Backup</div>
+  <h2>The geometry is free</h2>
+  <div class="tiles">
+    <div class="tile"><div class="n">tie</div><div class="l">with random blocks. Structure costs nothing.</div></div>
+    <div class="tile k"><div class="n">0</div><div class="l">crosstalk: sharing 9 blocks leaks nothing.</div></div>
+    <div class="tile o"><div class="n">+0.11</div><div class="l">nats/token better fit than 100 LoRAs of the same total size.</div></div>
+  </div>
+  <div class="foot">Trade-off: voices are entangled; training a new voice touches blocks that 9 others use. LoRA voices are slightly more distinct (+0.03).</div>
+  <div class="notes">(Backup, for questions.) The finite-field structure costs nothing against random blocks, and shared blocks leak nothing between voices. Against a hundred LoRA adapters of the same total size, it fits much better. The trade-off: you can't train a new voice in isolation.</div>
+</section>
+
 </div>
+<div class="counter" id="counter"></div>
 <script>
-  // ---- navigation ----
+  // title grid: the 100 trained members, Democratic caucus then Republican; Sanders outlined
+  const CAUCUS = "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR";
+  const ppl = document.getElementById("people");
+  [...CAUCUS].forEach((c, j) => { const s = document.createElement("span");
+    s.style.background = c === "D" ? "var(--blue)" : "var(--red)"; s.style.animationDelay = (j * 12) + "ms";
+    if (j === 37) s.className = "me"; ppl.appendChild(s); });
+  let timers = [];
+  function countUp(el) {
+    const a = +el.dataset.from, b = +el.dataset.count, t0 = performance.now(), dur = 1300;
+    const step = now => { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(a + (b - a) * e) + "%"; if (k < 1) requestAnimationFrame(step); };
+    el.textContent = a + "%"; timers.push(setTimeout(() => requestAnimationFrame(step), 400));
+  }
+  function onEnter(sl) { timers.forEach(clearTimeout); timers = []; sl.querySelectorAll("[data-count]").forEach(countUp); }
   const slides = [...document.querySelectorAll('.slide')]; let i = 0;
-  document.querySelectorAll(".bars div").forEach(b => b.style.height = Math.max(2, b.dataset.h * 2.4) + "px");
-  function onEnter(sl) {}
   function show(n) { i = Math.max(0, Math.min(slides.length - 1, n));
     slides.forEach((s, j) => { s.classList.toggle('on', j === i); s.classList.remove('go'); });
     void slides[i].offsetWidth; slides[i].classList.add('go'); onEnter(slides[i]);
