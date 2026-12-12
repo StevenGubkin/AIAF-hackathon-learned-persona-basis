@@ -2,7 +2,7 @@
 
 Every number is real: attempt3-speaker-masks/runs/summary.json (analyze.py) and the voice-centred party effect in presentation/make_figs.py for try 3;
 attempt1-persona-basis/experiments/2026-12-08_1025_fixed-basis-fit-and-vote and attempt2-aita-tree/writeups/aita-tree-v1.md for tries 1 and 2.
-Speaker notes in presentation/deck.html (press N to open them in a separate window) hold the same text. About 377 words, about 2.7 minutes at 140 words/min, leaving time for the pause and animations. Slide 15 is a backup, not in the video.
+Speaker notes in presentation/deck.html (press N to open them in a separate window) hold the same text. About 354 words, about 2.5 minutes at 140 words/min, leaving time for the pause and animations. Slide 14 is a backup, not in the video.
 
 **Slide 1: A Mirror, Not a Monolith**
 
@@ -44,22 +44,18 @@ Speaker notes in presentation/deck.html (press N to open them in a separate wind
 
 > On speeches the model never saw, ninety percent of members are picked out of a hundred by their own voice.
 
-**Slide 11: Ask the voices**
-
-> Nobody told it anyone's party. Who says "millionaires and billionaires"? Bernie, second of a hundred. "Big government"? Ron Paul first, Barney Frank last.
-
-**Slide 12: Party is a whisper**
+**Slide 11: Party is a whisper**
 
 > Your own voice matters far more than your state, and your state more than your party. Party is a whisper.
 
-**Slide 13: Mavericks don't sound partisan**
+**Slide 12: Mavericks don't sound partisan**
 
 > But who is it quiet for? Loyal members sound like their party. The fifty most independent sound like neither, in both parties, even for members it never trained on. The mirror kept the mavericks.
 
-**Slide 14: Where this leaves the hunch**
+**Slide 13: Where this leaves the hunch**
 
 > My first tries blurred into one voice. This one kept a hundred real people, mavericks included. It's not distributional alignment yet: next, ask the voices questions and compare their spread to real people's. But now there's a mirror to check, after every round of self-improvement.
 
-**Slide 15: Backup: The geometry is free**
+**Slide 14: Backup: The geometry is free**
 
 > (Backup, for questions.) The finite-field structure costs nothing against random blocks, and shared blocks leak nothing between voices. Against a hundred LoRA adapters of the same total size, it fits much better. The trade-off: you can't train a new voice in isolation.
