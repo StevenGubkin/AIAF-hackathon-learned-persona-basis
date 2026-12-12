@@ -1,7 +1,7 @@
 # Can a jury of learned voices tell consensus from controversy? A first test on r/AmItheAsshole
 
 *2026-12-09. Runs: `experiments/2026-12-09_1036_aita-tree-v1` and
-`experiments/2026-12-09_1527_aita-tree-v1-followup` (run on B200 GPUs provided by Rocky Sison). All numbers are aggregates; 95%
+`experiments/2026-12-09_1527_aita-tree-v1-followup`. All numbers are aggregates; 95%
 intervals are bootstraps over posts (or over held-out people where stated). There are two random-groups controls: v1's with
 8 leaves, and a follow-up matched to the real tree's 4 leaves (the fair comparison).*
 

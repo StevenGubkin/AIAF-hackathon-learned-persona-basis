@@ -12,7 +12,7 @@ The request's steps at `54b9a23` (the jury resubmissions at the same commit), on
 
 | step | Slurm | node | wall-clock | peak GPU memory |
 |---|---|---|---|---|
-| Kaggle download (CPU), Rocky's token | 27053 | b200-0 | 19 min 15 s | - |
+| Kaggle download (CPU) | 27053 | b200-0 | 19 min 15 s | - |
 | `./run_smoke.sh` (CPU) | 27056 | b200-0 | 14 min 55 s -> `smoke test OK` | - |
 | 0. `aita_corpus.py dump` (CPU, 2023-01-01 to 2025-01-01) | 27069 | b200-0 | 28 min 1 s | - |
 | 1. pilot tree | 27070 | b200-0 | 5 min 50 s | 88.6 GB |

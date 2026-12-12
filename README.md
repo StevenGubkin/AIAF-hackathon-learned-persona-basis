@@ -40,4 +40,4 @@ Try 2 uses real Reddit users' text. The data, the corpus, every `tree*.pt` (maps
 MIT (`LICENSE`). Tries 1 and 2 build on [OzAmram/psm-mixture-test](https://github.com/OzAmram/psm-mixture-test) (MIT,
 Copyright (c) 2026 Oz Amram), used with the author's agreement and not vendored. Data for try 3: ConSpeak
 ([Harvard Dataverse doi:10.7910/DVN/5BYHIV](https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/5BYHIV), CC0)
-and [Voteview](https://voteview.com). Compute: B200 GPUs provided by Rocky Sison (tries 1 and 2); a rented Runpod A100 (try 3).
+and [Voteview](https://voteview.com).

@@ -86,5 +86,3 @@ interference (Ansell et al. 2022), and finite-geometry codes in LDPC design (Kou
 soft prompts for annotators (Li et al. 2023) and annotator-disagreement modelling (Davani et al. 2022) informed try 2; try 1
 builds on Oz Amram's psm-mixture-test. What is new here is designed, exactly-overlapping per-person weight codes with balanced
 batched serving, applied to real people and tested for whether independent voices survive.
-
-*Compute: B200 GPUs provided by Rocky Sison (tries 1-2); a rented Runpod A100 (try 3).*

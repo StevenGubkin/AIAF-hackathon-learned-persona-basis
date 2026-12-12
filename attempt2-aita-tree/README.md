@@ -64,5 +64,3 @@ python aita_tree.py analyze --real jury.perpost.npz --random jury_random4.perpos
 `--max_leaves 4`. Every command uses seed 0 by default (`--seed`); each tree was trained once.
 
 Figures for the deck: `python presentation/make_figs.py` (needs matplotlib).
-
-Compute: B200 GPUs provided by Rocky Sison.

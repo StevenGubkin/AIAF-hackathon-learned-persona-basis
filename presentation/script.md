@@ -2,7 +2,7 @@
 
 Every number is real: attempt3-speaker-masks/runs/summary.json (analyze.py) and the voice-centred party effect in presentation/make_figs.py for try 3;
 attempt1-persona-basis/experiments/2026-12-08_1025_fixed-basis-fit-and-vote and attempt2-aita-tree/writeups/aita-tree-v1.md for tries 1 and 2.
-Speaker notes in presentation/deck.html (press N to open them in a separate window) hold the same text. About 354 words, about 2.5 minutes at 140 words/min, leaving time for the pause and animations. Slide 14 is a backup, not in the video.
+Speaker notes in presentation/deck.html (press N to open them in a separate window) hold the same text. About 405 words, about 2.9 minutes at 140 words/min, leaving time for the pause and animations. Slide 14 is a backup, not in the video.
 
 **Slide 1: A Mirror, Not a Monolith**
 
@@ -38,7 +38,7 @@ Speaker notes in presentation/deck.html (press N to open them in a separate wind
 
 **Slide 9: Trained on the Congressional Record**
 
-> The data: thirty years of the Congressional Record. A hundred members get a voice, a hundred are held out, and I oversampled the mavericks, who vote against their own party most.
+> The data: thirty years of the Congressional Record. A hundred members get a voice, a hundred are held out, and I oversampled the mavericks.
 
 **Slide 10: Each voice belongs to its owner**
 
@@ -46,15 +46,15 @@ Speaker notes in presentation/deck.html (press N to open them in a separate wind
 
 **Slide 11: Party is a whisper**
 
-> Your own voice matters far more than your state, and your state more than your party. Party is a whisper.
+> How much does party matter? Raise e to the number on each bar and you get how many times more likely the model finds each word a member actually said. Their own voice: e to the 0.12, about thirteen percent more likely. A voice from their state: half a percent. A voice from their party: a fifth of a percent. Party is a whisper.
 
 **Slide 12: Mavericks don't sound partisan**
 
 > But who is it quiet for? Loyal members sound like their party. The fifty most independent sound like neither, in both parties, even for members it never trained on. The mirror kept the mavericks.
 
-**Slide 13: Where this leaves the hunch**
+**Slide 13: A faster way to ask humanity**
 
-> My first tries blurred into one voice. This one kept a hundred real people, mavericks included. It's not distributional alignment yet: next, ask the voices questions and compare their spread to real people's. But now there's a mirror to check, after every round of self-improvement.
+> Why does this matter? A self-improving AI can't poll eight billion people before every decision, but it can ask a mirror of them. To be worth asking, the mirror has to keep each voice its own, keep the mavericks, and split the way people do. And because every voice is tied to real words, we can keep checking it.
 
 **Slide 14: Backup: The geometry is free**
 
